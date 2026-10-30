@@ -1,0 +1,3 @@
+User-agent: *
+Disallow: /admin.html
+Sitemap: https://7953dedc.taleghani-hse-kit.pages.dev/sitemap.xml
