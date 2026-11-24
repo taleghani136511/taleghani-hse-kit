@@ -10,3 +10,17 @@
 #products .notice{color:#a0a49f;border-top:0;padding-top:17px;font-size:9px}
 @media(max-width:1050px){#products .product-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:720px){#products{padding-top:55px;padding-bottom:62px}#products .section-head h2{font-size:30px}#products .section-head{margin-bottom:24px}#products .filters{overflow-x:auto;white-space:nowrap}#products .filter{flex:0 0 auto}#products .product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#products .product-card{padding:9px}#products .product-content{padding-top:10px}#products .product-content p{font-size:9px;min-height:0}#products .product-bottom{align-items:flex-start;flex-direction:column;gap:6px}#products .product-bottom button{width:auto}}
+
+/* Reference-inspired store composition: a large visual lead followed by selected products */
+#products .shop-hero{display:grid;grid-template-columns:.78fr 1.22fr;direction:ltr;min-height:430px;margin:-10px 0 76px;background:#f5f5f2;overflow:hidden}
+#products .shop-hero-copy{direction:rtl;display:flex;flex-direction:column;justify-content:center;padding:52px 58px 52px 38px}
+#products .shop-hero-copy h2{margin:18px 0 14px;color:#171c19;font-size:clamp(34px,4.6vw,64px);font-weight:500;line-height:1.15;letter-spacing:-2px}
+#products .shop-hero-copy h2 em{font-style:normal;color:#897149}
+#products .shop-hero-copy p{max-width:330px;color:#777d78;font-size:12px;line-height:2.1}
+#products .shop-hero-link{align-self:flex-start;margin-top:28px;color:#252b27;border-bottom:1px solid #a78b5b;padding-bottom:7px;font-size:11px}
+#products .shop-hero-image{min-height:430px;overflow:hidden}
+#products .shop-hero-image img{width:100%;height:100%;object-fit:cover;filter:saturate(.72);display:block}
+#products .shop-products-head{margin-bottom:28px}
+#products .product-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:1050px){#products .product-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:720px){#products .shop-hero{grid-template-columns:1fr;margin:-5px 0 52px;min-height:0}#products .shop-hero-copy{padding:38px 24px 34px;min-height:285px}#products .shop-hero-copy h2{font-size:38px;letter-spacing:-1px}#products .shop-hero-image{min-height:220px;height:220px;order:-1}#products .product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
