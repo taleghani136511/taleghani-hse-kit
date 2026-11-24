@@ -14,3 +14,10 @@
 .hero-photo{background-image:linear-gradient(180deg,rgba(7,15,14,.08),rgba(7,15,14,.28)),url('assets/hero-firefighter-reference.jpg');background-position:center 42%;background-size:cover}
 .hero-copy{position:relative;z-index:1}.hero h1{text-shadow:0 3px 22px rgba(0,0,0,.28)}.hero p{max-width:540px;text-shadow:0 2px 14px rgba(0,0,0,.28)}
 @media(max-width:720px){.hero-bg{background-position:58% center}.hero-photo{background-position:center 38%;min-height:205px}}
+
+/* Replace the text-heavy opening with the supplied reference-image collage. */
+.hero-reference-collage{display:grid;grid-template-columns:1.35fr .82fr;grid-template-rows:repeat(2,minmax(92px,1fr));gap:10px;margin-top:24px;max-width:590px;direction:ltr}
+.hero-reference-collage figure{margin:0;overflow:hidden;border:1px solid rgba(255,255,255,.35);border-radius:12px;background:#17221e;box-shadow:0 18px 38px rgba(0,0,0,.24)}
+.hero-reference-collage figure:first-child{grid-row:1 / span 2}.hero-reference-collage img{display:block;width:100%;height:100%;min-height:0;object-fit:cover;filter:saturate(.9)}
+.hero-collage-caption{margin-top:13px;color:#e1d3b1;font-size:12px;font-weight:600;letter-spacing:.2px}.hero-reference-collage + .hero-collage-caption{direction:rtl}
+@media(max-width:720px){.hero-reference-collage{grid-template-rows:145px 88px;margin-top:17px;gap:7px}.hero-reference-collage figure{border-radius:9px}.hero-collage-caption{font-size:11px;margin-top:10px}.hero-copy .actions{margin-top:18px}}
