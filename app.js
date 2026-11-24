@@ -1,15 +1,15 @@
 const SHEETS_ENDPOINT='https://script.google.com/macros/s/AKfycbxceTtQizOVTL3LRQMFp-HSLeBM16_gacY1UVYcPyZTuXY9MN1ZeRRSSA3uDscQAMLV2w/exec';
 const products=[
-{id:1,name:'کلاه ایمنی صنعتی',cat:'حفاظت فردی',img:'product-3.jpg',desc:'حفاظت سر؛ انتخاب بر اساس استاندارد و خطر'},
-{id:2,name:'کفش ایمنی کار',cat:'حفاظت فردی',img:'product-4.jpg',desc:'کفش متناسب با محیط، پنجه و زیره موردنیاز'},
-{id:3,name:'دستکش ایمنی',cat:'حفاظت فردی',img:'product-5.jpg',desc:'انتخاب بر اساس برش، سایش و مواد شیمیایی'},
-{id:4,name:'لباس و جلیقه شب‌رنگ',cat:'ایمنی کارگاهی',img:'product-6.jpg',desc:'افزایش دیدپذیری در محیط‌های کاری'},
-{id:5,name:'ماسک تنفسی',cat:'حفاظت فردی',img:'product-7.jpg',desc:'فیلتر باید با آلاینده و ارزیابی مواجهه متناسب باشد'},
-{id:6,name:'تجهیزات کار در ارتفاع',cat:'ایمنی کارگاهی',img:'product-8.jpg',desc:'هارنس و تجهیزات متناسب با سیستم حفاظت از سقوط'},
-{id:7,name:'کپسول آتش‌نشانی',cat:'آتش‌نشانی',img:'product-1.jpg',desc:'نوع و ظرفیت باید بر اساس ریسک حریق تعیین شود'},
-{id:8,name:'جعبه کمک‌های اولیه',cat:'کمک‌های اولیه',img:'product-2.jpg',desc:'محتویات بر اساس تعداد نفرات و خطرات محیط'},
-{id:9,name:'تابلو و علائم ایمنی',cat:'ایمنی کارگاهی',img:'product-3.jpg',desc:'برای هشدار، راهنمایی و مشخص‌کردن محدوده خطر'},
-{id:10,name:'تجهیزات پاسخ اضطراری',cat:'آتش‌نشانی',img:'product-1.jpg',desc:'نیازسنجی و استعلام بر اساس سناریوهای اضطراری'}
+{id:1,name:'کلاه ایمنی صنعتی',cat:'حفاظت فردی',img:'ref-safety-equipment.jpg',desc:'حفاظت سر؛ انتخاب بر اساس استاندارد و خطر'},
+{id:2,name:'کفش ایمنی کار',cat:'حفاظت فردی',img:'ref-worker-ppe.jpg',desc:'کفش متناسب با محیط، پنجه و زیره موردنیاز'},
+{id:3,name:'دستکش ایمنی',cat:'حفاظت فردی',img:'ref-worker-ppe.jpg',desc:'انتخاب بر اساس برش، سایش و مواد شیمیایی'},
+{id:4,name:'لباس و جلیقه شب‌رنگ',cat:'ایمنی کارگاهی',img:'ref-worker-ppe.jpg',desc:'افزایش دیدپذیری در محیط‌های کاری'},
+{id:5,name:'ماسک تنفسی',cat:'حفاظت فردی',img:'ref-worker-ppe.jpg',desc:'فیلتر باید با آلاینده و ارزیابی مواجهه متناسب باشد'},
+{id:6,name:'تجهیزات کار در ارتفاع',cat:'ایمنی کارگاهی',img:'ref-worker-ppe.jpg',desc:'هارنس و تجهیزات متناسب با سیستم حفاظت از سقوط'},
+{id:7,name:'کپسول آتش‌نشانی',cat:'آتش‌نشانی',img:'ref-fire-extinguisher.jpg',desc:'نوع و ظرفیت باید بر اساس ریسک حریق تعیین شود'},
+{id:8,name:'جعبه کمک‌های اولیه',cat:'کمک‌های اولیه',img:'ref-first-aid.jpg',desc:'محتویات بر اساس تعداد نفرات و خطرات محیط'},
+{id:9,name:'تابلو و علائم ایمنی',cat:'ایمنی کارگاهی',img:'ref-safety-equipment.jpg',desc:'برای هشدار، راهنمایی و مشخص‌کردن محدوده خطر'},
+{id:10,name:'تجهیزات پاسخ اضطراری',cat:'آتش‌نشانی',img:'ref-fire-extinguisher.jpg',desc:'نیازسنجی و استعلام بر اساس سناریوهای اضطراری'}
 ];
 const grid=document.getElementById('productGrid');let activeFilter='همه';
 function renderProducts(){const list=activeFilter==='همه'?products:products.filter(p=>p.cat===activeFilter);grid.innerHTML=list.map(p=>`<article class="product-card"><div class="product-photo"><img src="assets/${p.img}" alt="${p.name}" loading="lazy"></div><div class="product-content"><span class="category">${p.cat}</span><h3>${p.name}</h3><p>${p.desc}</p><div class="product-bottom"><small>قیمت: استعلام</small><button type="button" data-product="${p.id}">استعلام ↗</button></div></div></article>`).join('');grid.querySelectorAll('[data-product]').forEach(b=>b.addEventListener('click',()=>{const p=products.find(x=>x.id===Number(b.dataset.product));document.querySelector('[name="requestType"]').value='خرید تجهیزات ایمنی';document.querySelector('[name="message"]').value='استعلام درباره: '+p.name+'\n'+p.desc;document.getElementById('contact').scrollIntoView({behavior:'smooth'});}));}
