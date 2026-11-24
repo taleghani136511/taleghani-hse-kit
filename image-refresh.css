@@ -10,7 +10,7 @@
 @media(max-width:720px){#digital.solution-section,#daily-news.daily-news-section,#products{padding-top:58px}#digital .solution-grid{grid-template-columns:repeat(2,1fr)}#digital .solution-card{padding:14px;min-height:170px}#digital .solution-card h3{font-size:12px}#daily-news.daily-news-section{padding-bottom:76px}#daily-news .news-latest{border-left:0;border-top:1px solid #e7e7e3;margin-top:14px;padding:14px 0}.archive-head{display:block}.archive-head p{margin-top:5px}}
 
 /* Hero visual refresh: a real safety image leads the first viewport. */
-.hero-bg{background:linear-gradient(90deg,rgba(7,15,14,.88) 0%,rgba(7,15,14,.48) 52%,rgba(7,15,14,.18) 100%),linear-gradient(0deg,rgba(7,15,14,.72),transparent 62%),url('assets/ref-worker-ppe.jpg') center 42%/cover;opacity:.9}
-.hero-photo{background-image:linear-gradient(180deg,rgba(7,15,14,.08),rgba(7,15,14,.28)),url('assets/ref-firefighter.jpg');background-position:center 42%;background-size:cover}
+.hero-bg{background:linear-gradient(90deg,rgba(7,15,14,.88) 0%,rgba(7,15,14,.48) 52%,rgba(7,15,14,.18) 100%),linear-gradient(0deg,rgba(7,15,14,.72),transparent 62%),url('assets/hero-safety-reference.jpg') center 42%/cover;opacity:.9}
+.hero-photo{background-image:linear-gradient(180deg,rgba(7,15,14,.08),rgba(7,15,14,.28)),url('assets/hero-firefighter-reference.jpg');background-position:center 42%;background-size:cover}
 .hero-copy{position:relative;z-index:1}.hero h1{text-shadow:0 3px 22px rgba(0,0,0,.28)}.hero p{max-width:540px;text-shadow:0 2px 14px rgba(0,0,0,.28)}
 @media(max-width:720px){.hero-bg{background-position:58% center}.hero-photo{background-position:center 38%;min-height:205px}}
