@@ -1,0 +1,9 @@
+{
+  "name": "taleghani-hse-kit",
+  "private": true,
+  "version": "1.0.0",
+  "description": "TALEGHANI.HSE static site with a small leads backend",
+  "scripts": {
+    "start": "node server.js"
+  }
+}
