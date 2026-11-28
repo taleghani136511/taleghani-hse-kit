@@ -52,6 +52,53 @@
     window.setTimeout(() => form.elements.name.focus({preventScroll:true}), reduced ? 0 : 500);
   });
 
+  const gallery = document.querySelector('[data-equipment-gallery]');
+  if (gallery) {
+    const slides = [...gallery.querySelectorAll('[data-gallery-slide]')];
+    const dots = [...gallery.querySelectorAll('[data-gallery-dot]')];
+    const previous = gallery.querySelector('[data-gallery-prev]');
+    const next = gallery.querySelector('[data-gallery-next]');
+    let current = 0;
+    let timer;
+    let touchStartX = null;
+    const setGallerySlide = index => {
+      current = (index + slides.length) % slides.length;
+      slides.forEach((slide, slideIndex) => {
+        const active = slideIndex === current;
+        slide.classList.toggle('is-active', active);
+        slide.setAttribute('aria-hidden', String(!active));
+      });
+      dots.forEach((dot, dotIndex) => {
+        const active = dotIndex === current;
+        dot.classList.toggle('is-active', active);
+        dot.setAttribute('aria-selected', String(active));
+      });
+    };
+    const stopGallery = () => { window.clearInterval(timer); timer = undefined; };
+    const startGallery = () => {
+      stopGallery();
+      if (reduced || slides.length < 2) return;
+      timer = window.setInterval(() => setGallerySlide(current + 1), 5600);
+    };
+    previous?.addEventListener('click', () => { setGallerySlide(current - 1); startGallery(); });
+    next?.addEventListener('click', () => { setGallerySlide(current + 1); startGallery(); });
+    dots.forEach(dot => dot.addEventListener('click', () => { setGallerySlide(Number(dot.dataset.galleryDot)); startGallery(); }));
+    gallery.addEventListener('mouseenter', stopGallery);
+    gallery.addEventListener('mouseleave', startGallery);
+    gallery.addEventListener('focusin', stopGallery);
+    gallery.addEventListener('focusout', event => { if (!gallery.contains(event.relatedTarget)) startGallery(); });
+    gallery.addEventListener('touchstart', event => { stopGallery(); touchStartX = event.changedTouches[0].clientX; }, {passive:true});
+    gallery.addEventListener('touchend', event => {
+      if (touchStartX === null) return;
+      const distance = event.changedTouches[0].clientX - touchStartX;
+      if (Math.abs(distance) > 42) setGallerySlide(current + (distance > 0 ? 1 : -1));
+      touchStartX = null;
+      startGallery();
+    }, {passive:true});
+    setGallerySlide(0);
+    startGallery();
+  }
+
   const menu = document.getElementById('nav');
   const menuToggle = document.getElementById('menuToggle');
   function setMenu(open) {
