@@ -56,6 +56,7 @@
   if (gallery) {
     const slides = [...gallery.querySelectorAll('[data-gallery-slide]')];
     const dots = [...gallery.querySelectorAll('[data-gallery-dot]')];
+    const track = gallery.querySelector('.equipment-gallery-track');
     const previous = gallery.querySelector('[data-gallery-prev]');
     const next = gallery.querySelector('[data-gallery-next]');
     let current = 0;
@@ -63,6 +64,7 @@
     let touchStartX = null;
     const setGallerySlide = index => {
       current = (index + slides.length) % slides.length;
+      if (track) track.style.transform = `translateX(-${current * 100}%)`;
       slides.forEach((slide, slideIndex) => {
         const active = slideIndex === current;
         const image = slide.querySelector('img');
