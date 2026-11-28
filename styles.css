@@ -46,3 +46,7 @@ body.webgl-ready .helmet-fallback{opacity:0;visibility:hidden}
 @keyframes equipment-gallery-drift{0%,100%{transform:scale(1) translateX(0)}50%{transform:scale(1.045) translateX(-1.2%)}}
 @media(max-width:720px){.equipment-gallery{margin-bottom:30px;border-radius:18px}.equipment-gallery-viewport{aspect-ratio:1/1;min-height:0}.equipment-gallery-slide figcaption{right:18px;bottom:18px;max-width:72%}.equipment-gallery-slide figcaption span{font-size:9px}.equipment-gallery-slide figcaption strong{font-size:18px}.equipment-gallery-control{width:46px;height:46px;font-size:28px}.equipment-gallery-prev{right:10px}.equipment-gallery-next{left:10px}.equipment-gallery-footer{min-height:58px;padding-inline:10px}.equipment-gallery-hint{font-size:9px}}
 @media(prefers-reduced-motion:reduce){.equipment-gallery-slide,.equipment-gallery-slide.is-active{animation:none;transition:none;transform:none}.equipment-gallery-control,.equipment-gallery-dot:after{transition:none}}
+
+/* Selected work cards: additive portfolio metadata styles. */
+.project-tags{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 16px}.project-tags span{padding:4px 8px;border:1px solid var(--line);border-radius:999px;color:#626573;font-size:9px;line-height:1.5}.project-last .project-tags span{border-color:#ffffff35;color:#e8e5ed}
+@media(max-width:720px){.project-tags{margin:11px 0 14px}.project-tags span{font-size:8px}}
