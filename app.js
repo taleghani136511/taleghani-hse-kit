@@ -65,8 +65,10 @@
       current = (index + slides.length) % slides.length;
       slides.forEach((slide, slideIndex) => {
         const active = slideIndex === current;
+        const image = slide.querySelector('img');
         slide.classList.toggle('is-active', active);
         slide.setAttribute('aria-hidden', String(!active));
+        if (active && image) image.loading = 'eager';
       });
       dots.forEach((dot, dotIndex) => {
         const active = dotIndex === current;
