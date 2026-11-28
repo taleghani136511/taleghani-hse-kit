@@ -1,0 +1,3 @@
+GSAP 3.15.1 — https://gsap.com/
+Distributed from the official public npm package `gsap@3.15.1` (`dist/gsap.min.js` and `dist/ScrollTrigger.min.js`). The package's standard no-charge license allows use, including commercial use; details and current terms: https://gsap.com/community/standard-license/ and https://gsap.com/community/standard-no-charge-license/.
+No authentication token or runtime network request is used.

@@ -1,3 +1,6 @@
 data/leads.json
 .env
 .DS_Store
+images/*-source.png
+images/staging-*
+images/category-*.webp
