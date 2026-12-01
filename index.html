@@ -22,6 +22,7 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/Vazirmatn-Variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="hardhat-hero.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"TALEGHANI.HSE","url":"https://taleghani-hse-kit.pages.dev/","description":"تجهیزات ایمنی و خدمات تخصصی HSE"}</script>
 </head>
 <body>
@@ -52,11 +53,11 @@
         <div class="hero-actions"><a class="button button-orange" href="#products" data-magnetic>دیدن تجهیزات <span aria-hidden="true">↙</span></a><a class="text-action" href="#services">آشنایی با خدمات <span aria-hidden="true">↗</span></a></div>
         <div class="hero-foot"><span>تجربهٔ میدانی</span><b>ریسک را بشناس؛ اقدام را پیگیری کن.</b></div>
       </div>
-      <div class="hero-art" aria-label="کلاه ایمنی سه‌بعدی و تصویر کارگاه ساختمانی">
-        <img class="hero-photo" src="images/hero-construction.webp" alt="کارگاه ساختمانی با جرثقیل در حال ساخت" width="1600" height="1066" fetchpriority="high">
-        <div class="hero-wash" aria-hidden="true"></div>
-        <div class="scene-target scene-hero-target" data-scene-target="hero" aria-hidden="true"></div>
+      <div class="hero-art hardhat-hero" aria-label="نمایش سه‌بعدی کلاه ایمنی">
+        <div class="hardhat-backdrop" aria-hidden="true"></div>
+        <canvas id="hardhat-canvas" aria-label="مدل سه‌بعدی کلاه ایمنی زرد"></canvas>
         <img class="helmet-fallback" src="images/product-helmet.webp" alt="کلاه ایمنی صنعتی زرد" width="1200" height="800">
+        <p class="hardhat-status" data-hardhat-status role="status">در حال بارگذاری مدل سه‌بعدی…</p>
         <div class="safety-note"><span class="note-dot" aria-hidden="true"></span><span><b>اول ریسک را بشناس</b><small>بعد تجهیز مناسب را انتخاب کن</small></span></div>
         <div class="hero-stamp" aria-hidden="true">T<span>+<small>HSE</small></span></div>
         <span class="hero-caption">تصمیم‌های ایمن از محیط واقعی کار شروع می‌شوند.</span>
@@ -136,7 +137,7 @@
         <div class="project-grid">
           <article class="project-card project-last" data-reveal><span class="project-index">01 / وب‌سایت فارسی RTL</span><h3>Taleghani HSE Kit</h3><p>وب‌سایت برند TALEGHANI.HSE برای معرفی خدمات تخصصی HSE، آموزش‌های کاربردی، تجهیزات ایمنی و راهکارهای دیجیتال؛ با مسیری روشن برای انتخاب تجهیز و دریافت مشاوره.</p><div class="project-tags"><span>طراحی وب‌سایت</span><span>HSE</span><span>فروش تجهیزات</span></div><a href="https://taleghani-hse-kit.pages.dev/" target="_blank" rel="noopener noreferrer">مشاهدهٔ پروژه <b aria-hidden="true">↗</b></a></article>
           <article class="project-card" data-reveal><span class="project-index">02 / داشبورد نمونهٔ اولیه</span><h3>HealthCore</h3><p>نمونهٔ اولیهٔ نقش‌محور برای مدیریت اطلاعات سلامت شغلی و طب کار؛ با داده‌های مصنوعی و ساختاری برای مشاهدهٔ وضعیت کارکنان و پیگیری اقدامات.</p><div class="project-tags"><span>داشبورد سازمانی</span><span>سلامت شغلی</span><span>دادهٔ مصنوعی</span></div><a href="#contact">درخواست مشاهدهٔ دمو <b aria-hidden="true">↙</b></a></article>
-          <article class="project-card" data-reveal><span class="project-index">03 / اپلیکیشن گزارش‌دهی HSE</span><h3>Tandis HSE App</h3><p>راهکار دیجیتال برای ثبت و پیگیری گزارش‌ها و رویدادهای HSE؛ با تمرکز بر گردش‌کار روشن میان مشاهده، گزارش، بررسی و اقدام اصلاحی.</p><div class="project-tags"><span>اپلیکیشن HSE</span><span>گزارش‌دهی</span><span>پیگیری رویداد</span></div><a href="#contact">گفت‌وگو دربارهٔ پروژه <b aria-hidden="true">↙</b></a></article>
+          <article class="project-card" data-reveal><span class="project-index">03 / Construction-site HSE reporting app</span><h3>سامانهٔ گزارشدهی HSE پروژهٔ ساختمانی</h3><p>راهکار دیجیتال برای ثبت و پیگیری گزارش‌ها و رویدادهای HSE؛ با تمرکز بر گردش‌کار روشن میان مشاهده، گزارش، بررسی و اقدام اصلاحی.</p><div class="project-tags"><span>اپلیکیشن HSE</span><span>گزارش‌دهی</span><span>پیگیری رویداد</span></div><a href="#contact">گفت‌وگو دربارهٔ پروژه <b aria-hidden="true">↙</b></a></article>
           <article class="project-card" data-reveal><span class="project-index">04 / اپلیکیشن مدیریت HSE</span><h3>Nuvex HSE App</h3><p>راهکاری دیجیتال برای ثبت، مدیریت و پیگیری گزارش‌ها، رویدادها و اقدامات اصلاحی HSE؛ برای تبدیل فرایندهای پراکندهٔ ایمنی به گردش‌کارهای روشن و قابل پیگیری.</p><div class="project-tags"><span>اپلیکیشن HSE</span><span>گزارش‌دهی</span><span>اقدامات اصلاحی</span></div><a href="#contact">گفت‌وگو دربارهٔ پروژه <b aria-hidden="true">↙</b></a></article>
         </div>
       </div>
@@ -156,10 +157,9 @@
     <section class="section assistant-section" id="assistant" aria-labelledby="assistant-title"><div class="page-wrap assistant-layout"><div><span class="eyebrow">راهنمای محلی</span><h2 id="assistant-title">سؤال داری؟<br><em>از دستیار بپرس.</em></h2><p>پاسخ‌های راهنما در همین صفحه اجرا می‌شوند و به مدل هوش مصنوعی زنده متصل نیستند.</p></div><div class="chatbox"><div class="chat-head"><span class="bot-avatar" aria-hidden="true">T+</span><span><b>دستیار TALEGHANI.HSE</b><small>پاسخ‌های راهنمای محلی</small></span><button id="clearChat" type="button" aria-label="پاک کردن گفتگو">↻</button></div><div class="chat-messages" id="chatMessages" aria-live="polite"><div class="bubble bot">سلام! دربارهٔ تجهیزات، طرح HSE یا راهکارهای دیجیتال سؤال بپرس.</div><div class="quick-questions"><button type="button" data-q="قیمت تجهیزات چطور است؟">قیمت تجهیزات</button><button type="button" data-q="برای HSE Plan چه اطلاعاتی لازم است؟">HSE Plan</button><button type="button" data-q="اپلیکیشن تندیس چیست؟">تندیس</button></div></div><form id="chatForm" class="chat-input"><label class="visually-hidden" for="chatInput">سؤال خود را بنویسید</label><input id="chatInput" autocomplete="off" placeholder="سؤالت را اینجا بنویس…" maxlength="500"><button type="submit" aria-label="ارسال سؤال">ارسال <span aria-hidden="true">↗</span></button></form><div class="chat-contact"><span>برای پیگیری تخصصی</span><a href="https://wa.me/989127744102" target="_blank" rel="noopener noreferrer">پیام در واتساپ ↗</a></div></div></div></section>
   </main>
 
-  <footer class="footer"><div class="page-wrap footer-layout"><a class="brand" href="#home"><img src="favicon.svg" width="38" height="38" alt=""><span><b>TALEGHANI<span>.HSE</span></b><small>SAFETY · HEALTH · ENVIRONMENT</small></span></a><nav aria-label="پیوندهای پایین صفحه"><a href="#academy">آموزش</a><a href="#daily-news">مطالب روز</a><a href="#products">تجهیزات</a><a href="#services">خدمات</a><a href="#contact">تماس</a></nav><small>© 2026 TALEGHANI.HSE · راهکارهای ایمنی و HSE</small></div></footer>
+  <footer class="footer"><div class="page-wrap footer-layout"><a class="brand" href="#home"><img src="favicon.svg" width="38" height="38" alt=""><span><b>TALEGHANI<span>.HSE</span></b><small>SAFETY · HEALTH · ENVIRONMENT</small></span></a><nav aria-label="پیوندهای پایین صفحه"><a href="#academy">آموزش</a><a href="#daily-news">مطالب روز</a><a href="#products">تجهیزات</a><a href="#services">خدمات</a><a href="#contact">تماس</a></nav><small>© 2026 TALEGHANI.HSE · راهکارهای ایمنی و HSE<br><span class="model-attribution">Hard hat by Poly by Google (CC BY 3.0) via Poly Pizza</span></small></div></footer>
   <div class="mobile-contact"><a href="https://wa.me/989127744102" target="_blank" rel="noopener noreferrer">واتساپ</a><a href="#leadForm">ثبت درخواست</a></div>
   <button class="to-top" id="toTop" type="button" aria-label="بازگشت به بالا">↑</button>
-  <div id="sceneWrap" class="scene-wrap" aria-hidden="true"><canvas id="helmetCanvas"></canvas></div>
   <div class="custom-cursor" id="customCursor" aria-hidden="true"><span></span></div>
   <script src="libs/gsap.min.js" defer></script>
   <script src="libs/ScrollTrigger.min.js" defer></script>
