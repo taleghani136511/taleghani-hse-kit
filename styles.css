@@ -26,3 +26,17 @@ body.webgl-ready .helmet-fallback{opacity:0;visibility:hidden}
 .project-tags{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 16px}.project-tags span{padding:4px 8px;border:1px solid var(--line);border-radius:999px;color:#626573;font-size:9px;line-height:1.5}.project-last .project-tags span{border-color:#ffffff35;color:#e8e5ed}
 @media(max-width:1050px){.projects-section .project-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:720px){.projects-section .project-grid{grid-template-columns:1fr}.projects-section .project-card,.projects-section .project-card:nth-child(4),.projects-section .project-card.project-last{grid-column:1}.project-tags{margin:11px 0 14px}.project-tags span{font-size:8px}}
+
+/* 2026 motion layer: decorative parallax orbs stay behind content and respect reduced motion. */
+body::before{content:"";position:fixed;z-index:-1;inset:0;pointer-events:none;background:radial-gradient(circle at 82% 12%,#ffd02f10,transparent 25%),radial-gradient(circle at 10% 66%,#7457ed08,transparent 24%);transition:background .8s ease}
+body[data-atmosphere="store"]::before{background:radial-gradient(circle at 82% 28%,#22b8a71a,transparent 28%),radial-gradient(circle at 15% 72%,#ffd02f13,transparent 24%)}
+body[data-atmosphere="news"]::before{background:radial-gradient(circle at 18% 33%,#7457ed17,transparent 28%),radial-gradient(circle at 86% 77%,#ff6a2412,transparent 25%)}
+body[data-atmosphere="services"]::before{background:radial-gradient(circle at 76% 38%,#22b8a71a,transparent 27%),radial-gradient(circle at 10% 85%,#7457ed10,transparent 26%)}
+body[data-atmosphere="contact"]::before{background:radial-gradient(circle at 20% 75%,#ff6a2415,transparent 25%),radial-gradient(circle at 88% 18%,#ffd02f17,transparent 27%)}
+.atmosphere-layer{position:fixed;z-index:0;inset:0;overflow:hidden;pointer-events:none}
+.page-orb{position:absolute;display:block;width:clamp(70px,9vw,145px);aspect-ratio:1;border-radius:50%;filter:blur(1px);opacity:.18;mix-blend-mode:multiply;will-change:transform}
+.orb-yellow{top:22%;right:2%;background:var(--yellow)}
+.orb-violet{top:54%;left:-3%;width:clamp(90px,12vw,190px);background:var(--violet);opacity:.11}
+.orb-teal{top:78%;right:16%;width:clamp(55px,7vw,110px);background:var(--teal);opacity:.14}
+@media(max-width:720px){.atmosphere-layer{display:none}body::before{transition:none}}
+@media(prefers-reduced-motion:reduce){body::before{transition:none}.atmosphere-layer{display:none}}
