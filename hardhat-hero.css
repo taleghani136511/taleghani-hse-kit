@@ -1,4 +1,4 @@
-/* Hard hat hero: additive styles for the GLTF scene. */
+/* Hard hat hero: additive styles for the GLTF scenes. */
 .hardhat-hero {
   position: relative;
   isolation: isolate;
@@ -10,11 +10,7 @@
 }
 .hardhat-backdrop,
 .hardhat-backdrop::before,
-.hardhat-backdrop::after {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
+.hardhat-backdrop::after { position: absolute; inset: 0; pointer-events: none; }
 .hardhat-backdrop { z-index: -1; background: radial-gradient(circle at 18% 20%, rgba(255,255,255,.84), transparent 26%), radial-gradient(circle at 85% 70%, rgba(255,132,109,.26), transparent 34%); }
 .hardhat-backdrop::before { content: ""; inset: auto -12% -18% 28%; height: 72%; background: rgba(255, 255, 255, .21); border-radius: 50% 0 0; transform: rotate(-12deg); }
 .hardhat-backdrop::after { content: ""; inset: 15% auto auto 12%; width: 31%; height: 31%; border: 1px solid rgba(255,255,255,.58); border-radius: 50%; box-shadow: 0 0 0 18px rgba(255,255,255,.08), 0 0 0 36px rgba(255,255,255,.05); }
@@ -26,6 +22,26 @@
 .hardhat-hero .safety-note { z-index: 3; }
 .model-attribution { color: #f4c164; font-size: .8em; }
 
+.product-lab { margin: 52px 0 48px; padding: 26px; border: 1px solid #e5e0d7; border-radius: 28px; background: linear-gradient(135deg, #fffdf9, #f4f0ff 52%, #e7f5f1); overflow: hidden; }
+.product-lab-head { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 22px; }
+.product-lab-head h3 { margin: 8px 0 0; font-size: clamp(24px, 3vw, 36px); line-height: 1.35; letter-spacing: -.04em; }
+.product-lab-head h3 em { color: var(--orange); font-style: normal; }
+.product-lab-head p { max-width: 330px; margin: 0 0 4px; color: var(--muted); font-size: 11px; line-height: 2; }
+.product-lab-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.model-card { min-width: 0; overflow: hidden; border: 1px solid #e6e1d9; border-radius: 20px; background: #fff; }
+.model-visual { position: relative; min-height: 255px; overflow: hidden; background: radial-gradient(circle at 50% 22%, #fff 0%, #f7f1e7 64%, #ece7df 100%); }
+.model-visual canvas { display: block; width: 100%; height: 255px; opacity: 0; transition: opacity .45s ease; }
+.model-card.is-loaded .model-visual canvas { opacity: 1; }
+.model-fallback { position: absolute; inset: 8% 10%; width: 80%; height: 84%; object-fit: contain; mix-blend-mode: multiply; opacity: .92; transition: opacity .45s ease; }
+.model-card.is-loaded .model-fallback { opacity: 0; }
+.model-status { position: absolute; right: 12px; bottom: 11px; padding: 5px 8px; border-radius: 999px; background: #ffffffb8; color: #66636d; font-size: 8px; font-weight: 750; backdrop-filter: blur(7px); }
+.model-card.is-loaded .model-status { opacity: 0; }
+.boot-fallback { display: grid; place-items: center; background: radial-gradient(circle at 50% 30%, #ffe88b 0 10%, transparent 11%), linear-gradient(145deg, #252735, #4b4e62); color: #ffd02f; clip-path: polygon(22% 19%, 66% 14%, 81% 45%, 93% 56%, 91% 80%, 18% 80%, 11% 65%); font-size: 18px; font-weight: 900; letter-spacing: .08em; line-height: 1.05; text-align: center; }
+.model-copy { padding: 15px 17px 17px; }
+.model-copy > span { color: #777986; font-size: 8px; letter-spacing: .05em; direction: ltr; }
+.model-copy h4 { margin: 5px 0 4px; font-size: 16px; }
+.model-copy p { min-height: 40px; margin: 0; color: var(--muted); font-size: 10px; line-height: 1.9; }
+
 @media (max-width: 700px) {
   .hero { display: flex; flex-direction: column; }
   .hero-art.hardhat-hero { order: 1; width: 100%; min-height: min(78vw, 430px); border-radius: 24px 12px 24px 12px; }
@@ -33,9 +49,21 @@
   .hardhat-status { inset: auto 14px 14px auto; font-size: 9px; }
   .hardhat-hero .safety-note { bottom: 18%; }
   .hardhat-hero .hero-caption { display: none; }
+  .product-lab { margin: 36px 0 34px; padding: 15px; border-radius: 21px; }
+  .product-lab-head { display: block; margin-bottom: 14px; }
+  .product-lab-head p { margin-top: 9px; font-size: 10px; }
+  .product-lab-grid { grid-template-columns: 1fr; gap: 9px; }
+  .model-card { display: grid; grid-template-columns: 43% 1fr; align-items: stretch; }
+  .model-visual { min-height: 148px; }
+  .model-visual canvas { display: none; }
+  .model-fallback { inset: 9% 7%; width: 86%; height: 82%; }
+  .model-copy { display: flex; flex-direction: column; justify-content: center; padding: 11px 12px; }
+  .model-copy h4 { font-size: 13px; }
+  .model-copy p { min-height: 0; font-size: 9px; }
+  .model-status { right: 6px; bottom: 6px; padding: 4px 6px; font-size: 7px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hardhat-hero .helmet-fallback { transition: none; }
-  .hardhat-status { transition: none; }
+  .hardhat-hero .helmet-fallback, .model-fallback, .model-visual canvas { transition: none; }
+  .hardhat-status, .model-status { transition: none; }
 }

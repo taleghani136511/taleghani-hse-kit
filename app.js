@@ -212,8 +212,25 @@
         });
         ScrollTrigger.refresh();
       }
+      function setupAtmosphere() {
+        const layer = document.createElement('div');
+        layer.className = 'atmosphere-layer';
+        layer.setAttribute('aria-hidden', 'true');
+        layer.innerHTML = '<span class="page-orb orb-yellow"></span><span class="page-orb orb-violet"></span><span class="page-orb orb-teal"></span>';
+        document.body.append(layer);
+        const orbs = layer.querySelectorAll('.page-orb');
+        gsap.to(orbs[0], {y:240, x:-80, ease:'none', scrollTrigger:{trigger:'#products',start:'top bottom',end:'bottom top',scrub:1}});
+        gsap.to(orbs[1], {y:-180, x:90, ease:'none', scrollTrigger:{trigger:'#daily-news',start:'top bottom',end:'bottom top',scrub:1.2}});
+        gsap.to(orbs[2], {y:160, x:-55, ease:'none', scrollTrigger:{trigger:'#services',start:'top bottom',end:'bottom top',scrub:.9}});
+        [['#home','home'],['#products','store'],['#daily-news','news'],['#services','services'],['#contact','contact']].forEach(([selector, name]) => {
+          const section = document.querySelector(selector);
+          if (!section) return;
+          ScrollTrigger.create({trigger:section,start:'top 58%',end:'bottom 42%',onEnter:()=>document.body.dataset.atmosphere=name,onEnterBack:()=>document.body.dataset.atmosphere=name});
+        });
+      }
       window.addEventListener('hse:scene-ready',setupThreeMotion);
       setupThreeMotion();
+      setupAtmosphere();
       return () => window.removeEventListener('hse:scene-ready',setupThreeMotion);
     });
     window.addEventListener('pagehide', () => context.revert(), {once:true});
