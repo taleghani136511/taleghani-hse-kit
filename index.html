@@ -76,10 +76,35 @@
     <section class="section digital-section" id="digital" aria-labelledby="digital-title">
       <div class="page-wrap">
         <div class="section-head" data-reveal><div><span class="eyebrow">DIGITAL HSE · ابزارهای روزمره</span><h2 id="digital-title">فناوری باید<br><em>کار را ساده‌تر کند.</em></h2></div><p>از ثبت و پیگیری رویداد تا گردش‌کارهای روشن؛ ابزار را با مسئلهٔ واقعی تیم هماهنگ می‌کنیم.</p></div>
-        <div class="digital-grid">
+        <div class="digital-grid" data-reveal-stagger>
           <article class="digital-card digital-main" data-reveal><span class="digital-index">01 / HSE APP</span><div class="digital-icon" aria-hidden="true">T<span>+</span></div><h3>ایمنی تندیس</h3><p>راهکار دیجیتال برای ثبت و پیگیری گزارش‌ها و رویدادهای HSE.</p><a href="https://tandis-hse.vercel.app" target="_blank" rel="noopener noreferrer">مشاهدهٔ نسخهٔ آنلاین <span aria-hidden="true">↗</span></a></article>
           <article class="digital-card digital-secondary" data-reveal><span class="digital-index">02 / OCCUPATIONAL HEALTH</span><div class="digital-icon icon-violet" aria-hidden="true">H</div><h3>ماژول‌های HealthCore</h3><p>پروژه‌ای در حال طراحی برای مدیریت سلامت شغلی و پشتیبانی از تصمیم‌گیری.</p><a href="#contact">گفت‌وگو دربارهٔ نیاز <span aria-hidden="true">↙</span></a></article>
           <article class="digital-card digital-tertiary" data-reveal><span class="digital-index">03 / WEB & QR MENU</span><div class="digital-icon icon-orange" aria-hidden="true">QR</div><h3>وب‌سایت و منوی دیجیتال</h3><p>نمونهٔ طراحی وب‌سایت و منوی دیجیتال کافه دوران.</p><a href="https://coffee-doran.taleghani136511.workers.dev" target="_blank" rel="noopener noreferrer">دیدن نمونه‌کار <span aria-hidden="true">↗</span></a></article>
+        </div>
+        <div class="workflow-demo" data-reveal aria-labelledby="workflow-demo-title">
+          <div class="workflow-demo-copy">
+            <span class="eyebrow">INTERACTIVE PREVIEW · گردش‌کار نمونه</span>
+            <h3 id="workflow-demo-title">از مشاهده تا اقدام؛<br><em>مسیر پیگیری روشن.</em></h3>
+            <p>یک پیش‌نمایش تعاملی از مراحل ثبت و پیگیری گزارش HSE؛ برای نشان‌دادن گردش‌کار، نه نمایش دادهٔ واقعی.</p>
+            <div class="workflow-demo-disclaimer"><span aria-hidden="true">i</span><p>این رابط به سامانه‌ای متصل نیست و هیچ اطلاعاتی ذخیره یا ارسال نمی‌کند. روش نهایی باید با فرایند HSE هر سازمان تطبیق داده شود.</p></div>
+          </div>
+          <div class="workflow-demo-panel" id="workflowDemo" data-active-step="report">
+            <div class="workflow-demo-header"><span class="workflow-demo-brand">TALEGHANI.HSE <small>HSE WORKFLOW</small></span><span class="workflow-demo-badge">نمونهٔ تعاملی</span></div>
+            <div class="workflow-demo-heading"><h4>از مشاهده تا پیگیری</h4><span id="workflowStepCounter">۰۱ / ۰۳</span></div>
+            <div class="workflow-progress" aria-hidden="true"><span id="workflowProgressFill"></span></div>
+            <div class="workflow-step-list" role="group" aria-label="گام‌های گردش‌کار نمونه">
+              <button class="workflow-step is-active" type="button" data-workflow-step="report" aria-pressed="true"><span>۰۱</span><b>ثبت گزارش</b></button>
+              <button class="workflow-step" type="button" data-workflow-step="review" aria-pressed="false"><span>۰۲</span><b>بررسی خطر</b></button>
+              <button class="workflow-step" type="button" data-workflow-step="action" aria-pressed="false"><span>۰۳</span><b>پیگیری اقدام</b></button>
+            </div>
+            <div class="workflow-stage" id="workflowStage" aria-live="polite" aria-atomic="true" aria-busy="false">
+              <span class="workflow-stage-label" id="workflowStageLabel">گام اول · ثبت گزارش</span>
+              <h5 id="workflowStageTitle">مشاهده را روشن و قابل پیگیری ثبت کن</h5>
+              <p id="workflowStageDescription">گزارش خوب، زمینهٔ فعالیت، محل مشاهده و شرح روشن رویداد را کنار هم می‌گذارد.</p>
+              <ul class="workflow-stage-checks" id="workflowStageChecks"><li>فعالیت و محل</li><li>شرح کوتاه مشاهده</li><li>زمان ثبت</li></ul>
+            </div>
+            <div class="workflow-demo-footer"><span><i aria-hidden="true"></i> پیش‌نمایش غیرعملیاتی</span><span>بدون دادهٔ واقعی</span></div>
+          </div>
         </div>
       </div>
     </section>
@@ -119,7 +144,7 @@
 
     <section class="section academy-section" id="academy" aria-labelledby="academy-title">
       <div class="page-wrap"><div class="section-head" data-reveal><div><span class="eyebrow">HSE ACADEMY · یادگیری برای میدان کار</span><h2 id="academy-title">یادگیری کوتاه،<br><em>تصمیم بهتر.</em></h2></div><p>یادداشت‌های آموزشی کوتاه؛ برای استفاده در جلسه، بازدید و تصمیم‌های روزانه.</p></div>
-        <div class="academy-grid">
+        <div class="academy-grid" data-reveal-stagger>
           <article class="academy-card" data-reveal><span class="academy-number">01</span><span class="academy-kind">راهنمای میدانی · ۵ دقیقه</span><h3>از ارزیابی ریسک تا اقدام اصلاحی</h3><p>برای هر ریسک، مسئول، مهلت و معیار اثربخشی مشخص کن.</p><details><summary>مطالعهٔ خلاصه</summary><p>فعالیت و پیامد را روشن کن؛ سپس احتمال و شدت را جداگانه بسنج. اقدام بدون صاحب و موعد، هنوز اقدام اصلاحیِ قابل پیگیری نیست.</p></details></article>
           <article class="academy-card" data-reveal><span class="academy-number">02</span><span class="academy-kind">Toolbox Talk · ۳ دقیقه</span><h3>جلسهٔ کوتاه پیش از شروع کار</h3><p>گفت‌وگوی کوتاه را به خطرهای واقعی همان شیفت وصل کن.</p><details><summary>الگوی پیشنهادی</summary><p>موضوع کار، سه خطر اصلی، کنترل‌های ضروری، مسئول هر کنترل و روش توقف کار را مرور کنید. در پایان بخواهید یک کنترل مهم را با زبان خودشان توضیح دهند.</p></details></article>
           <article class="academy-card" data-reveal><span class="academy-number">03</span><span class="academy-kind">کمک‌های اولیه · ۴ دقیقه</span><h3>کیت کمک‌های اولیه را آماده نگه داریم</h3><p>موجودی، تاریخ مصرف و دسترسی به کیت را منظم بازبینی کن.</p><details><summary>مطالعهٔ خلاصه</summary><p>محتویات را براساس نفرات و خطرات محیط تعیین کنید. یک مسئول بازبینی و مسیر گزارش کمبود داشته باشید و اقلام مصرف‌شده یا تاریخ‌گذشته را جایگزین کنید.</p></details></article>
