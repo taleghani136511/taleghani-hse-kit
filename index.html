@@ -81,29 +81,54 @@
           <article class="digital-card digital-secondary" data-reveal><span class="digital-index">02 / OCCUPATIONAL HEALTH</span><div class="digital-icon icon-violet" aria-hidden="true">H</div><h3>ماژول‌های HealthCore</h3><p>پروژه‌ای در حال طراحی برای مدیریت سلامت شغلی و پشتیبانی از تصمیم‌گیری.</p><a href="#contact">گفت‌وگو دربارهٔ نیاز <span aria-hidden="true">↙</span></a></article>
           <article class="digital-card digital-tertiary" data-reveal><span class="digital-index">03 / WEB & QR MENU</span><div class="digital-icon icon-orange" aria-hidden="true">QR</div><h3>وب‌سایت و منوی دیجیتال</h3><p>نمونهٔ طراحی وب‌سایت و منوی دیجیتال کافه دوران.</p><a href="https://coffee-doran.taleghani136511.workers.dev" target="_blank" rel="noopener noreferrer">دیدن نمونه‌کار <span aria-hidden="true">↗</span></a></article>
         </div>
-        <div class="workflow-demo" data-reveal aria-labelledby="workflow-demo-title">
-          <div class="workflow-demo-copy">
-            <span class="eyebrow">INTERACTIVE PREVIEW · گردش‌کار نمونه</span>
-            <h3 id="workflow-demo-title">از مشاهده تا اقدام؛<br><em>مسیر پیگیری روشن.</em></h3>
-            <p>یک پیش‌نمایش تعاملی از مراحل ثبت و پیگیری گزارش HSE؛ برای نشان‌دادن گردش‌کار، نه نمایش دادهٔ واقعی.</p>
-            <div class="workflow-demo-disclaimer"><span aria-hidden="true">i</span><p>این رابط به سامانه‌ای متصل نیست و هیچ اطلاعاتی ذخیره یا ارسال نمی‌کند. روش نهایی باید با فرایند HSE هر سازمان تطبیق داده شود.</p></div>
+        <div class="digital-console" data-reveal aria-labelledby="digital-console-title">
+          <div class="digital-console-copy">
+            <span class="eyebrow">DIGITAL HSE · UI PREVIEW</span>
+            <h3 id="digital-console-title">موعدهای مهم را ببین؛<br><em>پیگیری را جا نگذار.</em></h3>
+            <p>پیش‌نمایش یک داشبورد HSE با منوی شیشه‌ایِ جمع‌شونده و فهرست آموزشیِ موعدهای نیازمند بازبینی؛ نه تصویر یک سامانهٔ زنده.</p>
+            <div class="digital-console-disclaimer"><span aria-hidden="true">i</span><p>این دمو به 21st.dev Glass Sidebar ارجاع می‌دهد، اما برای همین سایت بازنویسی شده است. مورد، تاریخ، شمارنده یا اطلاعات سازمانی واقعی در آن وجود ندارد و چیزی ذخیره یا ارسال نمی‌شود.</p></div>
           </div>
-          <div class="workflow-demo-panel" id="workflowDemo" data-active-step="report">
-            <div class="workflow-demo-header"><span class="workflow-demo-brand">TALEGHANI.HSE <small>HSE WORKFLOW</small></span><span class="workflow-demo-badge">نمونهٔ تعاملی</span></div>
-            <div class="workflow-demo-heading"><h4>از مشاهده تا پیگیری</h4><span id="workflowStepCounter">۰۱ / ۰۳</span></div>
-            <div class="workflow-progress" aria-hidden="true"><span id="workflowProgressFill"></span></div>
-            <div class="workflow-step-list" role="group" aria-label="گام‌های گردش‌کار نمونه">
-              <button class="workflow-step is-active" type="button" data-workflow-step="report" aria-pressed="true"><span>۰۱</span><b>ثبت گزارش</b></button>
-              <button class="workflow-step" type="button" data-workflow-step="review" aria-pressed="false"><span>۰۲</span><b>بررسی خطر</b></button>
-              <button class="workflow-step" type="button" data-workflow-step="action" aria-pressed="false"><span>۰۳</span><b>پیگیری اقدام</b></button>
+          <div class="console-shell" id="consoleShell" data-collapsed="false" style="--active-index:0">
+            <aside class="glass-sidebar" aria-label="منوی پیش‌نمایش داشبورد HSE">
+              <div class="glass-sidebar-head">
+                <span class="glass-sidebar-brand"><b aria-hidden="true"><img src="favicon.svg" width="32" height="32" alt=""></b><span>TALEGHANI.HSE<small>HSE DESK</small></span></span>
+                <button class="glass-sidebar-toggle" id="glassSidebarToggle" type="button" aria-label="جمع‌کردن منوی نمایشی" aria-pressed="false"><span aria-hidden="true">↔</span></button>
+              </div>
+              <span class="glass-sidebar-group-label">مرکز پیگیری</span>
+              <nav class="glass-sidebar-nav" id="consoleNav" aria-label="بخش‌های نمایشی داشبورد">
+                <span class="glass-active-indicator" aria-hidden="true"></span>
+                <button class="glass-sidebar-item is-active" type="button" data-console-view="overview" data-console-index="0" aria-current="page" aria-label="نمای کلی" aria-controls="consolePanel"><span class="glass-item-number">۰۱</span><span class="glass-item-label">نمای کلی</span></button>
+                <button class="glass-sidebar-item" type="button" data-console-view="deadlines" data-console-index="1" aria-label="موعدهای پیگیری" aria-controls="consolePanel"><span class="glass-item-number">۰۲</span><span class="glass-item-label">موعدهای پیگیری</span><span class="glass-item-badge">نمونه</span></button>
+                <button class="glass-sidebar-item" type="button" data-console-view="reports" data-console-index="2" aria-label="گزارش‌ها" aria-controls="consolePanel"><span class="glass-item-number">۰۳</span><span class="glass-item-label">گزارش‌ها</span></button>
+                <button class="glass-sidebar-item" type="button" data-console-view="academy" data-console-index="3" aria-label="راهنمای آموزشی" aria-controls="consolePanel"><span class="glass-item-number">۰۴</span><span class="glass-item-label">راهنمای آموزشی</span></button>
+              </nav>
+              <div class="glass-sidebar-foot"><span class="glass-foot-dot" aria-hidden="true"></span><span>محیط نمایشی</span></div>
+            </aside>
+            <div class="console-main">
+              <header class="console-header"><div><span class="console-breadcrumb">TALEGHANI.HSE <i aria-hidden="true">/</i> DIGITAL HSE</span><h4>مرکز پیگیری HSE</h4></div><span class="console-demo-badge">دمو · بدون دادهٔ زنده</span></header>
+              <div class="console-panel" id="consolePanel" aria-live="polite" aria-atomic="false">
+                <section class="console-view is-active" data-console-panel="overview" aria-labelledby="consoleOverviewTitle">
+                  <div class="console-view-heading"><div><span class="console-section-label">مرور کلی</span><h5 id="consoleOverviewTitle">موعدها و اقدام‌های نیازمند توجه</h5></div><span class="console-demo-stamp">فقط نمونهٔ آموزشی</span></div>
+                  <div class="console-overview-grid">
+                    <div class="console-focus-card"><span>تمرکز امروز</span><h6>کدام مورد باید پیش از موعد بازبینی شود؟</h6><p>در نسخهٔ واقعی، پاسخ از برنامه و دادهٔ تأییدشدهٔ همان سازمان می‌آید؛ اینجا فقط جایگاه محتوا نشان داده می‌شود.</p><button type="button" data-console-jump="deadlines">دیدن نمونهٔ فهرست <span aria-hidden="true">↙</span></button></div>
+                    <div class="console-rule-list"><div><span>۱</span><p><b>موعد را مشخص کن</b><small>تاریخ از منبع واقعی سازمان وارد می‌شود.</small></p></div><div><span>۲</span><p><b>مسئول را تعیین کن</b><small>نام مسئول در این پیش‌نمایش نمایش داده نمی‌شود.</small></p></div><div><span>۳</span><p><b>بازبینی را ثبت کن</b><small>این دمو امکان ثبت یا ارسال ندارد.</small></p></div></div>
+                  </div>
+                </section>
+                <section class="console-view" data-console-panel="deadlines" aria-labelledby="consoleDeadlinesTitle" hidden>
+                  <div class="console-view-heading"><div><span class="console-section-label">فهرست آموزشی</span><h5 id="consoleDeadlinesTitle">موعدهای پیگیری</h5></div><span class="console-demo-stamp">دادهٔ واقعی نیست</span></div>
+                  <div class="console-deadline-list"><article class="console-deadline-row"><div><span class="console-row-kind">نمونهٔ آموزشی</span><h6>بازبینی برنامهٔ کنترل خطر</h6><p>موعد بازبینی باید با برنامهٔ واقعی کار و مسئول مربوط تعیین شود.</p></div><span class="console-status">نیازمند تعیین موعد</span></article><article class="console-deadline-row"><div><span class="console-row-kind">نمونهٔ آموزشی</span><h6>پیگیری اقدام اصلاحی</h6><p>پیش از بستن اقدام، نتیجه و معیار اثربخشی را بازبینی کنید.</p></div><span class="console-status">نیازمند بازبینی</span></article></div>
+                </section>
+                <section class="console-view" data-console-panel="reports" aria-labelledby="consoleReportsTitle" hidden>
+                  <div class="console-view-heading"><div><span class="console-section-label">ساختار رابط</span><h5 id="consoleReportsTitle">گزارش‌ها</h5></div><span class="console-demo-stamp">غیرفعال</span></div>
+                  <div class="console-empty-state"><span class="console-empty-mark" aria-hidden="true">—</span><h6>گزارش واقعی به این دمو متصل نیست.</h6><p>این نما فقط جایگاه یک فهرست گزارش را نشان می‌دهد؛ امکان ثبت، مشاهدهٔ پرونده یا ارسال اطلاعات وجود ندارد.</p></div>
+                </section>
+                <section class="console-view" data-console-panel="academy" aria-labelledby="consoleAcademyTitle" hidden>
+                  <div class="console-view-heading"><div><span class="console-section-label">یادگیری کوتاه</span><h5 id="consoleAcademyTitle">پیگیری پیش از موعد</h5></div><span class="console-demo-stamp">راهنمای آموزشی</span></div>
+                  <div class="console-academy-card"><p>برای هر مورد، منبع موعد را بررسی کن؛ مسئول و اقدام بعدی را روشن کن؛ سپس نتیجه را طبق روش سازمان بازبینی کن.</p><a href="#academy">رفتن به درس‌های Academy <span aria-hidden="true">↙</span></a></div>
+                </section>
+              </div>
+              <footer class="console-footer"><span><i aria-hidden="true"></i> نمای رابط، نه سامانهٔ عملیاتی</span><span>بدون ذخیره یا ارسال</span></footer>
             </div>
-            <div class="workflow-stage" id="workflowStage" aria-live="polite" aria-atomic="true" aria-busy="false">
-              <span class="workflow-stage-label" id="workflowStageLabel">گام اول · ثبت گزارش</span>
-              <h5 id="workflowStageTitle">مشاهده را روشن و قابل پیگیری ثبت کن</h5>
-              <p id="workflowStageDescription">گزارش خوب، زمینهٔ فعالیت، محل مشاهده و شرح روشن رویداد را کنار هم می‌گذارد.</p>
-              <ul class="workflow-stage-checks" id="workflowStageChecks"><li>فعالیت و محل</li><li>شرح کوتاه مشاهده</li><li>زمان ثبت</li></ul>
-            </div>
-            <div class="workflow-demo-footer"><span><i aria-hidden="true"></i> پیش‌نمایش غیرعملیاتی</span><span>بدون دادهٔ واقعی</span></div>
           </div>
         </div>
       </div>
@@ -144,10 +169,17 @@
 
     <section class="section academy-section" id="academy" aria-labelledby="academy-title">
       <div class="page-wrap"><div class="section-head" data-reveal><div><span class="eyebrow">HSE ACADEMY · یادگیری برای میدان کار</span><h2 id="academy-title">یادگیری کوتاه،<br><em>تصمیم بهتر.</em></h2></div><p>یادداشت‌های آموزشی کوتاه؛ برای استفاده در جلسه، بازدید و تصمیم‌های روزانه.</p></div>
-        <div class="academy-grid" data-reveal-stagger>
-          <article class="academy-card" data-reveal><span class="academy-number">01</span><span class="academy-kind">راهنمای میدانی · ۵ دقیقه</span><h3>از ارزیابی ریسک تا اقدام اصلاحی</h3><p>برای هر ریسک، مسئول، مهلت و معیار اثربخشی مشخص کن.</p><details><summary>مطالعهٔ خلاصه</summary><p>فعالیت و پیامد را روشن کن؛ سپس احتمال و شدت را جداگانه بسنج. اقدام بدون صاحب و موعد، هنوز اقدام اصلاحیِ قابل پیگیری نیست.</p></details></article>
-          <article class="academy-card" data-reveal><span class="academy-number">02</span><span class="academy-kind">Toolbox Talk · ۳ دقیقه</span><h3>جلسهٔ کوتاه پیش از شروع کار</h3><p>گفت‌وگوی کوتاه را به خطرهای واقعی همان شیفت وصل کن.</p><details><summary>الگوی پیشنهادی</summary><p>موضوع کار، سه خطر اصلی، کنترل‌های ضروری، مسئول هر کنترل و روش توقف کار را مرور کنید. در پایان بخواهید یک کنترل مهم را با زبان خودشان توضیح دهند.</p></details></article>
-          <article class="academy-card" data-reveal><span class="academy-number">03</span><span class="academy-kind">کمک‌های اولیه · ۴ دقیقه</span><h3>کیت کمک‌های اولیه را آماده نگه داریم</h3><p>موجودی، تاریخ مصرف و دسترسی به کیت را منظم بازبینی کن.</p><details><summary>مطالعهٔ خلاصه</summary><p>محتویات را براساس نفرات و خطرات محیط تعیین کنید. یک مسئول بازبینی و مسیر گزارش کمبود داشته باشید و اقلام مصرف‌شده یا تاریخ‌گذشته را جایگزین کنید.</p></details></article>
+        <div class="academy-story" id="academyStory" data-ready="false" data-reveal aria-labelledby="academyStoryTitle">
+          <div class="academy-story-copy"><span class="eyebrow">MICROLEARNING · درس‌های شماره‌دار</span><h3 id="academyStoryTitle">هر درس، یک قابِ روشن؛<br><em>یک نکته برای میدان.</em></h3><p>قالب اسلایدی از محتوای موجود Academy: عنوان، نمونهٔ روی صفحه و متن همراه درس. اینجا ویدئوی ضبط‌شده یا صدای گوینده وجود ندارد.</p><div class="academy-story-note"><span aria-hidden="true">i</span><p>قالب شماره‌دار از کاروسل آموزشی الهام گرفته؛ محتوا و مثال‌ها متعلق به راهنماهای HSE همین سایت‌اند.</p></div></div>
+          <div class="academy-story-player">
+            <div class="academy-story-topline"><span>TALEGHANI.HSE <small>ACADEMY / LESSON PREVIEW</small></span><span class="academy-counter" id="academySlideCounter">۰۱ / ۰۳</span></div>
+            <div class="academy-slide-list" id="academySlides" aria-live="polite" aria-atomic="true">
+              <article class="academy-slide is-active" data-academy-slide="0"><div class="academy-slide-screen"><div class="academy-slide-screen-head"><span>راهنمای میدانی</span><span>۰۱</span></div><span class="academy-slide-kind">۵ دقیقه · ارزیابی ریسک</span><h4>از ارزیابی ریسک تا اقدام اصلاحی</h4><p>فعالیت و پیامد را روشن کن؛ سپس احتمال و شدت را جداگانه بسنج.</p><ul><li>مسئول اقدام</li><li>موعد پیگیری</li><li>معیار اثربخشی</li></ul></div><div class="academy-caption"><span>متن همراه درس</span><p>برای هر ریسک، مسئول، مهلت و معیار اثربخشی مشخص کن.</p></div></article>
+              <article class="academy-slide" data-academy-slide="1"><div class="academy-slide-screen"><div class="academy-slide-screen-head"><span>Toolbox Talk</span><span>۰۲</span></div><span class="academy-slide-kind">۳ دقیقه · پیش از شروع کار</span><h4>جلسهٔ کوتاه پیش از شروع کار</h4><p>گفت‌وگو را به خطرهای واقعی همان شیفت وصل کن.</p><ul><li>موضوع کار</li><li>کنترل‌های ضروری</li><li>روش توقف کار</li></ul></div><div class="academy-caption"><span>متن همراه درس</span><p>در پایان بخواهید یک کنترل مهم را با زبان خودشان توضیح دهند.</p></div></article>
+              <article class="academy-slide" data-academy-slide="2"><div class="academy-slide-screen"><div class="academy-slide-screen-head"><span>کمک‌های اولیه</span><span>۰۳</span></div><span class="academy-slide-kind">۴ دقیقه · آمادگی کیت</span><h4>کیت کمک‌های اولیه را آماده نگه داریم</h4><p>محتویات را براساس تعداد نفرات و خطرهای محیط تعیین کن.</p><ul><li>مسئول بازبینی</li><li>گزارش کمبود</li><li>جایگزینی اقلام</li></ul></div><div class="academy-caption"><span>متن همراه درس</span><p>موجودی، تاریخ مصرف و دسترسی به کیت را منظم بازبینی کن.</p></div></article>
+            </div>
+            <div class="academy-story-controls" role="group" aria-label="کنترل اسلایدهای آموزشی"><button class="academy-control academy-prev" type="button" data-academy-nav="prev" aria-label="درس قبلی">قبلی <span aria-hidden="true">←</span></button><div class="academy-story-progress" aria-hidden="true"><span id="academyProgressFill"></span></div><div class="academy-story-dots" role="group" aria-label="انتخاب درس"><button type="button" data-academy-go="0" aria-label="رفتن به درس ۱" aria-pressed="true">۰۱</button><button type="button" data-academy-go="1" aria-label="رفتن به درس ۲" aria-pressed="false">۰۲</button><button type="button" data-academy-go="2" aria-label="رفتن به درس ۳" aria-pressed="false">۰۳</button></div><button class="academy-control academy-next" type="button" data-academy-nav="next" aria-label="درس بعدی">بعدی <span aria-hidden="true">→</span></button></div>
+          </div>
         </div>
       </div>
     </section>

@@ -153,61 +153,72 @@
     });
     document.querySelectorAll('[data-news-type]').forEach(card => { card.dataset.newsHidden = String(filter !== 'all' && card.dataset.newsType !== filter); });
   }));
-  const workflowDemo = document.getElementById('workflowDemo');
-  if (workflowDemo) {
-    const workflowSteps = [
-      {key:'report',counter:'۰۱ / ۰۳',label:'گام اول · ثبت گزارش',title:'مشاهده را روشن و قابل پیگیری ثبت کن',description:'گزارش خوب، زمینهٔ فعالیت، محل مشاهده و شرح روشن رویداد را کنار هم می‌گذارد.',checks:['فعالیت و محل','شرح کوتاه مشاهده','زمان ثبت']},
-      {key:'review',counter:'۰۲ / ۰۳',label:'گام دوم · بررسی خطر',title:'خطر را در متن کار ارزیابی کن',description:'ارزیابی باید با روش اجرایی و زمینهٔ کار سازمان انجام شود؛ این پیش‌نمایش جایگزین ارزیابی تخصصی نیست.',checks:['خطر و پیامد','کنترل‌های موجود','نیاز به اقدام فوری']},
-      {key:'action',counter:'۰۳ / ۰۳',label:'گام سوم · پیگیری اقدام',title:'اقدام را تا اثربخشی پیگیری کن',description:'اقدام اصلاحی را به مسئول، موعد و بازبینی اثربخشی وصل کن تا پیگیری در همان گردش‌کار بماند.',checks:['اقدام و مسئول','موعد پیگیری','بازبینی اثربخشی']}
-    ];
-    const stepButtons = [...workflowDemo.querySelectorAll('[data-workflow-step]')];
-    const stage = document.getElementById('workflowStage');
-    const counter = document.getElementById('workflowStepCounter');
-    const progress = document.getElementById('workflowProgressFill');
-    let workflowTimer = 0;
-    let enterTimer = 0;
-    function selectWorkflowStep(key) {
-      const index = workflowSteps.findIndex(step => step.key === key);
-      const selected = workflowSteps[index];
-      if (!selected || workflowDemo.dataset.activeStep === key) return;
-      const title = document.getElementById('workflowStageTitle');
-      const label = document.getElementById('workflowStageLabel');
-      const description = document.getElementById('workflowStageDescription');
-      const checks = document.getElementById('workflowStageChecks');
-      const render = () => {
-        workflowDemo.dataset.activeStep = selected.key;
-        stepButtons.forEach(button => {
-          const active = button.dataset.workflowStep === selected.key;
-          button.classList.toggle('is-active', active);
-          button.setAttribute('aria-pressed', String(active));
-        });
-        counter.textContent = selected.counter;
-        progress.style.transform = `scaleX(${(index + 1) / workflowSteps.length})`;
-        label.textContent = selected.label;
-        title.textContent = selected.title;
-        description.textContent = selected.description;
-        checks.replaceChildren(...selected.checks.map(text => {
-          const item = document.createElement('li');
-          item.textContent = text;
-          return item;
-        }));
-        stage.setAttribute('aria-busy', 'false');
-        stage.classList.remove('is-leaving');
-        if (!reduced) {
-          stage.classList.remove('is-entering');
-          void stage.offsetWidth;
-          stage.classList.add('is-entering');
-          window.clearTimeout(enterTimer);
-          enterTimer = window.setTimeout(() => stage.classList.remove('is-entering'), 600);
+  const consoleShell = document.getElementById('consoleShell');
+  if (consoleShell) {
+    const consoleButtons = [...consoleShell.querySelectorAll('[data-console-view]')];
+    const consolePanels = [...consoleShell.querySelectorAll('[data-console-panel]')];
+    const sidebarToggle = document.getElementById('glassSidebarToggle');
+    function selectConsoleView(key) {
+      const index = consoleButtons.findIndex(button => button.dataset.consoleView === key);
+      if (index < 0) return;
+      consoleShell.style.setProperty('--active-index', String(index));
+      consoleButtons.forEach(button => {
+        const active = button.dataset.consoleView === key;
+        button.classList.toggle('is-active', active);
+        if (active) button.setAttribute('aria-current', 'page');
+        else button.removeAttribute('aria-current');
+      });
+      consolePanels.forEach(panel => {
+        const active = panel.dataset.consolePanel === key;
+        panel.hidden = !active;
+        panel.classList.toggle('is-active', active);
+        if (active && !reduced) {
+          panel.classList.remove('is-entering');
+          void panel.offsetWidth;
+          panel.classList.add('is-entering');
+          window.setTimeout(() => panel.classList.remove('is-entering'), 550);
         }
-      };
-      window.clearTimeout(workflowTimer);
-      if (reduced) { render(); return; }
-      stage.setAttribute('aria-busy', 'true');
-      stage.classList.add('is-leaving');
-      workflowTimer = window.setTimeout(render, 150);
+      });
     }
-    stepButtons.forEach(button => button.addEventListener('click', () => selectWorkflowStep(button.dataset.workflowStep)));
+    consoleButtons.forEach(button => button.addEventListener('click', () => selectConsoleView(button.dataset.consoleView)));
+    consoleShell.addEventListener('click', event => {
+      const jump = event.target.closest('[data-console-jump]');
+      if (jump) selectConsoleView(jump.dataset.consoleJump);
+    });
+    sidebarToggle?.addEventListener('click', () => {
+      const collapsed = consoleShell.dataset.collapsed !== 'true';
+      consoleShell.dataset.collapsed = String(collapsed);
+      sidebarToggle.setAttribute('aria-pressed', String(collapsed));
+      sidebarToggle.setAttribute('aria-label', collapsed ? 'گسترش منوی نمایشی' : 'جمع‌کردن منوی نمایشی');
+    });
+  }
+  const academyStory = document.getElementById('academyStory');
+  if (academyStory) {
+    const slides = [...academyStory.querySelectorAll('[data-academy-slide]')];
+    const slideButtons = [...academyStory.querySelectorAll('[data-academy-go]')];
+    const slideCounter = document.getElementById('academySlideCounter');
+    const progressFill = document.getElementById('academyProgressFill');
+    let activeSlide = 0;
+    function selectAcademySlide(index) {
+      if (!slides.length) return;
+      activeSlide = (index + slides.length) % slides.length;
+      academyStory.dataset.ready = 'true';
+      slides.forEach((slide, slideIndex) => {
+        const active = slideIndex === activeSlide;
+        slide.classList.toggle('is-active', active);
+        slide.setAttribute('aria-hidden', String(!active));
+      });
+      slideButtons.forEach((button, buttonIndex) => button.setAttribute('aria-pressed', String(buttonIndex === activeSlide)));
+      if (slideCounter) slideCounter.textContent = `۰${activeSlide + 1} / ۰${slides.length}`;
+      if (progressFill) progressFill.style.transform = `scaleX(${(activeSlide + 1) / slides.length})`;
+    }
+    academyStory.addEventListener('click', event => {
+      const direct = event.target.closest('[data-academy-go]');
+      if (direct) { selectAcademySlide(Number(direct.dataset.academyGo)); return; }
+      const nav = event.target.closest('[data-academy-nav]');
+      if (nav) selectAcademySlide(activeSlide + (nav.dataset.academyNav === 'next' ? 1 : -1));
+    });
+    selectAcademySlide(0);
   }
   const toTop = document.getElementById('toTop');
   window.addEventListener('scroll', () => toTop?.classList.toggle('show', window.scrollY > 450), {passive:true});
