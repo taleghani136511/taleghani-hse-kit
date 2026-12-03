@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 560" role="img" aria-labelledby="title desc">
+  <title id="title">خطوط ایمنی در محیط کار</title>
+  <desc id="desc">طرح خطی یک کلاه ایمنی، سازهٔ کارگاهی و مسیر بررسی خطر</desc>
+  <g fill="none" stroke="#a94112" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <path stroke="#20222b" d="M92 442h536M128 442V256h104v186m224 0V214h124v228M168 256l116-92 116 92M284 164v278M388 256l64-42 64 42M180 310h76m-76 48h76m-76 48h76M478 278h58m-58 48h58m-58 48h58"/>
+    <path stroke="#a94112" d="M206 208c4-78 68-128 146-128s142 48 150 128h-50c-8-45-48-76-100-76s-90 31-96 76z"/>
+    <path d="M176 208h344M242 208v28c0 13 10 23 23 23h166c13 0 23-10 23-23v-28M310 105v103M360 91v117"/>
+    <path stroke="#20222b" d="M540 118l34 20-34 20M574 138H448M606 342l-34-20 34-20M572 322H500"/>
+    <circle cx="128" cy="442" r="10" fill="#fffdf9"/>
+    <circle cx="576" cy="442" r="10" fill="#fffdf9"/>
+    <path stroke="#c8c3b9" stroke-dasharray="7 11" d="M92 476h536"/>
+  </g>
+  <g fill="#20222b" font-family="Vazirmatn, sans-serif" font-size="20">
+    <text x="103" y="512">شناخت خطر</text>
+    <text x="493" y="512">اقدام قابل پیگیری</text>
+  </g>
+</svg>
