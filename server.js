@@ -53,7 +53,7 @@ function saveLead(input) {
     phone: String(input.phone).trim(),
     requestType: String(input.requestType).trim(),
     message: String(input.message || '').trim(),
-    source: 'وب‌سایت TALEGHANI.HSE',
+    source: 'وب‌سایت NUVEX HSE',
     createdAt: new Date().toISOString(),
     status: 'new'
   };
@@ -63,7 +63,7 @@ function saveLead(input) {
 }
 
 const server = http.createServer((req, res) => {
-  if (req.method === 'GET' && req.url === '/api/health') return send(res, 200, { ok: true, service: 'taleghani-hse-leads' });
+  if (req.method === 'GET' && req.url === '/api/health') return send(res, 200, { ok: true, service: 'nuvex-hse-leads' });
   if (req.method === 'POST' && req.url === '/api/leads') {
     let raw = '';
     req.on('data', chunk => {
@@ -86,11 +86,15 @@ const server = http.createServer((req, res) => {
   }
   if (req.method !== 'GET') return send(res, 405, { ok: false, error: 'روش درخواست پشتیبانی نمی‌شود.' });
   const requested = req.url === '/' ? '/index.html' : req.url.split('?')[0];
+  let decoded;
+  try { decoded = decodeURIComponent(requested); }
+  catch { return send(res, 400, { ok: false, error: 'مسیر نامعتبر است.' }); }
+  if (decoded.split('/').some(part => part.startsWith('.') || part === 'data') || /\.(?:zip|md|txt)$/i.test(decoded)) return send(res, 404, { ok: false, error: 'یافت نشد.' });
   const file = path.resolve(ROOT, '.' + requested);
-  if (!file.startsWith(ROOT) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) return send(res, 404, { ok: false, error: 'یافت نشد.' });
-  const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.json': 'application/json; charset=utf-8', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp', '.woff2': 'font/woff2', '.svg': 'image/svg+xml' };
+  if (!file.startsWith(ROOT + path.sep) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) return send(res, 404, { ok: false, error: 'یافت نشد.' });
+  const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.json': 'application/json; charset=utf-8', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp', '.mp4': 'video/mp4', '.woff2': 'font/woff2', '.svg': 'image/svg+xml' };
   res.writeHead(200, { 'Content-Type': types[path.extname(file).toLowerCase()] || 'application/octet-stream' });
   fs.createReadStream(file).pipe(res);
 });
 
-server.listen(PORT, '0.0.0.0', () => console.log(`TALEGHANI.HSE backend listening on http://0.0.0.0:${PORT}`));
+server.listen(PORT, '0.0.0.0', () => console.log(`NUVEX HSE backend listening on http://0.0.0.0:${PORT}`));

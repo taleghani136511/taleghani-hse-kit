@@ -3,15 +3,26 @@
   const LEADS_ENDPOINT = '/api/leads';
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const products = [
-    {id:1,name:'کلاه ایمنی صنعتی',cat:'حفاظت فردی',img:'images/product-helmet.webp',desc:'حفاظت سر؛ انتخاب بر اساس استاندارد و خطر'},
-    {id:2,name:'دستکش ایمنی ضدبرش',cat:'حفاظت فردی',img:'images/product-gloves.webp',desc:'انتخاب بر اساس برش، سایش و مواد شیمیایی'},
-    {id:3,name:'جلیقهٔ شبرنگ ایمنی',cat:'ایمنی کارگاهی',img:'images/product-vest.webp',desc:'افزایش دیدپذیری در محیط‌های کاری و کم‌نور'},
-    {id:4,name:'کپسول اطفای حریق',cat:'آتش‌نشانی',img:'images/product-extinguisher.webp',desc:'نوع و ظرفیت باید بر اساس ریسک حریق تعیین شود'},
-    {id:5,name:'آشکارساز دود',cat:'آتش‌نشانی',img:'images/product-smoke-detector.webp',desc:'تشخیص زودهنگام؛ انتخاب بر اساس محیط و سامانهٔ هشدار'},
-    {id:6,name:'جعبهٔ کمک‌های اولیه',cat:'کمک‌های اولیه',img:'images/product-first-aid.webp',desc:'محتویات بر اساس تعداد نفرات و خطرهای محیط'}
+    {id:1,name:'کلاه ایمنی',cat:'حفاظت فردی',img:'images/nuvex-concept/01_safety_helmet.jpg',desc:'تصویر مفهومی برای نمونه‌سازی رابط؛ مدل واقعی مشخص نشده.'},
+    {id:2,name:'کفش ایمنی',cat:'حفاظت فردی',img:'images/nuvex-concept/02_safety_boot.jpg',desc:'تصویر مفهومی؛ ویژگی‌های فنی و گواهی مشخص نشده.'},
+    {id:3,name:'دستکش ایمنی',cat:'حفاظت فردی',img:'images/nuvex-concept/03_safety_gloves.jpg',desc:'تصویر مفهومی؛ انتخاب واقعی نیازمند تطبیق با خطر است.'},
+    {id:4,name:'عینک ایمنی',cat:'حفاظت فردی',img:'images/nuvex-concept/04_safety_goggles.jpg',desc:'تصویر مفهومی؛ مشخصات محصول واقعی ارائه نشده.'},
+    {id:5,name:'ماسک تنفسی',cat:'حفاظت فردی',img:'images/nuvex-concept/05_respirator.jpg',desc:'تصویر مفهومی؛ فیلتر و کاربرد واقعی تعیین نشده.'},
+    {id:6,name:'هارنس ضدسقوط',cat:'حفاظت فردی',img:'images/nuvex-concept/06_fall_arrest_harness.jpg',desc:'تصویر مفهومی؛ سازگاری و استاندارد باید جداگانه تأیید شود.'},
+    {id:7,name:'کپسول آتش‌نشانی',cat:'آتش‌نشانی',img:'images/nuvex-concept/07_fire_extinguisher.jpg',desc:'تصویر مفهومی؛ نوع و ظرفیت واقعی مشخص نشده.'},
+    {id:8,name:'کابینت شیلنگ آتش‌نشانی',cat:'آتش‌نشانی',img:'images/nuvex-concept/08_fire_hose_cabinet.jpg',desc:'تصویر مفهومی؛ ابعاد و اتصال واقعی مشخص نشده.'},
+    {id:9,name:'جعبه کمک‌های اولیه',cat:'کمک‌های اولیه',img:'images/nuvex-concept/09_first_aid_case.jpg',desc:'تصویر مفهومی؛ محتویات کیت واقعی مشخص نشده.'},
+    {id:10,name:'آشکارساز دود',cat:'آتش‌نشانی',img:'images/nuvex-concept/10_smoke_detector.jpg',desc:'تصویر مفهومی؛ سازگاری با سامانهٔ هشدار باید بررسی شود.'},
+    {id:11,name:'گازسنج پرتابل',cat:'ایمنی کارگاهی',img:'images/nuvex-concept/11_portable_gas_detector.jpg',desc:'تصویر مفهومی؛ سنجش‌گر واقعی یا گواهی ندارد.'},
+    {id:12,name:'مخروط ترافیکی',cat:'ایمنی کارگاهی',img:'images/nuvex-concept/12_traffic_cone.jpg',desc:'تصویر مفهومی برای چیدمان فروشگاه.'},
+    {id:13,name:'تابلو خروج اضطراری',cat:'ایمنی کارگاهی',img:'images/nuvex-concept/13_emergency_exit_sign.jpg',desc:'تصویر مفهومی؛ مقررات نصب به محل بستگی دارد.'},
+    {id:14,name:'تابلو هشدار کف لغزنده',cat:'ایمنی کارگاهی',img:'images/nuvex-concept/14_caution_floor_sign.jpg',desc:'تصویر مفهومی برای نمایش رابط.'},
+    {id:15,name:'مانع ایمنی',cat:'ایمنی کارگاهی',img:'images/nuvex-concept/15_safety_barrier.jpg',desc:'تصویر مفهومی؛ نوع و ابعاد واقعی مشخص نشده.'},
+    {id:16,name:'کپسول آتش‌نشانی · تصویر کمپین',cat:'آتش‌نشانی',img:'images/nuvex-concept/16_fire_extinguisher_hero.jpg',desc:'تصویر مفهومی تولیدشده با هوش مصنوعی؛ محصول واقعی را معرفی نمی‌کند.'}
   ];
   const grid = document.getElementById('productGrid');
   const form = document.getElementById('leadForm');
+  const membershipForm = document.getElementById('membershipForm');
   let activeFilter = 'همه';
   const esc = value => String(value).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
   function setupHeroWeather() {
@@ -136,29 +147,108 @@
   function setupHeroCamera() {
     const hero = document.querySelector('.hero-reference');
     const camera = document.querySelector('.hero-reference-camera');
-    if (!hero || !camera || reduced) return;
+    if (!hero || !camera || typeof camera.animate !== 'function') return;
+    const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const mobileQuery = window.matchMedia('(max-width: 720px)');
+    const finePointer = window.matchMedia('(pointer: fine)');
+    let shot = null;
+    let visible = true;
+    let frame = 0;
+    let lastTime = 0;
     let targetX = 0;
     let targetY = 0;
     let currentX = 0;
     let currentY = 0;
-    let frame;
+
+    // Moving the image down reveals the upper scene: a crane-up. The next
+    // leg trucks alongside the workers. The loop returns without a hard cut.
+    const buildShot = () => {
+      const progress = shot ? (Number(shot.currentTime) || 0) / 28000 : 0;
+      shot?.cancel();
+      shot = null;
+      if (motionQuery.matches) return;
+      const xFactor = mobileQuery.matches ? .58 : 1;
+      const yFactor = mobileQuery.matches ? .72 : 1;
+      const poses = [
+        {offset: 0, x: 4.2, y: -5.8, scale: 1.24, yaw: -2.4, pitch: 2.1, roll: -.55},
+        {offset: .26, x: 2.1, y: 3.2, scale: 1.18, yaw: -1.2, pitch: .2, roll: -.12},
+        {offset: .65, x: -4.8, y: 2.5, scale: 1.21, yaw: 2.1, pitch: -.3, roll: .35},
+        {offset: .84, x: -2.3, y: -1.6, scale: 1.25, yaw: .8, pitch: 1.2, roll: .05},
+        {offset: 1, x: 4.2, y: -5.8, scale: 1.24, yaw: -2.4, pitch: 2.1, roll: -.55}
+      ];
+      shot = camera.animate(poses.map(pose => ({
+        offset: pose.offset,
+        easing: 'cubic-bezier(.4, 0, .3, 1)',
+        transform: `perspective(1600px) translate3d(${pose.x * xFactor}%, ${pose.y * yFactor}%, 0) rotateX(${pose.pitch}deg) rotateY(${pose.yaw * xFactor}deg) rotateZ(${pose.roll}deg) scale(${pose.scale})`
+      })), {duration: 28000, iterations: Infinity, fill: 'both'});
+      shot.currentTime = progress * 28000;
+    };
     const move = event => {
+      if (motionQuery.matches || !finePointer.matches || event.pointerType === 'touch') return;
       const rect = hero.getBoundingClientRect();
-      targetX = ((event.clientX - rect.left) / rect.width - .5) * -18;
-      targetY = ((event.clientY - rect.top) / rect.height - .5) * -12;
+      targetX = ((event.clientX - rect.left) / rect.width - .5) * -12;
+      targetY = ((event.clientY - rect.top) / rect.height - .5) * -8;
     };
     const leave = () => { targetX = 0; targetY = 0; };
-    const tick = () => {
-      currentX += (targetX - currentX) * .045;
-      currentY += (targetY - currentY) * .045;
+    const tick = time => {
+      const delta = lastTime ? Math.min(time - lastTime, 64) : 16;
+      lastTime = time;
+      const smoothing = 1 - Math.exp(-delta / 230);
+      currentX += (targetX - currentX) * smoothing;
+      currentY += (targetY - currentY) * smoothing;
       camera.style.setProperty('--pointer-x', `${currentX.toFixed(2)}px`);
       camera.style.setProperty('--pointer-y', `${currentY.toFixed(2)}px`);
       frame = requestAnimationFrame(tick);
     };
+    const syncPlayback = () => {
+      const running = visible && !document.hidden && !motionQuery.matches;
+      if (shot) {
+        if (running) shot.play();
+        else shot.pause();
+      }
+      hero.dataset.cameraState = motionQuery.matches ? 'static' : running ? 'playing' : 'paused';
+      cancelAnimationFrame(frame);
+      frame = 0;
+      lastTime = 0;
+      if (running && finePointer.matches) frame = requestAnimationFrame(tick);
+      if (motionQuery.matches || !finePointer.matches) {
+        leave();
+        currentX = 0;
+        currentY = 0;
+        camera.style.removeProperty('--pointer-x');
+        camera.style.removeProperty('--pointer-y');
+      }
+    };
+    const updateShot = () => { buildShot(); syncPlayback(); };
+    const observer = new IntersectionObserver(entries => {
+      visible = entries[0].isIntersecting;
+      syncPlayback();
+    }, {threshold: 0});
+    observer.observe(hero);
     hero.addEventListener('pointermove', move, {passive:true});
     hero.addEventListener('pointerleave', leave, {passive:true});
-    tick();
-    window.addEventListener('pagehide', () => { cancelAnimationFrame(frame); hero.removeEventListener('pointermove', move); hero.removeEventListener('pointerleave', leave); }, {once:true});
+    document.addEventListener('visibilitychange', syncPlayback);
+    motionQuery.addEventListener('change', updateShot);
+    mobileQuery.addEventListener('change', updateShot);
+    finePointer.addEventListener('change', syncPlayback);
+    updateShot();
+    window.addEventListener('pageshow', syncPlayback);
+    const onPageHide = event => {
+      cancelAnimationFrame(frame);
+      shot?.pause();
+      if (event.persisted) return;
+      shot?.cancel();
+      observer.disconnect();
+      hero.removeEventListener('pointermove', move);
+      hero.removeEventListener('pointerleave', leave);
+      document.removeEventListener('visibilitychange', syncPlayback);
+      motionQuery.removeEventListener('change', updateShot);
+      mobileQuery.removeEventListener('change', updateShot);
+      finePointer.removeEventListener('change', syncPlayback);
+      window.removeEventListener('pageshow', syncPlayback);
+      window.removeEventListener('pagehide', onPageHide);
+    };
+    window.addEventListener('pagehide', onPageHide);
   }
   setupHeroCamera();
   const scrollToElement = el => {
@@ -170,9 +260,18 @@
   function renderProducts() {
     if (!grid) return;
     const visible = activeFilter === 'همه' ? products : products.filter(p => p.cat === activeFilter);
-    grid.innerHTML = visible.map(p => `<article class="product-card"><div class="product-photo"><img src="${esc(p.img)}" alt="${esc(p.name)}" width="1200" height="800" loading="lazy"></div><div class="product-content"><span class="category">${esc(p.cat)}</span><h3>${esc(p.name)}</h3><p>${esc(p.desc)}</p><div class="product-bottom"><small>قیمت: استعلام</small><button type="button" data-product="${p.id}">استعلام ↗</button></div></div></article>`).join('');
+    grid.innerHTML = visible.map(p => `<article class="product-card"><div class="product-photo"><img src="${esc(p.img)}" alt="تصویر مفهومی ${esc(p.name)}" width="1200" height="800" loading="lazy"></div><div class="product-content"><span class="category">${esc(p.cat)} · طرح مفهومی</span><h3>${esc(p.name)}</h3><p>${esc(p.desc)}</p><div class="product-bottom"><small>قیمت: استعلام</small><button type="button" data-product="${p.id}">استعلام ↗</button></div></div></article>`).join('');
   }
   renderProducts();
+  const productHero=document.querySelector('.commerce-hero')||document.querySelector('.page-hero');
+  let orbitGallery=null;
+  if(productHero && grid){
+    orbitGallery=document.createElement('section');orbitGallery.className='product-orbit';orbitGallery.setAttribute('aria-labelledby','product-orbit-title');
+    orbitGallery.innerHTML='<div class="product-orbit-head"><span class="eyebrow">NUVEX · ۱۶ تصویر مفهومی</span><h2 id="product-orbit-title">کاتالوگ تصویری</h2><p>یک تصویر دایره‌ای را انتخاب کنید تا عکس کامل آن را ببینید.</p></div><div class="orbit-stage"><div class="orbit-track" aria-hidden="true"></div><div class="orbit-center"><img alt="تصویر مفهومی کلاه ایمنی" src="images/nuvex-concept/01_safety_helmet.jpg"><span>NUVEX<br>HSE</span></div><div class="orbit-items"></div></div><p class="orbit-caption" aria-live="polite">۱۶ تصویر · برای بزرگ‌نمایی انتخاب کنید</p>';
+    productHero.after(orbitGallery);
+    const stage=orbitGallery.querySelector('.orbit-stage'),items=orbitGallery.querySelector('.orbit-items'),center=orbitGallery.querySelector('.orbit-center img');
+    products.forEach((p,i)=>{const angle=(i/products.length)*Math.PI*2-Math.PI/2,x=50+41*Math.cos(angle),y=50+41*Math.sin(angle);const b=document.createElement('button');b.type='button';b.className='orbit-thumb';b.dataset.orbitProduct=String(p.id);b.setAttribute('aria-label',`بزرگ‌نمایی تصویر ${p.name}`);b.style.left=`${x}%`;b.style.top=`${y}%`;b.innerHTML=`<img src="${esc(p.img)}" alt="" loading="lazy"><span>${String(i+1).padStart(2,'0')}</span>`;items.append(b);});
+  }
   const filterButtons = [...document.querySelectorAll('#filters [data-filter]')];
   function setProductFilter(value) {
     activeFilter = value;
@@ -188,6 +287,38 @@
     setProductFilter(button.dataset.categoryFilter);
     scrollToElement(document.getElementById('filters'));
   }));
+  const imageDialog=document.createElement('dialog');
+  imageDialog.className='product-lightbox';
+  imageDialog.setAttribute('aria-label','نمایش بزرگ تصویر مفهومی محصول');
+  imageDialog.innerHTML='<button class="lightbox-close" type="button" aria-label="بستن تصویر">×</button><img alt=""><p class="lightbox-caption"></p><small>تصویر مفهومی؛ مشخصات محصول واقعی را تأیید نمی‌کند.</small><a class="lightbox-quote" href="contact.html#contact">استعلام / سفارش ↗</a>';
+  document.body.append(imageDialog);
+  imageDialog.querySelector('.lightbox-close').addEventListener('click',()=>imageDialog.close());
+  imageDialog.addEventListener('click',event=>{if(event.target===imageDialog)imageDialog.close();});
+  document.querySelector('.equipment-wall')?.addEventListener('click',event=>{
+    const trigger=event.target.closest('[data-equipment-image]');
+    if(!trigger)return;
+    const product=products.find(item=>item.id===Number(trigger.dataset.equipmentImage));
+    if(!product)return;
+    imageDialog.querySelector('img').src=product.img;
+    imageDialog.querySelector('img').alt=`تصویر مفهومی ${product.name}`;
+    imageDialog.querySelector('.lightbox-caption').textContent=product.name;
+    imageDialog.querySelector('.lightbox-quote').setAttribute('aria-label',`استعلام یا سفارش ${product.name}`);
+    imageDialog.showModal();
+  });
+  orbitGallery?.addEventListener('click',event=>{
+    const trigger=event.target.closest('[data-orbit-product]');
+    if(!trigger)return;
+    const product=products.find(item=>item.id===Number(trigger.dataset.orbitProduct));
+    if(!product)return;
+    imageDialog.querySelector('img').src=product.img;
+    imageDialog.querySelector('img').alt=`تصویر مفهومی ${product.name}`;
+    imageDialog.querySelector('.lightbox-caption').textContent=product.name;
+    orbitGallery.querySelector('.orbit-center img').src=product.img;
+    orbitGallery.querySelector('.orbit-center img').alt=`تصویر مفهومی ${product.name}`;
+    orbitGallery.querySelector('.orbit-caption').textContent=`${product.name} · تصویر مفهومی`;
+    orbitGallery.querySelectorAll('.orbit-thumb').forEach(card=>card.classList.toggle('is-active',card===trigger));
+    imageDialog.showModal();
+  });
   grid?.addEventListener('click', event => {
     const button = event.target.closest('[data-product]');
     if (!button) return;
@@ -206,11 +337,49 @@
     menuToggle?.setAttribute('aria-expanded', String(open));
     menuToggle?.setAttribute('aria-label', open ? 'بستن منو' : 'باز کردن منو');
   }
-  menuToggle?.addEventListener('click', () => setMenu(menuToggle.getAttribute('aria-expanded') !== 'true'));
+  if (menu) menuToggle?.addEventListener('click', () => setMenu(menuToggle.getAttribute('aria-expanded') !== 'true'));
   menu?.querySelectorAll('a').forEach(link => link.addEventListener('click', () => setMenu(false)));
   document.addEventListener('keydown', event => { if (event.key === 'Escape') setMenu(false); });
 
+  const feedbackForm=document.getElementById('feedbackForm');
+  feedbackForm?.addEventListener('submit',async event=>{
+    event.preventDefault();const data=new FormData(feedbackForm);const status=document.getElementById('feedbackStatus');
+    if(String(data.get('website')||'').trim())return;
+    if(!data.get('privacyConsent')){status.textContent='برای ارسال، لطفاً توضیح حریم خصوصی را تأیید کنید.';status.dataset.error='true';return;}
+    const payload={name:String(data.get('name')||'').trim(),phone:String(data.get('phone')||'').trim(),requestType:'سایر درخواست‌ها',message:`نوع بازخورد: ${String(data.get('feedbackType')||'نظر')}\n\n${String(data.get('message')||'').trim()}\n\nرضایت استفاده از اطلاعات تماس برای پیگیری: بله`,source:'وب‌سایت NUVEX HSE · بازخورد'};
+    if(!payload.name||!payload.phone||!payload.message.trim()){status.textContent='نام، شماره تماس و متن بازخورد الزامی است.';status.dataset.error='true';return;}
+    const submit=feedbackForm.querySelector('[type=submit]'),original=submit.textContent;submit.disabled=true;submit.textContent='در حال ارسال…';status.textContent='';status.dataset.error='false';
+    try{const response=await fetch(LEADS_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});const result=await response.json().catch(()=>({}));if(!response.ok)throw new Error(result.error||'ثبت بازخورد ناموفق بود');feedbackForm.reset();status.textContent='بازخورد شما ثبت شد؛ اطلاعات تماس فقط برای پیگیری استفاده می‌شود.';}
+    catch(_){status.dataset.error='true';status.textContent='ارسال خودکار از این میزبان در دسترس نیست؛ لطفاً از پیوند واتساپ همین بخش استفاده کنید.';}
+    finally{submit.disabled=false;submit.textContent=original;}
+  });
   const status = document.getElementById('formStatus');
+  const memberStatus=document.getElementById('membershipStatus');
+  membershipForm?.addEventListener('submit',async event=>{
+    event.preventDefault();
+    const data=new FormData(membershipForm);
+    if(String(data.get('website')||'').trim())return;
+    if(!data.get('consent')){memberStatus.textContent='برای ارسال درخواست، رضایت تماس را تأیید کنید.';return;}
+    const details=[
+      'درخواست عضویت در جامعهٔ NUVEX HSE',
+      `ایمیل: ${String(data.get('email')||'').trim()||'ثبت نشده'}`,
+      `شهر: ${String(data.get('city')||'').trim()||'ثبت نشده'}`,
+      `سازمان: ${String(data.get('organization')||'').trim()||'ثبت نشده'}`,
+      `سمت/حوزهٔ کاری: ${String(data.get('role')||'').trim()||'ثبت نشده'}`,
+      `علاقه‌مندی: ${String(data.get('interest')||'')}`,
+      'رضایت تماس برای پیگیری: بله'
+    ].join('\n');
+    const payload={name:String(data.get('name')||'').trim(),phone:String(data.get('phone')||'').trim(),requestType:'سایر درخواست‌ها',message:details,source:'وب‌سایت NUVEX HSE · عضویت'};
+    const submit=membershipForm.querySelector('[type="submit"]'),original=submit.textContent;
+    submit.disabled=true;submit.textContent='در حال ارسال…';memberStatus.textContent='';
+    try{
+      const response=await fetch(LEADS_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+      const result=await response.json().catch(()=>({}));
+      if(!response.ok)throw new Error(result.error||'ثبت درخواست ناموفق بود');
+      membershipForm.reset();memberStatus.textContent='درخواست عضویت ثبت شد؛ برای پیگیری با شما تماس می‌گیریم.';
+    }catch(_){memberStatus.textContent='ارسال از این میزبان انجام نشد؛ لطفاً از فرم تماس یا واتساپ استفاده کنید.';}
+    finally{submit.disabled=false;submit.textContent=original;}
+  });
   form?.addEventListener('submit', async event => {
     event.preventDefault();
     const data = new FormData(form);
@@ -220,7 +389,7 @@
       phone:String(data.get('phone') || '').trim(),
       requestType:String(data.get('requestType') || ''),
       message:String(data.get('message') || ''),
-      source:'وب‌سایت TALEGHANI.HSE'
+      source:'وب‌سایت NUVEX HSE'
     };
     if (!payload.name || !payload.phone) { status.textContent = 'نام و شماره تماس الزامی است.'; return; }
     const submit = form.querySelector('[type="submit"]');
