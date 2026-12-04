@@ -14,6 +14,125 @@
   const form = document.getElementById('leadForm');
   let activeFilter = 'همه';
   const esc = value => String(value).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+  function setupHeroWeather() {
+    const canvas = document.querySelector('.hero-weather');
+    const host = canvas?.parentElement;
+    if (!canvas || !host || reduced) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+    let width = 0;
+    let height = 0;
+    let drops = [];
+    let leaves = [];
+    let rainSpeed = 1;
+    let windDirection = -1;
+    const weather = canvas.dataset.weather || 'rain';
+    const count = () => Math.min(150, Math.max(55, Math.round(width / 8)));
+    const makeDrop = initial => ({
+      x: Math.random() * width,
+      y: initial ? Math.random() * height : -30,
+      length: 10 + Math.random() * 22,
+      speed: 9 + Math.random() * 8,
+      drift: -1.8 - Math.random() * 1.5,
+      opacity: .15 + Math.random() * .35
+    });
+    const makeLeaf = initial => ({
+      x: Math.random() * width,
+      y: initial ? Math.random() * height : -24,
+      size: 3 + Math.random() * 4,
+      speed: .35 + Math.random() * .75,
+      sway: .25 + Math.random() * .65,
+      phase: Math.random() * Math.PI * 2,
+      rotation: Math.random() * Math.PI,
+      spin: -.018 + Math.random() * .036,
+      opacity: .16 + Math.random() * .25,
+      color: ['#d97732','#e7a33d','#b94b2c','#f0c15a'][Math.floor(Math.random() * 4)]
+    });
+    const resize = () => {
+      const rect = host.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = Math.max(1, rect.width);
+      height = Math.max(1, rect.height);
+      canvas.width = Math.round(width * dpr);
+      canvas.height = Math.round(height * dpr);
+      canvas.style.width = `${width}px`;
+      canvas.style.height = `${height}px`;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      drops = Array.from({length: count()}, () => makeDrop(true));
+      leaves = Array.from({length: Math.min(14, Math.max(7, Math.round(width / 95)))}, () => makeLeaf(true));
+    };
+    let frame;
+    const draw = () => {
+      ctx.clearRect(0, 0, width, height);
+      ctx.lineWidth = 1;
+      drops.forEach(drop => {
+        ctx.beginPath();
+        ctx.moveTo(drop.x, drop.y);
+        ctx.lineTo(drop.x + drop.drift + windDirection * 2.5, drop.y + drop.length);
+        ctx.strokeStyle = `rgba(220,238,255,${drop.opacity})`;
+        ctx.stroke();
+        drop.y += drop.speed * rainSpeed;
+        drop.x += (drop.drift * .18) + (windDirection * .22);
+        if (drop.y > height + 35) Object.assign(drop, makeDrop(false));
+      });
+      leaves.forEach(leaf => {
+        ctx.save();
+        ctx.translate(leaf.x, leaf.y);
+        ctx.rotate(leaf.rotation);
+        ctx.globalAlpha = leaf.opacity;
+        ctx.fillStyle = leaf.color;
+        ctx.beginPath();
+        ctx.ellipse(0, 0, leaf.size, leaf.size * .52, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+        leaf.y += leaf.speed;
+        leaf.x += Math.sin(leaf.phase + leaf.y / 90) * leaf.sway + (windDirection * .18);
+        leaf.rotation += leaf.spin;
+        if (leaf.y > height + 25) Object.assign(leaf, makeLeaf(false));
+      });
+      frame = requestAnimationFrame(draw);
+    };
+    const observer = new ResizeObserver(resize);
+    observer.observe(host);
+    resize();
+    draw();
+    document.querySelector('[data-rain-speed]')?.addEventListener('input', event => { rainSpeed = Number(event.target.value); });
+    document.querySelector('[data-wind-direction]')?.addEventListener('input', event => { windDirection = Number(event.target.value); });
+    window.addEventListener('pagehide', () => { cancelAnimationFrame(frame); observer.disconnect(); }, {once:true});
+  }
+  setupHeroWeather();
+  function setupHeroAudio() {
+    const ambient = document.getElementById('heroAmbient');
+    const rainAudio = document.getElementById('heroRain');
+    const toggle = document.querySelector('[data-sound-toggle]');
+    if (!ambient || !rainAudio || !toggle) return;
+    ambient.volume = .13;
+    rainAudio.volume = .2;
+    let enabled = false;
+    const update = () => {
+      toggle.textContent = `صدای محیط: ${enabled ? 'روشن' : 'خاموش'}`;
+      toggle.setAttribute('aria-pressed', String(enabled));
+      toggle.classList.toggle('is-on', enabled);
+    };
+    toggle.addEventListener('click', async () => {
+      if (enabled) {
+        ambient.pause();
+        rainAudio.pause();
+        enabled = false;
+        update();
+        return;
+      }
+      try {
+        await Promise.all([ambient.play(), rainAudio.play()]);
+        enabled = true;
+        update();
+      } catch (_) {
+        toggle.textContent = 'برای پخش صدا دوباره بزنید';
+      }
+    });
+    update();
+  }
+  setupHeroAudio();
   const scrollToElement = el => {
     if (!el) return;
     const top = el.getBoundingClientRect().top + window.scrollY - 88;
