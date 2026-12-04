@@ -133,6 +133,34 @@
     update();
   }
   setupHeroAudio();
+  function setupHeroCamera() {
+    const hero = document.querySelector('.hero-reference');
+    const camera = document.querySelector('.hero-reference-camera');
+    if (!hero || !camera || reduced) return;
+    let targetX = 0;
+    let targetY = 0;
+    let currentX = 0;
+    let currentY = 0;
+    let frame;
+    const move = event => {
+      const rect = hero.getBoundingClientRect();
+      targetX = ((event.clientX - rect.left) / rect.width - .5) * -18;
+      targetY = ((event.clientY - rect.top) / rect.height - .5) * -12;
+    };
+    const leave = () => { targetX = 0; targetY = 0; };
+    const tick = () => {
+      currentX += (targetX - currentX) * .045;
+      currentY += (targetY - currentY) * .045;
+      camera.style.setProperty('--pointer-x', `${currentX.toFixed(2)}px`);
+      camera.style.setProperty('--pointer-y', `${currentY.toFixed(2)}px`);
+      frame = requestAnimationFrame(tick);
+    };
+    hero.addEventListener('pointermove', move, {passive:true});
+    hero.addEventListener('pointerleave', leave, {passive:true});
+    tick();
+    window.addEventListener('pagehide', () => { cancelAnimationFrame(frame); hero.removeEventListener('pointermove', move); hero.removeEventListener('pointerleave', leave); }, {once:true});
+  }
+  setupHeroCamera();
   const scrollToElement = el => {
     if (!el) return;
     const top = el.getBoundingClientRect().top + window.scrollY - 88;
