@@ -27,7 +27,7 @@ window.nvxHelmetSvg = '<svg class="nvx-shape" viewBox="0 0 200 150" aria-hidden=
 
   filters.addEventListener('click', e => { if (e.target.closest('[data-filter]') && !state.keepSub) { state.sub = ''; state.brand = ''; } }, true);
   const rerender = cat => { state.keepSub = true; filters.querySelector(`[data-filter="${CSS.escape(cat)}"]`)?.click(); state.keepSub = false; };
-  const go = (cat, sub = '', brand = '') => { state.sub = sub; state.brand = brand; rerender(cat); closeMega(); };
+  const go = state.go = (cat, sub = '', brand = '') => { state.sub = sub; state.brand = brand; rerender(cat); closeMega(); };
   chips?.addEventListener('click', e => { const c = e.target.closest('[data-chip]'); if (c) { state.sub = c.dataset.chip; state.brand = ''; rerender(activeCat()); } });
   brandChips?.addEventListener('click', e => { const c = e.target.closest('[data-brand]'); if (c) { state.brand = c.dataset.brand; rerender(activeCat()); } });
   let t; search?.addEventListener('input', () => { clearTimeout(t); t = setTimeout(() => { state.query = search.value; if (state.query.trim()) go('همه'); else rerender(activeCat()); }, 160); });

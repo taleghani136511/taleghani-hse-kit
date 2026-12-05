@@ -59,5 +59,14 @@
     tabs.innerHTML = [{ key: '', label: 'همه' }, ...d.types].map(t => `<button type="button" data-type="${t.key}">${t.label}</button>`).join('');
     brandRow.innerHTML = '<span>برند:</span>' + ['', ...d.brands].map(b => `<button type="button" data-brand="${b}">${b || 'همه'}</button>`).join('');
     render();
+    const pick = ids => ids.map(id => d.items.find(x => x.id === id));
+    const fan = document.getElementById('h10Fan');
+    if (fan) fan.innerHTML = pick(['co2', 'powder', 'wheeled-powder']).map((it, i) => `<div class="h10-card" style="--i:${i - 1}">${svg(it)}<b>${esc(it.name)}</b></div>`).join('');
+    const strip = document.getElementById('extStrip');
+    if (strip && window.nvxWall) {
+      const firstOf = t => d.items.find(x => x.type === t.key);
+      nvxWall(strip, d.types.map(t => ({ html: `<div class="tg-art">${svg(firstOf(t))}</div>`, label: t.label, href: `#t=${t.key}` })), { w: 230, h: 230, radius: 1000, step: 18 });
+      strip.addEventListener('click', e => { const a = e.target.closest('a[href^="#t="]'); if (!a || e.defaultPrevented) return; e.preventDefault(); st.type = a.getAttribute('href').slice(3); render(); document.getElementById('catalog').scrollIntoView({ behavior: 'smooth' }); });
+    }
   });
 })();
