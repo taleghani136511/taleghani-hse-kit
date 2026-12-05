@@ -74,3 +74,4 @@
   .ix .nvx-main .product-bottom small{display:none}
 }
 @media(prefers-reduced-motion:reduce){.nvx-mega{animation:none}.ix .nvx-main .product-card,.ix .product-photo img{transition:none}}
+.nvx-ppe-link{color:var(--ix-blue);background:#e8f1fa}.nvx-ppe-link:hover{background:var(--ix-blue);color:#fff}
