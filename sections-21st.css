@@ -1,0 +1,248 @@
+/* NUVEX HSE — responsive 21st.dev-inspired compositions, implemented in plain CSS. */
+
+/* Utility audio control: explicit user playback only; the equalizer moves only while active. */
+.ix-ambient-control{display:inline-flex;align-items:center;gap:6px;flex:none}
+.ix-ambient-button{width:32px;height:32px;padding:0;display:grid;place-items:center;border:1px solid rgba(255,255,255,.28);border-radius:50%;background:rgba(255,255,255,.1);color:#fff;cursor:pointer;transition:background .2s ease,transform .2s ease}
+.ix-ambient-button:hover{background:rgba(255,255,255,.22);transform:scale(1.04)}
+.ix-ambient-button:focus-visible,.ix-feedback-tab:focus-visible,.ix-henry-tab:focus-visible,.ix-media-switch:focus-visible,.ix-rail-card:focus-visible{outline:3px solid #f5b335;outline-offset:3px}
+.ix-ambient-button svg{width:16px;height:16px;fill:currentColor}
+.ix-equalizer{height:15px;display:flex;align-items:center;gap:2px}
+.ix-equalizer i{display:block;width:2px;height:4px;border-radius:3px;background:#bfe4ff;transform-origin:center}
+.ix-ambient-control.ix-playing .ix-equalizer i{animation:ix-equalize .72s ease-in-out infinite alternate}
+.ix-ambient-control.ix-playing .ix-equalizer i:nth-child(2){animation-delay:-.34s}
+.ix-ambient-control.ix-playing .ix-equalizer i:nth-child(3){animation-delay:-.16s}
+@keyframes ix-equalize{to{height:14px}}
+
+/* Full-screen bilingual glow horizon on the home page. */
+.ix-horizon{position:relative;isolation:isolate;min-height:100vh;min-height:100svh;display:grid;place-items:center;overflow:hidden;padding:48px 20px;color:#fff;text-align:center;background:radial-gradient(ellipse at 50% 105%,rgba(24,112,202,.25),transparent 45%),linear-gradient(180deg,#050b14 0%,#07111f 62%,#081321 100%)}
+.ix-horizon::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.12;background-image:linear-gradient(rgba(130,179,230,.22) 1px,transparent 1px),linear-gradient(90deg,rgba(130,179,230,.22) 1px,transparent 1px);background-size:54px 54px;mask-image:linear-gradient(to bottom,#000,transparent 86%)}
+.ix-horizon-glow{position:absolute;z-index:-1;left:50%;bottom:7%;width:min(1100px,115vw);height:34%;transform:translateX(-50%);border-radius:50%;background:radial-gradient(ellipse at center,rgba(26,127,255,.65),rgba(10,87,195,.3) 32%,rgba(8,45,105,.08) 62%,transparent 72%);filter:blur(22px);animation:ix-horizon-pulse 5.5s ease-in-out infinite alternate}
+.ix-horizon-glow::after{content:"";position:absolute;left:8%;right:8%;top:49%;height:2px;background:linear-gradient(90deg,transparent,rgba(143,197,255,.1),#65aaff 50%,rgba(143,197,255,.1),transparent);box-shadow:0 0 30px 8px rgba(50,131,255,.5)}
+.ix-horizon-content{width:min(900px,100%);position:relative;z-index:1;display:grid;justify-items:center;gap:18px}
+.ix-horizon-kicker{color:#a9c7e8;font-size:13px;font-weight:800;letter-spacing:.2em}
+.ix-horizon h1{display:grid;gap:10px;color:#fff;font-size:clamp(38px,7vw,82px);font-weight:900;line-height:1.12;text-shadow:0 8px 44px rgba(0,0,0,.4)}
+.ix-horizon h1 .ix-horizon-en{font-size:1em;direction:ltr;letter-spacing:-.045em}
+.ix-horizon h1 .ix-horizon-fa{font-size:.45em;color:#d7eaff;letter-spacing:0}
+.ix-horizon-link{display:inline-flex;align-items:center;gap:10px;margin-top:22px;padding:12px 20px;border:1px solid rgba(190,220,255,.34);border-radius:999px;color:#e5f2ff!important;text-decoration:none;background:rgba(255,255,255,.06);backdrop-filter:blur(10px);transition:background .25s ease,transform .25s ease}
+.ix-horizon-link:hover{background:rgba(255,255,255,.13);transform:translateY(-2px)}
+@keyframes ix-horizon-pulse{to{opacity:.72;transform:translateX(-50%) scaleX(1.06)}}
+
+/* Group/team feature on the home page. */
+.ix-team-section{padding:88px 0;background:#fff;overflow:hidden}
+.ix-team-layout{display:grid;grid-template-columns:.95fr 1.05fr;gap:clamp(28px,6vw,76px);align-items:center}
+.ix-team-copy h2{font-size:clamp(28px,4vw,44px);margin:8px 0 16px}
+.ix-team-copy>p{max-width:560px;margin:0;color:var(--ix-muted);font-size:17px}
+.ix-team-photo{position:relative;margin:0;overflow:hidden;min-height:340px;aspect-ratio:1.28;border-radius:30px 110px 30px 30px;background:var(--ix-ice);box-shadow:0 24px 60px -34px rgba(10,46,79,.55)}
+.ix-team-photo img{width:100%;height:100%;min-height:340px;position:absolute;inset:0;object-fit:cover}
+.ix-team-photo figcaption{position:absolute;inset-inline-start:16px;bottom:16px;padding:8px 13px;border-radius:999px;background:rgba(5,20,35,.76);color:#fff;font-size:12px;backdrop-filter:blur(8px)}
+.ix-team-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:28px}
+.ix-team-stat{padding:14px 12px;border:1px solid var(--ix-line);border-radius:14px;background:var(--ix-ice)}
+.ix-team-stat b{display:block;color:var(--ix-blue);font-size:clamp(22px,3vw,30px);line-height:1.2}
+.ix-team-stat span{display:block;margin-top:5px;color:var(--ix-muted);font-size:12px;line-height:1.55}
+
+/* Accessible sample feedback tabs and two opposing, hover-pausable marquees. */
+.ix-feedback{padding:78px 0;background:var(--ix-ice);overflow:hidden}
+.ix-feedback-head{max-width:760px;margin:0 auto 26px;text-align:center}
+.ix-feedback-head h2{font-size:clamp(25px,3.5vw,38px);margin:8px 0 10px}
+.ix-feedback-head p{margin:0;color:var(--ix-muted)}
+.ix-feedback-tabs{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:0 auto 25px}
+.ix-feedback-tab{font:inherit;font-weight:800;border:1px solid var(--ix-line);border-radius:999px;background:#fff;color:var(--ix-ink);padding:9px 20px;cursor:pointer;transition:background .2s ease,color .2s ease,border-color .2s ease}
+.ix-feedback-tab[aria-selected="true"]{background:var(--ix-blue);border-color:var(--ix-blue);color:#fff}
+.ix-feedback-panel{min-width:0}
+.ix-marquee-window{display:grid;gap:14px;overflow:hidden;padding:5px 0 12px;mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
+.ix-marquee-row{min-width:0;overflow:hidden}
+.ix-marquee-track{width:max-content;display:flex;align-items:stretch;gap:14px;direction:rtl;animation:ix-marquee-forward 46s linear infinite}
+.ix-marquee-row:nth-child(even) .ix-marquee-track{animation-name:ix-marquee-reverse}
+.ix-marquee-window:hover .ix-marquee-track,.ix-marquee-window:focus-within .ix-marquee-track{animation-play-state:paused}
+.ix-quote-card{width:min(390px,82vw);min-height:134px;display:grid;grid-template-columns:70px minmax(0,1fr);gap:14px;align-items:center;padding:14px;border:1px solid #e0e8ef;border-radius:18px;background:#fff;box-shadow:0 12px 35px -28px rgba(10,46,79,.45)}
+.ix-quote-thumb{width:70px;height:70px;overflow:hidden;border-radius:14px;background:var(--ix-ice)}
+.ix-quote-thumb img{width:100%;height:100%;object-fit:cover}
+.ix-quote-copy{min-width:0}
+.ix-quote-label{display:inline-block;margin-bottom:4px;padding:1px 9px;border-radius:999px;background:#fff0e8;color:#bd4c0b;font-size:11px;font-weight:900}
+.ix-quote-copy strong{display:block;color:var(--ix-ink);font-size:13px;line-height:1.6}
+.ix-quote-copy p{margin:4px 0 0;color:var(--ix-muted);font-size:12px;line-height:1.65}
+.ix-feedback-cta{display:flex;justify-content:center;margin-top:24px}
+@keyframes ix-marquee-forward{to{transform:translateX(50%)}}
+@keyframes ix-marquee-reverse{to{transform:translateX(-50%)}}
+
+/* Six-image consultation CTA. */
+.ix-cta-gallery{padding:82px 0;background:linear-gradient(145deg,#f5f9fc,#e9f2f8)}
+.ix-cta-gallery-layout{display:grid;grid-template-columns:.82fr 1.18fr;gap:clamp(28px,5vw,64px);align-items:center}
+.ix-cta-gallery-copy h2{font-size:clamp(29px,4vw,44px);margin:8px 0 12px}
+.ix-cta-gallery-copy p{max-width:450px;margin:0 0 23px;color:var(--ix-muted);font-size:17px}
+.ix-gallery-six{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:clamp(105px,13vw,175px);gap:10px;perspective:800px}
+.ix-gallery-six figure{position:relative;margin:0;overflow:hidden;border-radius:16px;background:#dbe7ef;box-shadow:0 12px 30px -20px rgba(10,46,79,.48);animation:ix-gallery-drift 7s ease-in-out infinite alternate}
+.ix-gallery-six figure:nth-child(2n){animation-delay:-2.6s}
+.ix-gallery-six figure:nth-child(3n){animation-delay:-4s}
+.ix-gallery-six img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.ix-gallery-six figure:hover img{transform:scale(1.07)}
+@keyframes ix-gallery-drift{to{transform:translateY(-5px) rotate(.35deg)}}
+
+/* Minimal About hero and Henry-inspired portfolio panel. */
+.ix-hero-10{padding:clamp(54px,8vw,104px) 0;background:#fff}
+.ix-hero-10>.ix-wrap{display:grid;grid-template-columns:1.05fr .75fr;gap:clamp(30px,8vw,115px);align-items:center}
+.ix-hero-10-copy{max-width:680px}
+.ix-hero-10-copy .ix-crumb{color:var(--ix-muted)}
+.ix-hero-10-copy h1{max-width:650px;font-size:clamp(38px,6vw,72px);letter-spacing:-.04em;line-height:1.16;margin:8px 0 18px}
+.ix-hero-10-copy>p{max-width:590px;margin:0 0 25px;color:var(--ix-muted);font-size:18px}
+.ix-hero-10-portrait{position:relative;width:min(100%,380px);justify-self:center;margin:0;padding:9px;border-radius:46% 46% 24px 24px;background:linear-gradient(145deg,#e5f2fb,#fff);box-shadow:0 30px 65px -38px rgba(10,46,79,.55)}
+.ix-hero-10-portrait img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:inherit}
+.ix-hero-10-portrait figcaption{position:absolute;inset-inline:18px;bottom:20px;padding:9px 12px;border-radius:12px;background:rgba(8,35,58,.72);color:#fff;text-align:center;font-size:12px;backdrop-filter:blur(8px)}
+.ix-henry{padding:76px 0;background:#f0f5f8}
+.ix-henry-sheet{overflow:hidden;border:1px solid rgba(255,255,255,.14);border-radius:26px;background:linear-gradient(145deg,#0b2236,#0d385b 65%,#114a75);color:#eef7ff;box-shadow:0 28px 70px -38px rgba(5,25,44,.55)}
+.ix-henry-topline{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:15px 24px;border-bottom:1px solid rgba(255,255,255,.14);color:#b7d5eb;font-size:12px}
+.ix-henry-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:34px;align-items:center;padding:clamp(22px,4vw,48px)}
+.ix-henry-copy .ix-kick{color:#8fcaff}
+.ix-henry-copy h2{color:#fff;font-size:clamp(27px,4vw,44px);margin:8px 0 14px}
+.ix-henry-copy h2 mark{padding:0 .12em;border-radius:6px;background:#ff6a1a;color:#fff}
+.ix-henry-copy>p{color:#d5e4ef;margin:0 0 20px}
+.ix-henry-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}
+.ix-henry-tab{font:inherit;font-weight:700;border:1px solid rgba(255,255,255,.25);border-radius:999px;background:transparent;color:#eff8ff;padding:7px 13px;cursor:pointer}
+.ix-henry-tab[aria-pressed="true"]{background:#fff;color:#0b4f86;border-color:#fff}
+.ix-henry-note{padding:15px 17px;border:1px solid rgba(255,255,255,.16);border-radius:14px;background:rgba(255,255,255,.08)}
+.ix-henry-note h3{color:#fff;font-size:16px;margin-bottom:4px}
+.ix-henry-note p{margin:0;color:#d0e2f0;font-size:13px}
+.ix-henry-projects{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(110px,.75fr);grid-template-rows:repeat(3,minmax(90px,1fr));gap:10px;min-height:420px}
+.ix-henry-project{position:relative;min-width:0;min-height:0;margin:0;overflow:hidden;border:1px solid rgba(255,255,255,.23);border-radius:14px;background:#183b56}
+.ix-henry-project:first-child{grid-column:1;grid-row:1/4}
+.ix-henry-project:not(:first-child){grid-column:2}
+.ix-henry-project:nth-child(2){grid-row:1}
+.ix-henry-project:nth-child(3){grid-row:2}
+.ix-henry-project:nth-child(4){grid-row:3}
+.ix-henry-project img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.ix-henry-project:hover img{transform:scale(1.04)}
+.ix-henry-project figcaption{position:absolute;inset-inline:8px;bottom:8px;padding:6px 9px;border-radius:9px;background:rgba(4,18,30,.78);color:#fff;font-size:11px;text-align:center}
+
+/* Scroll expansion: sticky frame grows with scroll; media switch remains usable. */
+.ix-scroll-expansion{position:relative;height:168vh;height:168svh;background:#07111c}
+.ix-expansion-sticky{position:sticky;top:72px;height:calc(100vh - 72px);height:calc(100svh - 72px);display:grid;place-items:center;overflow:hidden;padding:18px}
+.ix-expansion-frame{position:relative;width:min(82vw,1280px);height:64vh;height:64svh;max-width:100%;max-height:100%;overflow:hidden;border-radius:28px;background:#102336;box-shadow:0 30px 90px rgba(0,0,0,.35);isolation:isolate}
+.ix-expansion-frame>[data-ix-media-image],.ix-expansion-frame>[data-ix-media-video]{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ix-expansion-frame::after{content:"";position:absolute;z-index:1;inset:35% 0 0;background:linear-gradient(transparent,rgba(4,14,24,.88));pointer-events:none}
+.ix-expansion-caption{position:absolute;z-index:2;inset-inline:clamp(16px,4vw,42px);bottom:clamp(16px,4vw,38px);display:flex;justify-content:space-between;align-items:flex-end;gap:24px;color:#fff}
+.ix-expansion-caption h2{color:#fff;font-size:clamp(22px,3.4vw,40px);margin:0 0 6px}
+.ix-expansion-caption p{max-width:620px;margin:0;color:#e3edf5;font-size:14px}
+.ix-media-switches{display:flex;flex:none;gap:5px;padding:4px;border:1px solid rgba(255,255,255,.25);border-radius:999px;background:rgba(6,20,33,.58);backdrop-filter:blur(8px)}
+.ix-media-switch{font:inherit;font-weight:800;border:0;border-radius:999px;background:transparent;color:#fff;padding:7px 14px;cursor:pointer}
+.ix-media-switch.ix-selected{background:#fff;color:#0b4f86}
+
+/* WebGL shader fallback hero and lightweight blackhole scene. */
+.ix-shader-hero{isolation:isolate;min-height:580px;display:grid;align-items:center;background:radial-gradient(ellipse at 52% 58%,#245c9c,#10294c 48%,#071323 100%)}
+.ix-shader-canvas{position:absolute;z-index:-1;inset:0;width:100%;height:100%;pointer-events:none}
+.ix-shader-hero.ix-webgl-fallback{background:radial-gradient(ellipse at 70% 20%,rgba(255,106,26,.28),transparent 30%),radial-gradient(ellipse at 38% 54%,#1c5eaa,#10294c 55%,#071323 100%)}
+.ix-shader-hero .ix-wrap{position:relative;z-index:1}
+.ix-shader-hero .ix-crumb{color:#fff}
+.ix-shader-hero h1{max-width:680px}
+.ix-blackhole{position:relative;isolation:isolate;min-height:500px;display:grid;align-items:center;overflow:hidden;padding:78px 0;background:radial-gradient(ellipse at 75% 52%,#161f2e 0%,#08111d 38%,#04080e 78%);color:#fff}
+.ix-blackhole::before{content:"";position:absolute;z-index:-1;inset:0;background:radial-gradient(ellipse at 74% 52%,rgba(255,113,47,.12),transparent 29%),linear-gradient(90deg,rgba(4,8,14,.82),transparent 75%)}
+.ix-blackhole-canvas{position:absolute;z-index:-1;inset:0;width:100%;height:100%;pointer-events:none}
+.ix-blackhole-copy{position:relative;z-index:1;width:min(620px,100%);padding:22px 0}
+.ix-blackhole-copy .ix-kick{color:#ffb27e}
+.ix-blackhole-copy h2{max-width:600px;color:#fff;font-size:clamp(32px,5vw,56px);line-height:1.2;margin:9px 0 16px}
+.ix-blackhole-copy p{max-width:540px;margin:0;color:#d4dce5;font-size:17px}
+
+/* Horizontal hanging product rail with drag, native scroll, and clear selection. */
+.ix-skate-rail{padding:54px 0 60px;background:linear-gradient(180deg,#f1f6f9,#fff)}
+.ix-rail-shell{padding:clamp(18px,3vw,34px);border:1px solid var(--ix-line);border-radius:24px;background:#fff;box-shadow:0 24px 60px -42px rgba(10,46,79,.5)}
+.ix-rail-head{text-align:center;margin:0 auto 20px}
+.ix-rail-head h2{font-size:clamp(25px,3vw,36px);margin:5px 0 8px}
+.ix-rail-head p{margin:0;color:var(--ix-muted)}
+.ix-rail-track{display:flex;align-items:flex-start;gap:22px;overflow-x:auto;overflow-y:hidden;padding:38px 12px 18px;overscroll-behavior-inline:contain;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:#a8c7dc #edf3f7;touch-action:pan-x pan-y;cursor:grab}
+.ix-rail-track.ix-dragging{cursor:grabbing;scroll-snap-type:none;user-select:none}
+.ix-rail-card{position:relative;flex:0 0 clamp(170px,20vw,220px);display:flex;flex-direction:column;align-items:stretch;gap:7px;min-width:0;margin:0;padding:10px 10px 13px;border:1px solid #e0e8ee;border-radius:17px;background:#fff;color:var(--ix-ink);font:inherit;text-align:start;cursor:pointer;scroll-snap-align:start;transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s ease,border-color .25s ease}
+.ix-rail-card::before{content:"";position:absolute;z-index:1;top:-28px;left:50%;width:2px;height:28px;transform:translateX(-50%);background:linear-gradient(#b8c7d1,#71889a)}
+.ix-rail-card::after{content:"";position:absolute;z-index:2;top:-31px;left:calc(50% - 5px);width:8px;height:8px;border:2px solid #6d8292;border-radius:50%;background:#f8fbfd}
+.ix-rail-card img{width:100%;aspect-ratio:4/4.5;object-fit:cover;border-radius:11px;background:var(--ix-ice)}
+.ix-rail-card>span{font-weight:900;font-size:15px}
+.ix-rail-card>small{color:var(--ix-muted);font-size:12px}
+.ix-rail-card:hover{z-index:3;transform:translateY(-5px) rotate(-.5deg);border-color:#a9c9df;box-shadow:0 18px 32px -22px rgba(10,46,79,.45);animation:ix-rail-sway 1.3s ease-in-out infinite alternate}
+.ix-rail-card.ix-selected{border-color:var(--ix-orange);box-shadow:0 0 0 3px rgba(255,106,26,.16),0 18px 30px -22px rgba(10,46,79,.48)}
+.ix-rail-hint{margin:8px 0 0;text-align:center;color:var(--ix-muted);font-size:12px}
+.ix .product-card.ix-targeted{border-color:var(--ix-orange);box-shadow:0 0 0 4px rgba(255,106,26,.15),0 20px 42px -20px rgba(10,46,79,.4)}
+.ix .product-card{scroll-margin-top:120px}
+@keyframes ix-rail-sway{from{transform:translateY(-4px) rotate(-1.4deg)}to{transform:translateY(-8px) rotate(1.4deg)}}
+
+/* Additional photo-strip rhythm for the inner pages. */
+.ix-photo-strip{padding:76px 0;background:#fff}
+.ix-photo-strip-ice{background:var(--ix-ice)}
+.ix-photo-strip .ix-cards{align-items:stretch}
+.ix-photo-strip .ix-photo-card{height:100%}
+.ix-photo-strip .ix-photo-card .ix-body{min-height:125px}
+
+@media(max-width:900px){
+  .ix-henry-grid{grid-template-columns:1fr}
+  .ix-henry-projects{min-height:380px}
+  .ix-cta-gallery-layout{grid-template-columns:1fr}
+  .ix-cta-gallery-copy{text-align:center}
+  .ix-cta-gallery-copy p{margin-inline:auto}
+  .ix-team-layout{grid-template-columns:1fr 1fr;gap:26px}
+  .ix-rail-card{flex-basis:205px}
+}
+@media(max-width:760px){
+  .ix-util .ix-util-group:last-child{display:flex;gap:0;margin-inline-start:auto}
+  .ix-util .ix-util-group:last-child>a{display:none}
+  .ix-util .ix-util-group:first-child{gap:10px}
+  .ix-util .ix-util-group:first-child a:nth-child(2){display:none}
+  .ix-util .ix-ambient-control{display:inline-flex}
+  .ix-phero-media{display:flex!important;justify-self:center;margin-top:22px}
+  .ix-phero-media .ix-capsule{width:min(42vw,190px);height:min(54vw,235px);border-width:4px}
+  .ix-phero-media::before{width:92px;height:92px;inset-inline-start:-16px;top:-10px}
+  .ix-horizon{min-height:88svh;padding:40px 18px}
+  .ix-horizon h1{font-size:clamp(36px,11vw,56px)}
+  .ix-horizon h1 .ix-horizon-fa{font-size:.5em}
+  .ix-horizon-glow{bottom:10%;height:28%;filter:blur(16px)}
+  .ix-team-section{padding:58px 0}
+  .ix-team-layout{grid-template-columns:1fr;gap:24px}
+  .ix-team-photo{min-height:0;aspect-ratio:1.16;border-radius:24px 70px 24px 24px}
+  .ix-team-photo img{min-height:0}
+  .ix-team-stats{gap:7px;margin-top:20px}
+  .ix-team-stat{padding:11px 8px}
+  .ix-team-stat span{font-size:11px}
+  .ix-feedback{padding:58px 0}
+  .ix-quote-card{width:min(330px,84vw);grid-template-columns:58px minmax(0,1fr);gap:10px;min-height:122px;padding:11px}
+  .ix-quote-thumb{width:58px;height:58px}
+  .ix-quote-copy p{font-size:11px}
+  .ix-cta-gallery{padding:58px 0}
+  .ix-gallery-six{grid-auto-rows:110px;gap:7px}
+  .ix-gallery-six figure{border-radius:11px}
+  .ix-hero-10{padding:50px 0 58px}
+  .ix-hero-10>.ix-wrap{grid-template-columns:1fr;gap:25px}
+  .ix-hero-10-copy h1{font-size:clamp(38px,10vw,54px)}
+  .ix-hero-10-copy>p{font-size:16px}
+  .ix-hero-10-portrait{width:min(64vw,260px)}
+  .ix-henry{padding:55px 0}
+  .ix-henry-grid{padding:22px 18px;gap:22px}
+  .ix-henry-topline{padding:12px 17px;font-size:11px}
+  .ix-henry-projects{min-height:320px;grid-template-columns:minmax(0,1.2fr) minmax(90px,.8fr);grid-template-rows:repeat(3,minmax(70px,1fr));gap:7px}
+  .ix-scroll-expansion{height:145svh}
+  .ix-expansion-sticky{top:56px;height:calc(100svh - 56px);padding:12px}
+  .ix-expansion-frame{width:88vw;height:58svh;border-radius:21px}
+  .ix-expansion-caption{inset-inline:15px;bottom:15px;align-items:flex-start;flex-direction:column;gap:10px}
+  .ix-expansion-caption h2{font-size:clamp(20px,6vw,28px)}
+  .ix-expansion-caption p{font-size:12px}
+  .ix-media-switch{padding:6px 12px;font-size:13px}
+  .ix-shader-hero{min-height:600px;padding:45px 0}
+  .ix-shader-hero .ix-phero-media{display:flex!important}
+  .ix-shader-hero .ix-phero-media .ix-capsule{width:138px;height:176px;border-width:4px}
+  .ix-shader-canvas{opacity:.8}
+  .ix-blackhole{min-height:430px;padding:60px 0}
+  .ix-blackhole-copy h2{font-size:clamp(32px,9vw,44px)}
+  .ix-skate-rail{padding:38px 0 44px}
+  .ix-rail-shell{padding:19px 13px;border-radius:19px}
+  .ix-rail-track{gap:15px;padding:34px 9px 16px}
+  .ix-rail-card{flex-basis:172px;padding:8px;border-radius:14px}
+  .ix-rail-card>span{font-size:14px}
+  .ix-photo-strip{padding:56px 0}
+}
+@media(max-width:420px){
+  .ix-gallery-six{grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:92px;gap:5px}
+  .ix-team-stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .ix-team-stat b{font-size:20px}
+  .ix-henry-projects{min-height:280px}
+  .ix-rail-card{flex-basis:155px}
+}
+@media(prefers-reduced-motion:reduce){
+  .ix-horizon-glow,.ix-ambient-control.ix-playing .ix-equalizer i,.ix-marquee-track,.ix-gallery-six figure,.ix-rail-card:hover{animation:none!important}
+  .ix-horizon-link,.ix-ambient-button,.ix-feedback-tab,.ix-gallery-six img,.ix-henry-project img,.ix-rail-card{transition:none!important}
+  .ix-marquee-window{mask-image:none}
+}
