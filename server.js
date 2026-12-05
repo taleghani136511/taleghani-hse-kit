@@ -84,17 +84,40 @@ const server = http.createServer((req, res) => {
     });
     return;
   }
-  if (req.method !== 'GET') return send(res, 405, { ok: false, error: 'روش درخواست پشتیبانی نمی‌شود.' });
-  const requested = req.url === '/' ? '/index.html' : req.url.split('?')[0];
+  if (req.method !== 'GET' && req.method !== 'HEAD') return send(res, 405, { ok: false, error: 'روش درخواست پشتیبانی نمی‌شود.' });
+  const pathname = req.url.split('?')[0];
+  const requested = pathname === '/' ? '/index.html' : pathname;
   let decoded;
   try { decoded = decodeURIComponent(requested); }
   catch { return send(res, 400, { ok: false, error: 'مسیر نامعتبر است.' }); }
-  if (decoded.split('/').some(part => part.startsWith('.') || part === 'data') || /\.(?:zip|md|txt)$/i.test(decoded)) return send(res, 404, { ok: false, error: 'یافت نشد.' });
+  const isPublicProductCatalog = decoded === '/data/products.json';
+  if (decoded.split('/').some(part => part.startsWith('.') || (part === 'data' && !isPublicProductCatalog)) || /\.(?:zip|md|txt)$/i.test(decoded)) return send(res, 404, { ok: false, error: 'یافت نشد.' });
   const file = path.resolve(ROOT, '.' + requested);
   if (!file.startsWith(ROOT + path.sep) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) return send(res, 404, { ok: false, error: 'یافت نشد.' });
-  const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.json': 'application/json; charset=utf-8', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp', '.mp4': 'video/mp4', '.woff2': 'font/woff2', '.svg': 'image/svg+xml' };
-  res.writeHead(200, { 'Content-Type': types[path.extname(file).toLowerCase()] || 'application/octet-stream' });
-  fs.createReadStream(file).pipe(res);
+  const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.json': 'application/json; charset=utf-8', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp', '.mp4': 'video/mp4', '.mp3': 'audio/mpeg', '.wav': 'audio/wav', '.pdf': 'application/pdf', '.woff2': 'font/woff2', '.svg': 'image/svg+xml' };
+  const size = fs.statSync(file).size;
+  const headers = { 'Content-Type': types[path.extname(file).toLowerCase()] || 'application/octet-stream', 'Content-Length': size, 'Accept-Ranges': 'bytes', 'X-Content-Type-Options': 'nosniff' };
+  const range = req.headers.range;
+  let start = 0, end = size - 1, status = 200;
+  if (range) {
+    const match = /^bytes=(\d*)-(\d*)$/.exec(range);
+    if (!match || (!match[1] && !match[2])) {
+      res.writeHead(416, { 'Content-Range': `bytes */${size}` });
+      return res.end();
+    }
+    start = match[1] ? Number(match[1]) : Math.max(0, size - Number(match[2]));
+    end = match[1] && match[2] ? Math.min(Number(match[2]), size - 1) : size - 1;
+    if (start >= size || end < start) {
+      res.writeHead(416, { 'Content-Range': `bytes */${size}` });
+      return res.end();
+    }
+    status = 206;
+    headers['Content-Length'] = end - start + 1;
+    headers['Content-Range'] = `bytes ${start}-${end}/${size}`;
+  }
+  res.writeHead(status, headers);
+  if (req.method === 'HEAD' || size === 0) return res.end();
+  fs.createReadStream(file, { start, end }).pipe(res);
 });
 
 server.listen(PORT, '0.0.0.0', () => console.log(`NUVEX HSE backend listening on http://0.0.0.0:${PORT}`));

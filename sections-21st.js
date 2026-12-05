@@ -3,42 +3,7 @@
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const motionBehavior = reduceMotion ? 'auto' : 'smooth';
 
-  // Ambient audio: playback is only ever started from an explicit button click.
-  const ambientAudio = document.getElementById('ixAmbientAudio');
-  const ambientControl = document.querySelector('.ix-ambient-control');
-  const ambientButton = ambientControl?.querySelector('.ix-ambient-button');
-  const playIcon = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 3.8c0-.7.8-1.1 1.4-.7l9 6.2a.85.85 0 0 1 0 1.4l-9 6.2c-.6.4-1.4 0-1.4-.7z"/></svg>';
-  const pauseIcon = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 4.2c0-.7.5-1.2 1.2-1.2h1.7c.7 0 1.2.5 1.2 1.2v11.6c0 .7-.5 1.2-1.2 1.2H6.2c-.7 0-1.2-.5-1.2-1.2zm6.2 0c0-.7.5-1.2 1.2-1.2h1.4c.7 0 1.2.5 1.2 1.2v11.6c0 .7-.5 1.2-1.2 1.2h-1.4c-.7 0-1.2-.5-1.2-1.2z"/></svg>';
-  if (ambientAudio && ambientButton && ambientControl) {
-    ambientAudio.loop = true;
-    ambientAudio.volume = 0.35;
-    ambientAudio.preload = 'none';
-    const setAmbientState = (playing, persist = true) => {
-      ambientControl.classList.toggle('ix-playing', playing);
-      ambientButton.setAttribute('aria-label', playing ? 'توقف صدا' : 'پخش صدای محیط');
-      ambientButton.setAttribute('aria-pressed', String(playing));
-      ambientButton.innerHTML = playing ? pauseIcon : playIcon;
-      if (persist) {
-        try { localStorage.setItem('nuvex-ambient-enabled', playing ? '1' : '0'); } catch (_) {}
-      }
-    };
-    setAmbientState(false, false); // Never restore playback automatically after a refresh.
-    ambientButton.addEventListener('click', async () => {
-      if (!ambientAudio.paused) {
-        ambientAudio.pause();
-        setAmbientState(false);
-        return;
-      }
-      try {
-        await ambientAudio.play();
-        setAmbientState(true);
-      } catch (_) {
-        setAmbientState(false);
-      }
-    });
-    ambientAudio.addEventListener('pause', () => setAmbientState(false));
-    ambientAudio.addEventListener('play', () => setAmbientState(true));
-  }
+  // Page-specific spoken guidance is controlled by page-narration.js.
 
   // Henry-style About tabs: switch accessible explanatory content.
   const henryNotes = {

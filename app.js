@@ -2,24 +2,7 @@
 (() => {
   const LEADS_ENDPOINT = '/api/leads';
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const products = [
-    {id:1,name:'کلاه ایمنی',cat:'حفاظت فردی',img:'images/nuvex-concept/01_safety_helmet.jpg',desc:'تصویر مفهومی برای نمونه‌سازی رابط؛ مدل واقعی مشخص نشده.'},
-    {id:2,name:'کفش ایمنی',cat:'حفاظت فردی',img:'images/nuvex-concept/02_safety_boot.jpg',desc:'تصویر مفهومی؛ ویژگی‌های فنی و گواهی مشخص نشده.'},
-    {id:3,name:'دستکش ایمنی',cat:'حفاظت فردی',img:'images/nuvex-concept/03_safety_gloves.jpg',desc:'تصویر مفهومی؛ انتخاب واقعی نیازمند تطبیق با خطر است.'},
-    {id:4,name:'عینک ایمنی',cat:'حفاظت فردی',img:'images/nuvex-concept/04_safety_goggles.jpg',desc:'تصویر مفهومی؛ مشخصات محصول واقعی ارائه نشده.'},
-    {id:5,name:'ماسک تنفسی',cat:'حفاظت فردی',img:'images/nuvex-concept/05_respirator.jpg',desc:'تصویر مفهومی؛ فیلتر و کاربرد واقعی تعیین نشده.'},
-    {id:6,name:'هارنس ضدسقوط',cat:'حفاظت فردی',img:'images/nuvex-concept/06_fall_arrest_harness.jpg',desc:'تصویر مفهومی؛ سازگاری و استاندارد باید جداگانه تأیید شود.'},
-    {id:7,name:'کپسول آتش‌نشانی',cat:'آتش‌نشانی',img:'images/nuvex-concept/07_fire_extinguisher.jpg',desc:'تصویر مفهومی؛ نوع و ظرفیت واقعی مشخص نشده.'},
-    {id:8,name:'کابینت شیلنگ آتش‌نشانی',cat:'آتش‌نشانی',img:'images/nuvex-concept/08_fire_hose_cabinet.jpg',desc:'تصویر مفهومی؛ ابعاد و اتصال واقعی مشخص نشده.'},
-    {id:9,name:'جعبه کمک‌های اولیه',cat:'کمک‌های اولیه',img:'images/nuvex-concept/09_first_aid_case.jpg',desc:'تصویر مفهومی؛ محتویات کیت واقعی مشخص نشده.'},
-    {id:10,name:'آشکارساز دود',cat:'آتش‌نشانی',img:'images/nuvex-concept/10_smoke_detector.jpg',desc:'تصویر مفهومی؛ سازگاری با سامانهٔ هشدار باید بررسی شود.'},
-    {id:11,name:'گازسنج پرتابل',cat:'ایمنی کارگاهی',img:'images/nuvex-concept/11_portable_gas_detector.jpg',desc:'تصویر مفهومی؛ سنجش‌گر واقعی یا گواهی ندارد.'},
-    {id:12,name:'مخروط ترافیکی',cat:'ایمنی کارگاهی',img:'images/nuvex-concept/12_traffic_cone.jpg',desc:'تصویر مفهومی برای چیدمان فروشگاه.'},
-    {id:13,name:'تابلو خروج اضطراری',cat:'ایمنی کارگاهی',img:'images/nuvex-concept/13_emergency_exit_sign.jpg',desc:'تصویر مفهومی؛ مقررات نصب به محل بستگی دارد.'},
-    {id:14,name:'تابلو هشدار کف لغزنده',cat:'ایمنی کارگاهی',img:'images/nuvex-concept/14_caution_floor_sign.jpg',desc:'تصویر مفهومی برای نمایش رابط.'},
-    {id:15,name:'مانع ایمنی',cat:'ایمنی کارگاهی',img:'images/nuvex-concept/15_safety_barrier.jpg',desc:'تصویر مفهومی؛ نوع و ابعاد واقعی مشخص نشده.'},
-    {id:16,name:'کپسول آتش‌نشانی · تصویر کمپین',cat:'آتش‌نشانی',img:'images/nuvex-concept/16_fire_extinguisher_hero.jpg',desc:'تصویر مفهومی تولیدشده با هوش مصنوعی؛ محصول واقعی را معرفی نمی‌کند.'}
-  ];
+  let products = [];
   const grid = document.getElementById('productGrid');
   const form = document.getElementById('leadForm');
   const membershipForm = document.getElementById('membershipForm');
@@ -257,78 +240,129 @@
     window.scrollTo({top, behavior: reduced ? 'auto' : 'smooth'});
   };
 
+  const getColors = product => product.colors?.length ? product.colors : (product.variants || []).map(v => ({...v, hex: v.hex || v.color || '#c7d2dc'}));
+  const firstColor = product => getColors(product)[0] || {id:'default',label:'مدل پایه',hex:'#c7d2dc',img:'',layer:product.slot};
+
   function renderProducts() {
     if (!grid) return;
     const visible = activeFilter === 'همه' ? products : products.filter(p => p.cat === activeFilter);
-    grid.innerHTML = visible.map(p => `<article class="product-card"><div class="product-photo"><img src="${esc(p.img)}" alt="تصویر مفهومی ${esc(p.name)}" width="1200" height="800" loading="lazy"></div><div class="product-content"><span class="category">${esc(p.cat)} · طرح مفهومی</span><h3>${esc(p.name)}</h3><p>${esc(p.desc)}</p><div class="product-bottom"><small>قیمت: استعلام</small><button type="button" data-product="${p.id}">استعلام ↗</button></div></div></article>`).join('');
+    grid.innerHTML = visible.map(product => {
+      const colors = getColors(product);
+      const first = colors[0];
+      const colorButtons = colors.map((color, index) => `<button class="color-swatch${index === 0 ? ' is-active' : ''}" type="button" data-color-product="${product.id}" data-color-id="${esc(color.id)}" data-color-img="${esc(color.img)}" data-color-label="${esc(color.label)}" aria-label="${esc(product.name)}، رنگ ${esc(color.label)}" title="${esc(color.label)}"><span style="--swatch-color:${esc(color.hex || '#c7d2dc')}"></span></button>`).join('');
+      const standard = product.standard ? `استاندارد مرجع برای بررسی: ${esc(product.standard)}` : 'استاندارد مرجع برای بررسی: طبق مشخصات فنی محصول';
+      return `<article class="product-card" data-product-card="${product.id}" data-color-id="${esc(first.id)}"><div class="product-photo"><img data-product-photo="${product.id}" src="${esc(first.img || '')}" alt="تصویر مفهومی ${esc(product.name)}، ${esc(first.label)}" width="1200" height="1200" loading="lazy"></div><div class="product-content"><span class="category">${esc(product.sub)}</span><h3>${esc(product.name)}</h3><p>${esc(product.desc)}</p><p class="product-standard"><small>${standard}</small></p><div class="product-colors" aria-label="رنگ‌های ${esc(product.name)}"><div class="color-swatches">${colorButtons}</div><small data-selected-color>رنگ: ${esc(first.label)}</small></div><div class="product-bottom"><small>تصویر مفهومی؛ قیمت: استعلام</small><button class="product-inquiry" type="button" data-inquiry-product="${product.id}">استعلام ↗</button></div></div></article>`;
+    }).join('');
   }
-  renderProducts();
-  const productHero=document.querySelector('.commerce-hero')||document.querySelector('.page-hero');
-  let orbitGallery=null;
-  if(productHero && grid){
-    orbitGallery=document.createElement('section');orbitGallery.className='product-orbit';orbitGallery.setAttribute('aria-labelledby','product-orbit-title');
-    orbitGallery.innerHTML='<div class="product-orbit-head"><span class="eyebrow">NUVEX · ۱۶ تصویر مفهومی</span><h2 id="product-orbit-title">کاتالوگ تصویری</h2><p>یک تصویر دایره‌ای را انتخاب کنید تا عکس کامل آن را ببینید.</p></div><div class="orbit-stage"><div class="orbit-track" aria-hidden="true"></div><div class="orbit-center"><img alt="تصویر مفهومی کلاه ایمنی" src="images/nuvex-concept/01_safety_helmet.jpg"><span>NUVEX<br>HSE</span></div><div class="orbit-items"></div></div><p class="orbit-caption" aria-live="polite">۱۶ تصویر · برای بزرگ‌نمایی انتخاب کنید</p>';
-    productHero.after(orbitGallery);
-    const stage=orbitGallery.querySelector('.orbit-stage'),items=orbitGallery.querySelector('.orbit-items'),center=orbitGallery.querySelector('.orbit-center img');
-    products.forEach((p,i)=>{const angle=(i/products.length)*Math.PI*2-Math.PI/2,x=50+41*Math.cos(angle),y=50+41*Math.sin(angle);const b=document.createElement('button');b.type='button';b.className='orbit-thumb';b.dataset.orbitProduct=String(p.id);b.setAttribute('aria-label',`بزرگ‌نمایی تصویر ${p.name}`);b.style.left=`${x}%`;b.style.top=`${y}%`;b.innerHTML=`<img src="${esc(p.img)}" alt="" loading="lazy"><span>${String(i+1).padStart(2,'0')}</span>`;items.append(b);});
+
+  function ensureProductDialog() {
+    if (window.__nuvexProductDialog) return window.__nuvexProductDialog;
+    const dialog = document.createElement('dialog');
+    dialog.className = 'product-lightbox';
+    dialog.setAttribute('aria-label', 'جزئیات محصول');
+    dialog.innerHTML = '<button class="lightbox-close" type="button" aria-label="بستن جزئیات">×</button><div class="product-detail"><div class="product-detail-media"><img data-detail-image alt=""></div><div class="product-detail-copy"><span class="category" data-detail-category></span><h2 data-detail-name></h2><p data-detail-use></p><p data-detail-desc></p><p class="product-standard"><small data-detail-standard></small></p><div class="product-colors" data-detail-colors></div><a class="lightbox-quote" data-detail-quote href="https://wa.me/989127744102" target="_blank" rel="noopener noreferrer">استعلام در واتساپ ↗</a></div></div><small>تصویر مفهومی؛ مشخصات محصول واقعی را تأیید نمی‌کند.</small>';
+    document.body.append(dialog);
+    dialog.querySelector('.lightbox-close').addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
+    window.__nuvexProductDialog = dialog;
+    return dialog;
   }
-  const filterButtons = [...document.querySelectorAll('#filters [data-filter]')];
-  function setProductFilter(value) {
-    activeFilter = value;
-    filterButtons.forEach(button => {
-      const active = button.dataset.filter === value;
-      button.classList.toggle('active', active);
-      button.setAttribute('aria-pressed', String(active));
-    });
+
+  function openProductDetails(product, color = firstColor(product)) {
+    const dialog = ensureProductDialog();
+    const image = dialog.querySelector('[data-detail-image]');
+    const setColor = selected => {
+      image.classList.add('is-changing');
+      window.setTimeout(() => { image.src = selected.img; image.alt = `تصویر مفهومی ${product.name}، ${selected.label}`; image.classList.remove('is-changing'); }, 125);
+      dialog.querySelectorAll('[data-detail-color]').forEach(button => button.classList.toggle('is-active', button.dataset.detailColor === selected.id));
+      const text = dialog.querySelector('[data-detail-selected-color]');
+      if (text) text.textContent = `رنگ: ${selected.label}`;
+      const href = `https://wa.me/989127744102?text=${encodeURIComponent(`سلام، برای استعلام ${product.name} با رنگ/مدل ${selected.label} پیام می‌دهم.`)}`;
+      dialog.querySelector('[data-detail-quote]').href = href;
+    };
+    dialog.querySelector('[data-detail-category]').textContent = `${product.cat} · ${product.sub}`;
+    dialog.querySelector('[data-detail-name]').textContent = product.name;
+    dialog.querySelector('[data-detail-use]').textContent = `مناسب برای: ${product.use || 'انتخاب بر پایهٔ ارزیابی خطر و مشخصات فنی.'}`;
+    dialog.querySelector('[data-detail-desc]').textContent = product.desc;
+    dialog.querySelector('[data-detail-standard]').textContent = product.standard ? `استاندارد مرجع برای بررسی: ${product.standard}` : 'استاندارد مرجع برای بررسی: طبق مشخصات فنی محصول';
+    const colors = getColors(product);
+    dialog.querySelector('[data-detail-colors]').innerHTML = `<div class="color-swatches">${colors.map(c => `<button class="color-swatch${c.id === color.id ? ' is-active' : ''}" type="button" data-detail-color="${esc(c.id)}" aria-label="${esc(c.label)}"><span style="--swatch-color:${esc(c.hex || '#c7d2dc')}"></span></button>`).join('')}</div><small data-detail-selected-color>رنگ: ${esc(color.label)}</small>`;
+    dialog.querySelectorAll('[data-detail-color]').forEach(button => button.addEventListener('click', () => {
+      const selected = colors.find(c => c.id === button.dataset.detailColor);
+      if (selected) setColor(selected);
+    }));
+    setColor(color);
+    if (!dialog.open) dialog.showModal();
+  }
+
+  function setupProductCatalog() {
     renderProducts();
+    const filterButtons = [...document.querySelectorAll('#filters [data-filter]')];
+    function setProductFilter(value) {
+      activeFilter = value;
+      filterButtons.forEach(button => {
+        const active = button.dataset.filter === value;
+        button.classList.toggle('active', active);
+        button.setAttribute('aria-pressed', String(active));
+      });
+      renderProducts();
+    }
+    filterButtons.forEach(button => button.addEventListener('click', () => setProductFilter(button.dataset.filter)));
+    document.querySelectorAll('[data-category-filter]').forEach(button => button.addEventListener('click', () => {
+      setProductFilter(button.dataset.categoryFilter);
+      scrollToElement(document.getElementById('filters'));
+    }));
+
+    document.querySelector('.equipment-wall')?.addEventListener('click', event => {
+      const trigger = event.target.closest('[data-equipment-image]');
+      if (!trigger) return;
+      const product = products.find(item => item.id === Number(trigger.dataset.equipmentImage));
+      if (product) openProductDetails(product);
+    });
+    grid?.addEventListener('click', event => {
+      const colorButton = event.target.closest('[data-color-product]');
+      if (colorButton) {
+        const card = colorButton.closest('[data-product-card]');
+        const photo = card?.querySelector('[data-product-photo]');
+        const selected = products.find(item => item.id === Number(colorButton.dataset.colorProduct));
+        if (photo && selected) {
+          photo.classList.add('is-changing');
+          window.setTimeout(() => { photo.src = colorButton.dataset.colorImg; photo.alt = `تصویر مفهومی ${selected.name}، ${colorButton.dataset.colorLabel}`; photo.classList.remove('is-changing'); }, 125);
+          card.dataset.colorId = colorButton.dataset.colorId;
+          card.querySelectorAll('[data-color-product]').forEach(button => button.classList.toggle('is-active', button === colorButton));
+          card.querySelector('[data-selected-color]').textContent = `رنگ: ${colorButton.dataset.colorLabel}`;
+        }
+        return;
+      }
+      const inquiry = event.target.closest('[data-inquiry-product]');
+      if (inquiry) {
+        const card = inquiry.closest('[data-product-card]');
+        const product = products.find(item => item.id === Number(inquiry.dataset.inquiryProduct));
+        const color = product && getColors(product).find(c => c.id === card?.dataset.colorId) || firstColor(product);
+        if (product && color) window.open(`https://wa.me/989127744102?text=${encodeURIComponent(`سلام، برای استعلام ${product.name} با رنگ/مدل ${color.label} پیام می‌دهم.`)}`, '_blank', 'noopener');
+        return;
+      }
+      const card = event.target.closest('[data-product-card]');
+      if (card && !event.target.closest('button,a')) {
+        const product = products.find(item => item.id === Number(card.dataset.productCard));
+        const color = product && getColors(product).find(c => c.id === card.dataset.colorId) || firstColor(product);
+        if (product) openProductDetails(product, color);
+      }
+    });
   }
-  filterButtons.forEach(button => button.addEventListener('click', () => setProductFilter(button.dataset.filter)));
-  document.querySelectorAll('[data-category-filter]').forEach(button => button.addEventListener('click', () => {
-    setProductFilter(button.dataset.categoryFilter);
-    scrollToElement(document.getElementById('filters'));
-  }));
-  const imageDialog=document.createElement('dialog');
-  imageDialog.className='product-lightbox';
-  imageDialog.setAttribute('aria-label','نمایش بزرگ تصویر مفهومی محصول');
-  imageDialog.innerHTML='<button class="lightbox-close" type="button" aria-label="بستن تصویر">×</button><img alt=""><p class="lightbox-caption"></p><small>تصویر مفهومی؛ مشخصات محصول واقعی را تأیید نمی‌کند.</small><a class="lightbox-quote" href="contact.html#contact">استعلام / سفارش ↗</a>';
-  document.body.append(imageDialog);
-  imageDialog.querySelector('.lightbox-close').addEventListener('click',()=>imageDialog.close());
-  imageDialog.addEventListener('click',event=>{if(event.target===imageDialog)imageDialog.close();});
-  document.querySelector('.equipment-wall')?.addEventListener('click',event=>{
-    const trigger=event.target.closest('[data-equipment-image]');
-    if(!trigger)return;
-    const product=products.find(item=>item.id===Number(trigger.dataset.equipmentImage));
-    if(!product)return;
-    imageDialog.querySelector('img').src=product.img;
-    imageDialog.querySelector('img').alt=`تصویر مفهومی ${product.name}`;
-    imageDialog.querySelector('.lightbox-caption').textContent=product.name;
-    imageDialog.querySelector('.lightbox-quote').setAttribute('aria-label',`استعلام یا سفارش ${product.name}`);
-    imageDialog.showModal();
-  });
-  orbitGallery?.addEventListener('click',event=>{
-    const trigger=event.target.closest('[data-orbit-product]');
-    if(!trigger)return;
-    const product=products.find(item=>item.id===Number(trigger.dataset.orbitProduct));
-    if(!product)return;
-    imageDialog.querySelector('img').src=product.img;
-    imageDialog.querySelector('img').alt=`تصویر مفهومی ${product.name}`;
-    imageDialog.querySelector('.lightbox-caption').textContent=product.name;
-    orbitGallery.querySelector('.orbit-center img').src=product.img;
-    orbitGallery.querySelector('.orbit-center img').alt=`تصویر مفهومی ${product.name}`;
-    orbitGallery.querySelector('.orbit-caption').textContent=`${product.name} · تصویر مفهومی`;
-    orbitGallery.querySelectorAll('.orbit-thumb').forEach(card=>card.classList.toggle('is-active',card===trigger));
-    imageDialog.showModal();
-  });
-  grid?.addEventListener('click', event => {
-    const button = event.target.closest('[data-product]');
-    if (!button) return;
-    const product = products.find(item => item.id === Number(button.dataset.product));
-    if (!product || !form) return;
-    form.elements.requestType.value = 'خرید تجهیزات ایمنی';
-    form.elements.message.value = `استعلام درباره: ${product.name}\n${product.desc}`;
-    scrollToElement(form);
-    window.setTimeout(() => form.elements.name.focus({preventScroll:true}), reduced ? 0 : 500);
-  });
+
+  async function loadProducts() {
+    try {
+      const response = await fetch('data/products.json', {cache: 'no-store'});
+      if (!response.ok) throw new Error(`products.json: ${response.status}`);
+      products = await response.json();
+      setupProductCatalog();
+    } catch (error) {
+      console.error('NUVEX products failed to load', error);
+      if (grid) grid.innerHTML = '<p class="ix-note">بارگذاری فهرست تجهیزات ممکن نشد؛ لطفاً صفحه را دوباره بارگذاری کنید.</p>';
+    }
+  }
+  loadProducts();
 
   const menu = document.getElementById('nav');
   const menuToggle = document.getElementById('menuToggle');
