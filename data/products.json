@@ -19,35 +19,35 @@
         "id": "helmet-yellow",
         "label": "زرد",
         "hex": "#f1c40f",
-        "img": "/manus-storage/public/async-images/vt2RirkC7yPqwrtnnrTpPJ/image-1.webp",
+        "img": "/images/catalog/helmet-yellow.webp",
         "layer": "head"
       },
       {
         "id": "helmet-orange",
         "label": "نارنجی",
         "hex": "#f28c28",
-        "img": "/manus-storage/public/async-images/vt2RirkC7yPqwrtnnrTpPJ/image-2.webp",
+        "img": "/images/catalog/helmet-orange.webp",
         "layer": "head"
       },
       {
         "id": "helmet-blue",
         "label": "آبی",
         "hex": "#2d78b7",
-        "img": "/manus-storage/public/async-images/vt2RirkC7yPqwrtnnrTpPJ/image-3.webp",
+        "img": "/images/catalog/helmet-blue.webp",
         "layer": "head"
       },
       {
         "id": "helmet-red",
         "label": "قرمز",
         "hex": "#d94b45",
-        "img": "/manus-storage/public/async-images/vt2RirkC7yPqwrtnnrTpPJ/image-4.webp",
+        "img": "/images/catalog/helmet-red.webp",
         "layer": "head"
       },
       {
         "id": "helmet-green",
         "label": "سبز",
         "hex": "#4f9b62",
-        "img": "/manus-storage/public/async-images/vt2RirkC7yPqwrtnnrTpPJ/image-5.webp",
+        "img": "/images/catalog/helmet-green.webp",
         "layer": "head"
       }
     ],
