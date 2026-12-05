@@ -1,1066 +1,1232 @@
 [
-  {
-    "id": 1,
-    "name": "کلاه ایمنی",
-    "cat": "حفاظت سر",
-    "sub": "کلاه ایمنی",
-    "slot": "head",
-    "standard": "EN 397 / EN 12492",
-    "desc": "تصویر مفهومی؛ رنگ و مشخصات فنی هنگام خرید بررسی شود.",
-    "colors": [
-      {
-        "id": "1-white",
-        "label": "سفید",
-        "hex": "#f4f5f2",
-        "img": "images/catalog/1-white.webp",
-        "layer": "head",
-        "fallback": "images/nuvex-concept/01_safety_helmet.jpg"
-      },
-      {
-        "id": "1-yellow",
-        "label": "زرد",
-        "hex": "#f1c40f",
-        "img": "images/catalog/1-yellow.webp",
-        "layer": "head",
-        "fallback": "images/nuvex-concept/01_safety_helmet.jpg"
-      },
-      {
-        "id": "1-orange",
-        "label": "نارنجی",
-        "hex": "#f28c28",
-        "img": "images/catalog/1-orange.webp",
-        "layer": "head",
-        "fallback": "images/nuvex-concept/01_safety_helmet.jpg"
-      },
-      {
-        "id": "1-blue",
-        "label": "آبی",
-        "hex": "#2d78b7",
-        "img": "images/catalog/1-blue.webp",
-        "layer": "head",
-        "fallback": "images/nuvex-concept/01_safety_helmet.jpg"
-      },
-      {
-        "id": "1-red",
-        "label": "قرمز",
-        "hex": "#d94b45",
-        "img": "images/catalog/1-red.webp",
-        "layer": "head",
-        "fallback": "images/nuvex-concept/01_safety_helmet.jpg"
-      },
-      {
-        "id": "1-green",
-        "label": "سبز",
-        "hex": "#4f9b62",
-        "img": "images/catalog/1-green.webp",
-        "layer": "head",
-        "fallback": "images/nuvex-concept/01_safety_helmet.jpg"
-      }
-    ],
-    "use": "برای کارگاه و پروژه‌های عمومی؛ رنگ‌بندی برای تفکیک نقش یا محیط قابل انتخاب است."
-  },
-  {
-    "id": 5,
-    "name": "ماسک تنفسی",
-    "cat": "ایمنی کارگاهی",
-    "sub": "تجهیزات حفاظت فردی",
-    "slot": "face",
-    "standard": "",
-    "desc": "تصویر مفهومی؛ فیلتر و کاربرد واقعی باید با ارزیابی مواجهه تعیین شود.",
-    "colors": [
-      {
-        "id": "5-base",
-        "label": "مدل پایه",
-        "hex": "#d9e2ec",
-        "img": "images/catalog/5-base.webp",
-        "layer": "face",
-        "fallback": "images/nuvex-concept/05_respirator.jpg"
-      }
-    ],
-    "use": "برای انتخاب نهایی، نوع خطر، تناسب و مشخصات فنی محل کار بررسی شود."
-  },
-  {
-    "id": 7,
-    "name": "کپسول آتش‌نشانی",
-    "cat": "آتش‌نشانی",
-    "sub": "اطفای حریق",
-    "slot": "none",
-    "standard": "",
-    "desc": "تصویر مفهومی؛ نوع و ظرفیت باید بر اساس بار حریق و محل بررسی شود.",
-    "colors": [
-      {
-        "id": "7-base",
-        "label": "مدل پایه",
-        "hex": "#d9e2ec",
-        "img": "images/catalog/7-base.webp",
-        "layer": "none",
-        "fallback": "images/nuvex-concept/07_fire_extinguisher.jpg"
-      }
-    ],
-    "use": "برای انتخاب نهایی، نوع خطر، تناسب و مشخصات فنی محل کار بررسی شود."
-  },
-  {
-    "id": 8,
-    "name": "کابینت شیلنگ آتش‌نشانی",
-    "cat": "آتش‌نشانی",
-    "sub": "اطفای حریق",
-    "slot": "none",
-    "standard": "",
-    "desc": "تصویر مفهومی؛ ابعاد، اتصال و تجهیزات داخل کابینت باید بررسی شود.",
-    "colors": [
-      {
-        "id": "8-base",
-        "label": "مدل پایه",
-        "hex": "#d9e2ec",
-        "img": "images/catalog/8-base.webp",
-        "layer": "none",
-        "fallback": "images/nuvex-concept/08_fire_hose_cabinet.jpg"
-      }
-    ],
-    "use": "برای انتخاب نهایی، نوع خطر، تناسب و مشخصات فنی محل کار بررسی شود."
-  },
-  {
-    "id": 9,
-    "name": "جعبه کمک‌های اولیه",
-    "cat": "کمک‌های اولیه",
-    "sub": "کمک‌های اولیه",
-    "slot": "none",
-    "standard": "",
-    "desc": "تصویر مفهومی؛ محتویات کیت باید با تعداد نفرات و خطرهای محل تطبیق داده شود.",
-    "colors": [
-      {
-        "id": "9-base",
-        "label": "مدل پایه",
-        "hex": "#d9e2ec",
-        "img": "images/catalog/9-base.webp",
-        "layer": "none",
-        "fallback": "images/nuvex-concept/09_first_aid_case.jpg"
-      }
-    ],
-    "use": "برای انتخاب نهایی، نوع خطر، تناسب و مشخصات فنی محل کار بررسی شود."
-  },
-  {
-    "id": 10,
-    "name": "آشکارساز دود",
-    "cat": "آتش‌نشانی",
-    "sub": "کشف و اعلام حریق",
-    "slot": "none",
-    "standard": "",
-    "desc": "تصویر مفهومی؛ سازگاری با سامانهٔ هشدار محل باید بررسی شود.",
-    "colors": [
-      {
-        "id": "10-base",
-        "label": "مدل پایه",
-        "hex": "#d9e2ec",
-        "img": "images/catalog/10-base.webp",
-        "layer": "none",
-        "fallback": "images/nuvex-concept/10_smoke_detector.jpg"
-      }
-    ],
-    "use": "برای انتخاب نهایی، نوع خطر، تناسب و مشخصات فنی محل کار بررسی شود."
-  },
-  {
-    "id": 11,
-    "name": "گازسنج پرتابل",
-    "cat": "ایمنی کارگاهی",
-    "sub": "پایش محیط",
-    "slot": "none",
-    "standard": "",
-    "desc": "تصویر مفهومی؛ سنسورها، کالیبراسیون و محدودهٔ اندازه‌گیری باید بررسی شود.",
-    "colors": [
-      {
-        "id": "11-base",
-        "label": "مدل پایه",
-        "hex": "#d9e2ec",
-        "img": "images/catalog/11-base.webp",
-        "layer": "none",
-        "fallback": "images/nuvex-concept/11_portable_gas_detector.jpg"
-      }
-    ],
-    "use": "برای انتخاب نهایی، نوع خطر، تناسب و مشخصات فنی محل کار بررسی شود."
-  },
-  {
-    "id": 12,
-    "name": "مخروط ترافیکی",
-    "cat": "ایمنی کارگاهی",
-    "sub": "کنترل مسیر و کارگاه",
-    "slot": "none",
-    "standard": "",
-    "desc": "تصویر مفهومی؛ ابعاد و بازتابندگی برای محل استفاده بررسی شود.",
-    "colors": [
-      {
-        "id": "12-base",
-        "label": "مدل پایه",
-        "hex": "#d9e2ec",
-        "img": "images/catalog/12-base.webp",
-        "layer": "none",
-        "fallback": "images/nuvex-concept/12_traffic_cone.jpg"
-      }
-    ],
-    "use": "برای انتخاب نهایی، نوع خطر، تناسب و مشخصات فنی محل کار بررسی شود."
-  },
-  {
-    "id": 13,
-    "name": "تابلو خروج اضطراری",
-    "cat": "ایمنی کارگاهی",
-    "sub": "علائم ایمنی",
-    "slot": "none",
-    "standard": "",
-    "desc": "تصویر مفهومی؛ متن، دیدپذیری و محل نصب باید با مقررات محل تطبیق داده شود.",
-    "colors": [
-      {
-        "id": "13-base",
-        "label": "مدل پایه",
-        "hex": "#d9e2ec",
-        "img": "images/catalog/13-base.webp",
-        "layer": "none",
-        "fallback": "images/nuvex-concept/13_emergency_exit_sign.jpg"
-      }
-    ],
-    "use": "برای انتخاب نهایی، نوع خطر، تناسب و مشخصات فنی محل کار بررسی شود."
-  },
-  {
-    "id": 14,
-    "name": "تابلو هشدار کف لغزنده",
-    "cat": "ایمنی کارگاهی",
-    "sub": "علائم ایمنی",
-    "slot": "none",
-    "standard": "",
-    "desc": "تصویر مفهومی برای نمایش رابط؛ مدل و شرایط استفاده باید بررسی شود.",
-    "colors": [
-      {
-        "id": "14-base",
-        "label": "مدل پایه",
-        "hex": "#d9e2ec",
-        "img": "images/catalog/14-base.webp",
-        "layer": "none",
-        "fallback": "images/nuvex-concept/14_caution_floor_sign.jpg"
-      }
-    ],
-    "use": "برای انتخاب نهایی، نوع خطر، تناسب و مشخصات فنی محل کار بررسی شود."
-  },
-  {
-    "id": 15,
-    "name": "مانع ایمنی",
-    "cat": "ایمنی کارگاهی",
-    "sub": "کنترل مسیر و کارگاه",
-    "slot": "none",
-    "standard": "",
-    "desc": "تصویر مفهومی؛ نوع، ابعاد و پایداری مانع باید با محل کار هماهنگ شود.",
-    "colors": [
-      {
-        "id": "15-base",
-        "label": "مدل پایه",
-        "hex": "#d9e2ec",
-        "img": "images/catalog/15-base.webp",
-        "layer": "none",
-        "fallback": "images/nuvex-concept/15_safety_barrier.jpg"
-      }
-    ],
-    "use": "برای انتخاب نهایی، نوع خطر، تناسب و مشخصات فنی محل کار بررسی شود."
-  },
-  {
-    "id": 101,
-    "name": "کلاه کار در ارتفاع با چانه‌بند",
-    "cat": "حفاظت سر",
-    "sub": "کلاه کار در ارتفاع",
-    "slot": "head",
-    "standard": "EN 397 / EN 12492",
-    "desc": "تصویر مفهومی؛ سازگاری کلاه و چانه‌بند با کار در ارتفاع بررسی شود.",
-    "colors": [
-      {
-        "id": "101-white",
-        "label": "سفید",
-        "hex": "#f4f5f2",
-        "img": "images/catalog/101-white.webp",
-        "layer": "head",
-        "fallback": null
-      },
-      {
-        "id": "101-yellow",
-        "label": "زرد",
-        "hex": "#f1c40f",
-        "img": "images/catalog/101-yellow.webp",
-        "layer": "head",
-        "fallback": null
-      },
-      {
-        "id": "101-red",
-        "label": "قرمز",
-        "hex": "#d63a2f",
-        "img": "images/catalog/101-red.webp",
-        "layer": "head",
-        "fallback": null
-      },
-      {
-        "id": "101-blue",
-        "label": "آبی",
-        "hex": "#1f6fd1",
-        "img": "images/catalog/101-blue.webp",
-        "layer": "head",
-        "fallback": null
-      }
-    ],
-    "use": "برای انتخاب نهایی، نوع خطر، تناسب و مشخصات فنی محل کار بررسی شود."
-  },
-  {
-    "id": 102,
-    "name": "چانه‌بند جدا",
-    "cat": "حفاظت سر",
-    "sub": "لوازم جانبی کلاه",
-    "slot": "chin",
-    "standard": "EN 397 / EN 12492",
-    "desc": "تصویر مفهومی؛ نوع اتصال و سازگاری با کلاه هنگام خرید بررسی شود.",
-    "colors": [
-      {
-        "id": "102-base",
-        "label": "مدل پایه",
-        "hex": "#d9e2ec",
-        "img": "images/catalog/102-base.webp",
-        "layer": "chin",
-        "fallback": null
-      }
-    ],
-    "use": "برای انتخاب نهایی، نوع خطر، تناسب و مشخصات فنی محل کار بررسی شود."
-  },
-  {
-    "id": 103,
-    "name": "عینک ایمنی شفاف",
-    "cat": "حفاظت چشم و صورت",
-    "sub": "عینک ایمنی",
-    "slot": "eyes",
-    "standard": "EN 166 / EN 175",
-    "desc": "تصویر مفهومی؛ رنگ لنز، پوشش و سطح حفاظت باید بر اساس کار بررسی شود.",
-    "colors": [
-      {
-        "id": "103-base",
-        "label": "مدل پایه",
-        "hex": "#d9e2ec",
-        "img": "images/catalog/103-base.webp",
-        "layer": "eyes",
-        "fallback": "images/nuvex-concept/04_safety_goggles.jpg"
-      }
-    ],
-    "use": "برای انتخاب نهایی، نوع خطر، تناسب و مشخصات فنی محل کار بررسی شود."
-  },
-  {
-    "id": 104,
-    "name": "عینک ایمنی دودی",
-    "cat": "حفاظت چشم و صورت",
-    "sub": "عینک ایمنی",
-    "slot": "eyes",
-    "standard": "EN 166 / EN 175",
-    "desc": "تصویر مفهومی؛ رنگ لنز، پوشش و سطح حفاظت باید بر اساس کار بررسی شود.",
-    "colors": [
-      {
-        "id": "104-base",
-        "label": "مدل پایه",
-        "hex": "#d9e2ec",
-        "img": "images/catalog/104-base.webp",
-        "layer": "eyes",
-        "fallback": "images/nuvex-concept/04_safety_goggles.jpg"
-      }
-    ],
-    "use": "برای انتخاب نهایی، نوع خطر، تناسب و مشخصات فنی محل کار بررسی شود."
-  },
-  {
-    "id": 105,
-    "name": "عینک جوشکاری",
-    "cat": "حفاظت چشم و صورت",
-    "sub": "عینک جوشکاری",
-    "slot": "eyes",
-    "standard": "EN 166 / EN 175",
-    "desc": "تصویر مفهومی؛ رنگ لنز، پوشش و سطح حفاظت باید بر اساس کار بررسی شود.",
-    "colors": [
-      {
-        "id": "105-base",
-        "label": "مدل پایه",
-        "hex": "#d9e2ec",
-        "img": "images/catalog/105-base.webp",
-        "layer": "eyes",
-        "fallback": null
-      }
-    ],
-    "use": "برای انتخاب نهایی، نوع خطر، تناسب و مشخصات فنی محل کار بررسی شود."
-  },
-  {
-    "id": 106,
-    "name": "عینک برشکاری گاز",
-    "cat": "حفاظت چشم و صورت",
-    "sub": "عینک برشکاری (گاز)",
-    "slot": "eyes",
-    "standard": "EN 166 / EN 175",
-    "desc": "تصویر مفهومی؛ رنگ لنز، پوشش و سطح حفاظت باید بر اساس کار بررسی شود.",
-    "colors": [
-      {
-        "id": "106-base",
-        "label": "مدل پایه",
-        "hex": "#d9e2ec",
-        "img": "images/catalog/106-base.webp",
-        "layer": "eyes",
-        "fallback": null
-      }
-    ],
-    "use": "برای انتخاب نهایی، نوع خطر، تناسب و مشخصات فنی محل کار بررسی شود."
-  },
-  {
-    "id": 107,
-    "name": "شیلد صورت",
-    "cat": "حفاظت چشم و صورت",
-    "sub": "شیلد صورت",
-    "slot": "face",
-    "standard": "EN 166 / EN 175",
-    "desc": "تصویر مفهومی؛ رنگ لنز، پوشش و سطح حفاظت باید بر اساس کار بررسی شود.",
-    "colors": [
-      {
-        "id": "107-base",
-        "label": "مدل پایه",
-        "hex": "#d9e2ec",
-        "img": "images/catalog/107-base.webp",
-        "layer": "face",
-        "fallback": null
-      }
-    ],
-    "use": "برای انتخاب نهایی، نوع خطر، تناسب و مشخصات فنی محل کار بررسی شود."
-  },
-  {
-    "id": 108,
-    "name": "ماسک جوشکاری الکترود (دستی)",
-    "cat": "ماسک جوشکاری",
-    "sub": "الکترود (دستی)",
-    "slot": "face",
-    "standard": "EN 175 / EN 379",
-    "desc": "تصویر مفهومی؛ درجه تیرگی و تنظیمات باید با فرایند کار تطبیق داده شود.",
-    "colors": [
-      {
-        "id": "108-welding-electrode",
-        "label": "الکترود (دستی)",
-        "hex": "#252a31",
-        "img": "images/catalog/108-welding-electrode.webp",
-        "layer": "face",
-        "fallback": null
-      }
-    ],
-    "use": "برای جوشکاری الکترود دستی؛ درجه تیرگی و تناسب باید هنگام خرید بررسی شود."
-  },
-  {
-    "id": 109,
-    "name": "ماسک جوشکاری اتوماتیک آرگون (TIG)",
-    "cat": "ماسک جوشکاری",
-    "sub": "اتوماتیک برای آرگون (TIG)",
-    "slot": "face",
-    "standard": "EN 175 / EN 379",
-    "desc": "تصویر مفهومی؛ درجه تیرگی و تنظیمات باید با فرایند کار تطبیق داده شود.",
-    "colors": [
-      {
-        "id": "109-welding-tig",
-        "label": "آرگون / TIG",
-        "hex": "#252a31",
-        "img": "images/catalog/109-welding-tig.webp",
-        "layer": "face",
-        "fallback": null
-      }
-    ],
-    "use": "برای جوشکاری آرگون/TIG؛ تنظیمات تیرگی و دید باید با فرایند کار تطبیق داده شود."
-  },
-  {
-    "id": 110,
-    "name": "ماسک جوشکاری CO2 (MIG/MAG)",
-    "cat": "ماسک جوشکاری",
-    "sub": "CO2 (MIG/MAG)",
-    "slot": "face",
-    "standard": "EN 175 / EN 379",
-    "desc": "تصویر مفهومی؛ درجه تیرگی و تنظیمات باید با فرایند کار تطبیق داده شود.",
-    "colors": [
-      {
-        "id": "110-welding-mig",
-        "label": "CO2 / MIG-MAG",
-        "hex": "#252a31",
-        "img": "images/catalog/110-welding-mig.webp",
-        "layer": "face",
-        "fallback": null
-      }
-    ],
-    "use": "برای جوشکاری CO2 و MIG/MAG؛ درجه حفاظت و دید باید بررسی شود."
-  },
-  {
-    "id": 111,
-    "name": "ماسک جوشکاری مخصوص برشکاری",
-    "cat": "ماسک جوشکاری",
-    "sub": "مخصوص برشکاری",
-    "slot": "face",
-    "standard": "EN 175 / EN 379",
-    "desc": "تصویر مفهومی؛ درجه تیرگی و تنظیمات باید با فرایند کار تطبیق داده شود.",
-    "colors": [
-      {
-        "id": "111-welding-cutting",
-        "label": "برشکاری",
-        "hex": "#252a31",
-        "img": "images/catalog/111-welding-cutting.webp",
-        "layer": "face",
-        "fallback": null
-      }
-    ],
-    "use": "برای برشکاری؛ شیلد و عینک داخلی باید متناسب با عملیات انتخاب شود."
-  },
-  {
-    "id": 112,
-    "name": "گوشی روگوشی",
-    "cat": "حفاظت شنوایی",
-    "sub": "گوشی روگوشی",
-    "slot": "ears",
-    "standard": "EN 352",
-    "desc": "تصویر مفهومی؛ میزان کاهش صدا و تناسب باید بر اساس اندازه‌گیری صدا بررسی شود.",
-    "colors": [
-      {
-        "id": "112-base",
-        "label": "مدل پایه",
-        "hex": "#d9e2ec",
-        "img": "images/catalog/112-base.webp",
-        "layer": "ears",
-        "fallback": null
-      }
-    ],
-    "use": "برای انتخاب نهایی، نوع خطر، تناسب و مشخصات فنی محل کار بررسی شود."
-  },
-  {
-    "id": 113,
-    "name": "گوشی کلاهخور",
-    "cat": "حفاظت شنوایی",
-    "sub": "گوشی کلاهخور (نصب روی کلاه)",
-    "slot": "ears",
-    "standard": "EN 352",
-    "desc": "تصویر مفهومی؛ میزان کاهش صدا و تناسب باید بر اساس اندازه‌گیری صدا بررسی شود.",
-    "colors": [
-      {
-        "id": "113-base",
-        "label": "مدل پایه",
-        "hex": "#d9e2ec",
-        "img": "images/catalog/113-base.webp",
-        "layer": "ears",
-        "fallback": null
-      }
-    ],
-    "use": "برای انتخاب نهایی، نوع خطر، تناسب و مشخصات فنی محل کار بررسی شود."
-  },
-  {
-    "id": 114,
-    "name": "گوشی داخل‌گوشی (ایرپلاگ)",
-    "cat": "حفاظت شنوایی",
-    "sub": "گوشی داخل‌گوشی (ایرپلاگ)",
-    "slot": "ears",
-    "standard": "EN 352",
-    "desc": "تصویر مفهومی؛ میزان کاهش صدا و تناسب باید بر اساس اندازه‌گیری صدا بررسی شود.",
-    "colors": [
-      {
-        "id": "114-base",
-        "label": "مدل پایه",
-        "hex": "#d9e2ec",
-        "img": "images/catalog/114-base.webp",
-        "layer": "ears",
-        "fallback": null
-      }
-    ],
-    "use": "برای انتخاب نهایی، نوع خطر، تناسب و مشخصات فنی محل کار بررسی شود."
-  },
-  {
-    "id": 115,
-    "name": "دستکش عمومی",
-    "cat": "حفاظت دست",
-    "sub": "دستکش عمومی",
-    "slot": "hands",
-    "standard": "EN 388",
-    "desc": "تصویر مفهومی؛ سطح مقاومت، سایز و سازگاری با ماده یا فرایند باید بررسی شود.",
-    "colors": [
-      {
-        "id": "115-base",
-        "label": "مدل پایه",
-        "hex": "#d9e2ec",
-        "img": "images/catalog/115-base.webp",
-        "layer": "hands",
-        "fallback": "images/nuvex-concept/03_safety_gloves.jpg"
-      }
-    ],
-    "use": "برای انتخاب نهایی، نوع خطر، تناسب و مشخصات فنی محل کار بررسی شود."
-  },
-  {
-    "id": 116,
-    "name": "دستکش ضدبرش",
-    "cat": "حفاظت دست",
-    "sub": "ضدبرش",
-    "slot": "hands",
-    "standard": "EN 388",
-    "desc": "تصویر مفهومی؛ سطح مقاومت، سایز و سازگاری با ماده یا فرایند باید بررسی شود.",
-    "colors": [
-      {
-        "id": "116-base",
-        "label": "مدل پایه",
-        "hex": "#d9e2ec",
-        "img": "images/catalog/116-base.webp",
-        "layer": "hands",
-        "fallback": null
-      }
-    ],
-    "use": "برای انتخاب نهایی، نوع خطر، تناسب و مشخصات فنی محل کار بررسی شود."
-  },
-  {
-    "id": 117,
-    "name": "دستکش جوشکاری چرمی",
-    "cat": "حفاظت دست",
-    "sub": "جوشکاری چرمی",
-    "slot": "hands",
-    "standard": "EN 388 / EN 12477",
-    "desc": "تصویر مفهومی؛ سطح مقاومت، سایز و سازگاری با ماده یا فرایند باید بررسی شود.",
-    "colors": [
-      {
-        "id": "117-base",
-        "label": "مدل پایه",
-        "hex": "#d9e2ec",
-        "img": "images/catalog/117-base.webp",
-        "layer": "hands",
-        "fallback": null
-      }
-    ],
-    "use": "برای انتخاب نهایی، نوع خطر، تناسب و مشخصات فنی محل کار بررسی شود."
-  },
-  {
-    "id": 118,
-    "name": "دستکش آرگون (نازک)",
-    "cat": "حفاظت دست",
-    "sub": "آرگون (نازک)",
-    "slot": "hands",
-    "standard": "EN 388 / EN 12477",
-    "desc": "تصویر مفهومی؛ سطح مقاومت، سایز و سازگاری با ماده یا فرایند باید بررسی شود.",
-    "colors": [
-      {
-        "id": "118-base",
-        "label": "مدل پایه",
-        "hex": "#d9e2ec",
-        "img": "images/catalog/118-base.webp",
-        "layer": "hands",
-        "fallback": null
-      }
-    ],
-    "use": "برای انتخاب نهایی، نوع خطر، تناسب و مشخصات فنی محل کار بررسی شود."
-  },
-  {
-    "id": 119,
-    "name": "دستکش عایق برق",
-    "cat": "حفاظت دست",
-    "sub": "عایق برق",
-    "slot": "hands",
-    "standard": "EN 60903",
-    "desc": "تصویر مفهومی؛ سطح مقاومت، سایز و سازگاری با ماده یا فرایند باید بررسی شود.",
-    "colors": [
-      {
-        "id": "119-base",
-        "label": "مدل پایه",
-        "hex": "#d9e2ec",
-        "img": "images/catalog/119-base.webp",
-        "layer": "hands",
-        "fallback": null
-      }
-    ],
-    "use": "برای انتخاب نهایی، نوع خطر، تناسب و مشخصات فنی محل کار بررسی شود."
-  },
-  {
-    "id": 120,
-    "name": "دستکش شیمیایی",
-    "cat": "حفاظت دست",
-    "sub": "شیمیایی",
-    "slot": "hands",
-    "standard": "EN 374",
-    "desc": "تصویر مفهومی؛ سطح مقاومت، سایز و سازگاری با ماده یا فرایند باید بررسی شود.",
-    "colors": [
-      {
-        "id": "120-base",
-        "label": "مدل پایه",
-        "hex": "#d9e2ec",
-        "img": "images/catalog/120-base.webp",
-        "layer": "hands",
-        "fallback": null
-      }
-    ],
-    "use": "برای انتخاب نهایی، نوع خطر، تناسب و مشخصات فنی محل کار بررسی شود."
-  },
-  {
-    "id": 121,
-    "name": "لباس یکسره کارگری",
-    "cat": "لباس کار",
-    "sub": "لباس یکسره کارگری",
-    "slot": "body",
-    "standard": "EN ISO 11611 / EN ISO 20471",
-    "desc": "تصویر مفهومی؛ پارچه، دیدپذیری و حفاظت لازم باید با کار بررسی شود.",
-    "colors": [
-      {
-        "id": "121-c1",
-        "label": "سرمه‌ای",
-        "hex": "#243b5a",
-        "img": "images/catalog/121-c1.webp",
-        "layer": "body",
-        "fallback": null
-      },
-      {
-        "id": "121-c2",
-        "label": "نارنجی",
-        "hex": "#f28c28",
-        "img": "images/catalog/121-c2.webp",
-        "layer": "body",
-        "fallback": null
-      },
-      {
-        "id": "121-c3",
-        "label": "طوسی",
-        "hex": "#7b8794",
-        "img": "images/catalog/121-c3.webp",
-        "layer": "body",
-        "fallback": null
-      },
-      {
-        "id": "121-c4",
-        "label": "سبز",
-        "hex": "#4f9b62",
-        "img": "images/catalog/121-c4.webp",
-        "layer": "body",
-        "fallback": null
-      },
-      {
-        "id": "121-c5",
-        "label": "آبی",
-        "hex": "#2d78b7",
-        "img": "images/catalog/121-c5.webp",
-        "layer": "body",
-        "fallback": null
-      }
-    ],
-    "use": "برای انتخاب نهایی، نوع خطر، تناسب و مشخصات فنی محل کار بررسی شود."
-  },
-  {
-    "id": 122,
-    "name": "لباس دوتکهٔ مهندسی",
-    "cat": "لباس کار",
-    "sub": "لباس دوتکهٔ مهندسی",
-    "slot": "body",
-    "standard": "EN ISO 20471",
-    "desc": "تصویر مفهومی؛ سایز، پارچه و دیدپذیری باید هنگام خرید بررسی شود.",
-    "colors": [
-      {
-        "id": "122-base",
-        "label": "مدل پایه",
-        "hex": "#d9e2ec",
-        "img": "images/catalog/122-base.webp",
-        "layer": "body",
-        "fallback": null
-      }
-    ],
-    "use": "برای انتخاب نهایی، نوع خطر، تناسب و مشخصات فنی محل کار بررسی شود."
-  },
-  {
-    "id": 123,
-    "name": "لباس جوشکاری ضدحریق",
-    "cat": "لباس کار",
-    "sub": "لباس جوشکاری ضدحریق",
-    "slot": "body",
-    "standard": "EN ISO 11611",
-    "desc": "تصویر مفهومی؛ سطح حفاظت حرارتی و مواد لباس باید بررسی شود.",
-    "colors": [
-      {
-        "id": "123-base",
-        "label": "مدل پایه",
-        "hex": "#d9e2ec",
-        "img": "images/catalog/123-base.webp",
-        "layer": "body",
-        "fallback": null
-      }
-    ],
-    "use": "برای انتخاب نهایی، نوع خطر، تناسب و مشخصات فنی محل کار بررسی شود."
-  },
-  {
-    "id": 124,
-    "name": "جلیقهٔ شبرنگ",
-    "cat": "لباس کار",
-    "sub": "جلیقهٔ شبرنگ",
-    "slot": "vest",
-    "standard": "EN ISO 20471",
-    "desc": "تصویر مفهومی؛ کلاس دیدپذیری و بازتابندگی باید بررسی شود.",
-    "colors": [
-      {
-        "id": "124-c1",
-        "label": "زرد",
-        "hex": "#f1c40f",
-        "img": "images/catalog/124-c1.webp",
-        "layer": "vest",
-        "fallback": null
-      },
-      {
-        "id": "124-c2",
-        "label": "نارنجی",
-        "hex": "#f28c28",
-        "img": "images/catalog/124-c2.webp",
-        "layer": "vest",
-        "fallback": null
-      }
-    ],
-    "use": "برای انتخاب نهایی، نوع خطر، تناسب و مشخصات فنی محل کار بررسی شود."
-  },
-  {
-    "id": 125,
-    "name": "کفش ایمنی کارگری ساق‌بلند",
-    "cat": "کفش ایمنی",
-    "sub": "کارگری ساق‌بلند",
-    "slot": "feet",
-    "standard": "EN ISO 20345",
-    "desc": "تصویر مفهومی؛ پنجه، زیره، سایز و ویژگی عایقی باید متناسب با خطر بررسی شود.",
-    "colors": [
-      {
-        "id": "125-base",
-        "label": "مدل پایه",
-        "hex": "#d9e2ec",
-        "img": "images/catalog/125-base.webp",
-        "layer": "feet",
-        "fallback": "images/nuvex-concept/02_safety_boot.jpg"
-      }
-    ],
-    "use": "برای انتخاب نهایی، نوع خطر، تناسب و مشخصات فنی محل کار بررسی شود."
-  },
-  {
-    "id": 126,
-    "name": "کفش ایمنی مهندسی (اسپرت)",
-    "cat": "کفش ایمنی",
-    "sub": "مهندسی (اسپرت)",
-    "slot": "feet",
-    "standard": "EN ISO 20345",
-    "desc": "تصویر مفهومی؛ پنجه، زیره، سایز و ویژگی عایقی باید متناسب با خطر بررسی شود.",
-    "colors": [
-      {
-        "id": "126-base",
-        "label": "مدل پایه",
-        "hex": "#d9e2ec",
-        "img": "images/catalog/126-base.webp",
-        "layer": "feet",
-        "fallback": null
-      }
-    ],
-    "use": "برای انتخاب نهایی، نوع خطر، تناسب و مشخصات فنی محل کار بررسی شود."
-  },
-  {
-    "id": 127,
-    "name": "کفش ایمنی زنانه",
-    "cat": "کفش ایمنی",
-    "sub": "زنانه",
-    "slot": "feet",
-    "standard": "EN ISO 20345",
-    "desc": "تصویر مفهومی؛ پنجه، زیره، سایز و ویژگی عایقی باید متناسب با خطر بررسی شود.",
-    "colors": [
-      {
-        "id": "127-base",
-        "label": "مدل پایه",
-        "hex": "#d9e2ec",
-        "img": "images/catalog/127-base.webp",
-        "layer": "feet",
-        "fallback": null
-      }
-    ],
-    "use": "برای انتخاب نهایی، نوع خطر، تناسب و مشخصات فنی محل کار بررسی شود."
-  },
-  {
-    "id": 128,
-    "name": "کفش ایمنی مردانه",
-    "cat": "کفش ایمنی",
-    "sub": "مردانه",
-    "slot": "feet",
-    "standard": "EN ISO 20345",
-    "desc": "تصویر مفهومی؛ پنجه، زیره، سایز و ویژگی عایقی باید متناسب با خطر بررسی شود.",
-    "colors": [
-      {
-        "id": "128-base",
-        "label": "مدل پایه",
-        "hex": "#d9e2ec",
-        "img": "images/catalog/128-base.webp",
-        "layer": "feet",
-        "fallback": null
-      }
-    ],
-    "use": "برای انتخاب نهایی، نوع خطر، تناسب و مشخصات فنی محل کار بررسی شود."
-  },
-  {
-    "id": 129,
-    "name": "کفش ایمنی عایق برق",
-    "cat": "کفش ایمنی",
-    "sub": "عایق برق",
-    "slot": "feet",
-    "standard": "EN ISO 20345",
-    "desc": "تصویر مفهومی؛ پنجه، زیره، سایز و ویژگی عایقی باید متناسب با خطر بررسی شود.",
-    "colors": [
-      {
-        "id": "129-base",
-        "label": "مدل پایه",
-        "hex": "#d9e2ec",
-        "img": "images/catalog/129-base.webp",
-        "layer": "feet",
-        "fallback": null
-      }
-    ],
-    "use": "برای انتخاب نهایی، نوع خطر، تناسب و مشخصات فنی محل کار بررسی شود."
-  },
-  {
-    "id": 130,
-    "name": "کفش ایمنی جوشکاری",
-    "cat": "کفش ایمنی",
-    "sub": "جوشکاری",
-    "slot": "feet",
-    "standard": "EN ISO 20345",
-    "desc": "تصویر مفهومی؛ پنجه، زیره، سایز و ویژگی عایقی باید متناسب با خطر بررسی شود.",
-    "colors": [
-      {
-        "id": "130-base",
-        "label": "مدل پایه",
-        "hex": "#d9e2ec",
-        "img": "images/catalog/130-base.webp",
-        "layer": "feet",
-        "fallback": null
-      }
-    ],
-    "use": "برای انتخاب نهایی، نوع خطر، تناسب و مشخصات فنی محل کار بررسی شود."
-  },
-  {
-    "id": 131,
-    "name": "هارنس کامل",
-    "cat": "کار در ارتفاع",
-    "sub": "هارنس کامل",
-    "slot": "harness",
-    "standard": "EN 361",
-    "desc": "تصویر مفهومی؛ نقاط اتصال و سازگاری سامانهٔ مهار سقوط باید بررسی شود.",
-    "colors": [
-      {
-        "id": "131-base",
-        "label": "مدل پایه",
-        "hex": "#d9e2ec",
-        "img": "images/catalog/131-base.webp",
-        "layer": "harness",
-        "fallback": "images/nuvex-concept/06_fall_arrest_harness.jpg"
-      }
-    ],
-    "use": "برای انتخاب نهایی، نوع خطر، تناسب و مشخصات فنی محل کار بررسی شود."
-  },
-  {
-    "id": 132,
-    "name": "لنیارد با جاذب شوک",
-    "cat": "کار در ارتفاع",
-    "sub": "لنیارد با جاذب شوک",
-    "slot": "harness",
-    "standard": "EN 355",
-    "desc": "تصویر مفهومی؛ طول، اتصال و فضای سقوط باید پیش از خرید بررسی شود.",
-    "colors": [
-      {
-        "id": "132-base",
-        "label": "مدل پایه",
-        "hex": "#d9e2ec",
-        "img": "images/catalog/132-base.webp",
-        "layer": "harness",
-        "fallback": null
-      }
-    ],
-    "use": "برای انتخاب نهایی، نوع خطر، تناسب و مشخصات فنی محل کار بررسی شود."
-  },
-  {
-    "id": 133,
-    "name": "کمربند ابزار",
-    "cat": "ابزار و کیف",
-    "sub": "کمربند ابزار",
-    "slot": "belt",
-    "standard": "",
-    "desc": "تصویر مفهومی؛ جنس، ابعاد و مشخصات ابزار باید هنگام خرید بررسی شود.",
-    "colors": [
-      {
-        "id": "133-base",
-        "label": "مدل پایه",
-        "hex": "#d9e2ec",
-        "img": "images/catalog/133-base.webp",
-        "layer": "belt",
-        "fallback": null
-      }
-    ],
-    "use": "برای انتخاب نهایی، نوع خطر، تناسب و مشخصات فنی محل کار بررسی شود."
-  },
-  {
-    "id": 134,
-    "name": "کیف ابزار",
-    "cat": "ابزار و کیف",
-    "sub": "کیف ابزار",
-    "slot": "belt",
-    "standard": "",
-    "desc": "تصویر مفهومی؛ جنس، ابعاد و مشخصات ابزار باید هنگام خرید بررسی شود.",
-    "colors": [
-      {
-        "id": "134-base",
-        "label": "مدل پایه",
-        "hex": "#d9e2ec",
-        "img": "images/catalog/134-base.webp",
-        "layer": "belt",
-        "fallback": null
-      }
-    ],
-    "use": "برای انتخاب نهایی، نوع خطر، تناسب و مشخصات فنی محل کار بررسی شود."
-  },
-  {
-    "id": 135,
-    "name": "آچار فرانسه",
-    "cat": "ابزار و کیف",
-    "sub": "آچار فرانسه",
-    "slot": "handheld",
-    "standard": "",
-    "desc": "تصویر مفهومی؛ جنس، ابعاد و مشخصات ابزار باید هنگام خرید بررسی شود.",
-    "colors": [
-      {
-        "id": "135-base",
-        "label": "مدل پایه",
-        "hex": "#d9e2ec",
-        "img": "images/catalog/135-base.webp",
-        "layer": "handheld",
-        "fallback": null
-      }
-    ],
-    "use": "برای انتخاب نهایی، نوع خطر، تناسب و مشخصات فنی محل کار بررسی شود."
-  },
-  {
-    "id": 136,
-    "name": "آچار رینگی",
-    "cat": "ابزار و کیف",
-    "sub": "آچار رینگی",
-    "slot": "handheld",
-    "standard": "",
-    "desc": "تصویر مفهومی؛ جنس، ابعاد و مشخصات ابزار باید هنگام خرید بررسی شود.",
-    "colors": [
-      {
-        "id": "136-base",
-        "label": "مدل پایه",
-        "hex": "#d9e2ec",
-        "img": "images/catalog/136-base.webp",
-        "layer": "handheld",
-        "fallback": null
-      }
-    ],
-    "use": "برای انتخاب نهایی، نوع خطر، تناسب و مشخصات فنی محل کار بررسی شود."
-  },
-  {
-    "id": 137,
-    "name": "چکش",
-    "cat": "ابزار و کیف",
-    "sub": "چکش",
-    "slot": "handheld",
-    "standard": "",
-    "desc": "تصویر مفهومی؛ جنس، ابعاد و مشخصات ابزار باید هنگام خرید بررسی شود.",
-    "colors": [
-      {
-        "id": "137-base",
-        "label": "مدل پایه",
-        "hex": "#d9e2ec",
-        "img": "images/catalog/137-base.webp",
-        "layer": "handheld",
-        "fallback": null
-      }
-    ],
-    "use": "برای انتخاب نهایی، نوع خطر، تناسب و مشخصات فنی محل کار بررسی شود."
-  }
+ {
+  "id": 1,
+  "name": "کلاه ایمنی",
+  "cat": "حفاظت سر",
+  "sub": "کلاه ایمنی",
+  "slot": "head",
+  "standard": "EN 397 / EN 12492",
+  "desc": "تصویر مفهومی؛ رنگ و مشخصات فنی هنگام خرید بررسی شود.",
+  "colors": [
+   {
+    "id": "1-white",
+    "label": "سفید",
+    "hex": "#f4f5f2",
+    "img": "images/catalog/1-white.webp",
+    "layer": "head",
+    "fallback": null
+   },
+   {
+    "id": "1-yellow",
+    "label": "زرد",
+    "hex": "#f1c40f",
+    "img": "images/catalog/1-yellow.webp",
+    "layer": "head",
+    "fallback": null
+   },
+   {
+    "id": "1-orange",
+    "label": "نارنجی",
+    "hex": "#f28c28",
+    "img": "images/catalog/1-orange.webp",
+    "layer": "head",
+    "fallback": null
+   },
+   {
+    "id": "1-blue",
+    "label": "آبی",
+    "hex": "#2d78b7",
+    "img": "images/catalog/1-blue.webp",
+    "layer": "head",
+    "fallback": null
+   },
+   {
+    "id": "1-red",
+    "label": "قرمز",
+    "hex": "#d94b45",
+    "img": "images/catalog/1-red.webp",
+    "layer": "head",
+    "fallback": null
+   },
+   {
+    "id": "1-green",
+    "label": "سبز",
+    "hex": "#4f9b62",
+    "img": "images/catalog/1-green.webp",
+    "layer": "head",
+    "fallback": null
+   }
+  ],
+  "use": "برای کارگاه و پروژه‌های عمومی؛ رنگ‌بندی برای تفکیک نقش یا محیط قابل انتخاب است.",
+  "brand": "NUVEX"
+ },
+ {
+  "id": 141,
+  "name": "کلاه ایمنی هترمن",
+  "brand": "هترمن",
+  "cat": "حفاظت سر",
+  "sub": "کلاه ایمنی",
+  "slot": "head",
+  "standard": "EN 397",
+  "desc": "مدل، رنگ و تأییدیهٔ دقیق هنگام استعلام از نمایندگی تأیید می‌شود.",
+  "use": "کارگاه و پروژه‌های عمومی؛ رنگ برای تفکیک نقش‌ها.",
+  "colors": [
+   {
+    "id": "141-white",
+    "label": "سفید",
+    "hex": "#f4f5f2",
+    "img": "images/catalog/141-white.webp",
+    "layer": "head",
+    "fallback": null
+   },
+   {
+    "id": "141-yellow",
+    "label": "زرد",
+    "hex": "#f1c40f",
+    "img": "images/catalog/141-yellow.webp",
+    "layer": "head",
+    "fallback": null
+   },
+   {
+    "id": "141-orange",
+    "label": "نارنجی",
+    "hex": "#f28c28",
+    "img": "images/catalog/141-orange.webp",
+    "layer": "head",
+    "fallback": null
+   },
+   {
+    "id": "141-blue",
+    "label": "آبی",
+    "hex": "#2d78b7",
+    "img": "images/catalog/141-blue.webp",
+    "layer": "head",
+    "fallback": null
+   },
+   {
+    "id": "141-red",
+    "label": "قرمز",
+    "hex": "#d94b45",
+    "img": "images/catalog/141-red.webp",
+    "layer": "head",
+    "fallback": null
+   },
+   {
+    "id": "141-green",
+    "label": "سبز",
+    "hex": "#4f9b62",
+    "img": "images/catalog/141-green.webp",
+    "layer": "head",
+    "fallback": null
+   }
+  ]
+ },
+ {
+  "id": 142,
+  "name": "کلاه ایمنی JSP",
+  "brand": "JSP",
+  "cat": "حفاظت سر",
+  "sub": "کلاه ایمنی",
+  "slot": "head",
+  "standard": "EN 397",
+  "desc": "مدل، رنگ و تأییدیهٔ دقیق هنگام استعلام از نمایندگی تأیید می‌شود.",
+  "use": "کارگاه و پروژه‌های عمومی؛ رنگ برای تفکیک نقش‌ها.",
+  "colors": [
+   {
+    "id": "142-white",
+    "label": "سفید",
+    "hex": "#f4f5f2",
+    "img": "images/catalog/142-white.webp",
+    "layer": "head",
+    "fallback": null
+   },
+   {
+    "id": "142-yellow",
+    "label": "زرد",
+    "hex": "#f1c40f",
+    "img": "images/catalog/142-yellow.webp",
+    "layer": "head",
+    "fallback": null
+   },
+   {
+    "id": "142-orange",
+    "label": "نارنجی",
+    "hex": "#f28c28",
+    "img": "images/catalog/142-orange.webp",
+    "layer": "head",
+    "fallback": null
+   },
+   {
+    "id": "142-blue",
+    "label": "آبی",
+    "hex": "#2d78b7",
+    "img": "images/catalog/142-blue.webp",
+    "layer": "head",
+    "fallback": null
+   },
+   {
+    "id": "142-red",
+    "label": "قرمز",
+    "hex": "#d94b45",
+    "img": "images/catalog/142-red.webp",
+    "layer": "head",
+    "fallback": null
+   },
+   {
+    "id": "142-green",
+    "label": "سبز",
+    "hex": "#4f9b62",
+    "img": "images/catalog/142-green.webp",
+    "layer": "head",
+    "fallback": null
+   }
+  ]
+ },
+ {
+  "id": 143,
+  "name": "کلاه ایمنی پرشین سیفتی",
+  "brand": "پرشین سیفتی",
+  "cat": "حفاظت سر",
+  "sub": "کلاه ایمنی",
+  "slot": "head",
+  "standard": "EN 397",
+  "desc": "مدل، رنگ و تأییدیهٔ دقیق هنگام استعلام از نمایندگی تأیید می‌شود.",
+  "use": "کارگاه و پروژه‌های عمومی؛ رنگ برای تفکیک نقش‌ها.",
+  "colors": [
+   {
+    "id": "143-white",
+    "label": "سفید",
+    "hex": "#f4f5f2",
+    "img": "images/catalog/143-white.webp",
+    "layer": "head",
+    "fallback": null
+   },
+   {
+    "id": "143-yellow",
+    "label": "زرد",
+    "hex": "#f1c40f",
+    "img": "images/catalog/143-yellow.webp",
+    "layer": "head",
+    "fallback": null
+   },
+   {
+    "id": "143-orange",
+    "label": "نارنجی",
+    "hex": "#f28c28",
+    "img": "images/catalog/143-orange.webp",
+    "layer": "head",
+    "fallback": null
+   },
+   {
+    "id": "143-blue",
+    "label": "آبی",
+    "hex": "#2d78b7",
+    "img": "images/catalog/143-blue.webp",
+    "layer": "head",
+    "fallback": null
+   },
+   {
+    "id": "143-red",
+    "label": "قرمز",
+    "hex": "#d94b45",
+    "img": "images/catalog/143-red.webp",
+    "layer": "head",
+    "fallback": null
+   },
+   {
+    "id": "143-green",
+    "label": "سبز",
+    "hex": "#4f9b62",
+    "img": "images/catalog/143-green.webp",
+    "layer": "head",
+    "fallback": null
+   }
+  ]
+ },
+ {
+  "id": 5,
+  "name": "ماسک تنفسی",
+  "cat": "ایمنی کارگاهی",
+  "sub": "تجهیزات حفاظت فردی",
+  "slot": "face",
+  "standard": "",
+  "desc": "تصویر مفهومی؛ فیلتر و کاربرد واقعی باید با ارزیابی مواجهه تعیین شود.",
+  "colors": [
+   {
+    "id": "5-base",
+    "label": "مدل پایه",
+    "hex": "#d9e2ec",
+    "img": "images/catalog/5-base.webp",
+    "layer": "face",
+    "fallback": "images/nuvex-concept/05_respirator.jpg"
+   }
+  ],
+  "use": "برای انتخاب نهایی، نوع خطر، تناسب و مشخصات فنی محل کار بررسی شود."
+ },
+ {
+  "id": 8,
+  "name": "کابینت شیلنگ آتش‌نشانی",
+  "cat": "آتش‌نشانی",
+  "sub": "اطفای حریق",
+  "slot": "none",
+  "standard": "",
+  "desc": "تصویر مفهومی؛ ابعاد، اتصال و تجهیزات داخل کابینت باید بررسی شود.",
+  "colors": [
+   {
+    "id": "8-base",
+    "label": "مدل پایه",
+    "hex": "#d9e2ec",
+    "img": "images/catalog/8-base.webp",
+    "layer": "none",
+    "fallback": "images/nuvex-concept/08_fire_hose_cabinet.jpg"
+   }
+  ],
+  "use": "برای انتخاب نهایی، نوع خطر، تناسب و مشخصات فنی محل کار بررسی شود."
+ },
+ {
+  "id": 9,
+  "name": "جعبه کمک‌های اولیه",
+  "cat": "کمک‌های اولیه",
+  "sub": "کمک‌های اولیه",
+  "slot": "none",
+  "standard": "",
+  "desc": "تصویر مفهومی؛ محتویات کیت باید با تعداد نفرات و خطرهای محل تطبیق داده شود.",
+  "colors": [
+   {
+    "id": "9-base",
+    "label": "مدل پایه",
+    "hex": "#d9e2ec",
+    "img": "images/catalog/9-base.webp",
+    "layer": "none",
+    "fallback": "images/nuvex-concept/09_first_aid_case.jpg"
+   }
+  ],
+  "use": "برای انتخاب نهایی، نوع خطر، تناسب و مشخصات فنی محل کار بررسی شود."
+ },
+ {
+  "id": 10,
+  "name": "آشکارساز دود",
+  "cat": "آتش‌نشانی",
+  "sub": "کشف و اعلام حریق",
+  "slot": "none",
+  "standard": "",
+  "desc": "تصویر مفهومی؛ سازگاری با سامانهٔ هشدار محل باید بررسی شود.",
+  "colors": [
+   {
+    "id": "10-base",
+    "label": "مدل پایه",
+    "hex": "#d9e2ec",
+    "img": "images/catalog/10-base.webp",
+    "layer": "none",
+    "fallback": "images/nuvex-concept/10_smoke_detector.jpg"
+   }
+  ],
+  "use": "برای انتخاب نهایی، نوع خطر، تناسب و مشخصات فنی محل کار بررسی شود."
+ },
+ {
+  "id": 11,
+  "name": "گازسنج پرتابل",
+  "cat": "ایمنی کارگاهی",
+  "sub": "پایش محیط",
+  "slot": "none",
+  "standard": "",
+  "desc": "تصویر مفهومی؛ سنسورها، کالیبراسیون و محدودهٔ اندازه‌گیری باید بررسی شود.",
+  "colors": [
+   {
+    "id": "11-base",
+    "label": "مدل پایه",
+    "hex": "#d9e2ec",
+    "img": "images/catalog/11-base.webp",
+    "layer": "none",
+    "fallback": "images/nuvex-concept/11_portable_gas_detector.jpg"
+   }
+  ],
+  "use": "برای انتخاب نهایی، نوع خطر، تناسب و مشخصات فنی محل کار بررسی شود."
+ },
+ {
+  "id": 12,
+  "name": "مخروط ترافیکی",
+  "cat": "ایمنی کارگاهی",
+  "sub": "کنترل مسیر و کارگاه",
+  "slot": "none",
+  "standard": "",
+  "desc": "تصویر مفهومی؛ ابعاد و بازتابندگی برای محل استفاده بررسی شود.",
+  "colors": [
+   {
+    "id": "12-base",
+    "label": "مدل پایه",
+    "hex": "#d9e2ec",
+    "img": "images/catalog/12-base.webp",
+    "layer": "none",
+    "fallback": "images/nuvex-concept/12_traffic_cone.jpg"
+   }
+  ],
+  "use": "برای انتخاب نهایی، نوع خطر، تناسب و مشخصات فنی محل کار بررسی شود."
+ },
+ {
+  "id": 13,
+  "name": "تابلو خروج اضطراری",
+  "cat": "ایمنی کارگاهی",
+  "sub": "علائم ایمنی",
+  "slot": "none",
+  "standard": "",
+  "desc": "تصویر مفهومی؛ متن، دیدپذیری و محل نصب باید با مقررات محل تطبیق داده شود.",
+  "colors": [
+   {
+    "id": "13-base",
+    "label": "مدل پایه",
+    "hex": "#d9e2ec",
+    "img": "images/catalog/13-base.webp",
+    "layer": "none",
+    "fallback": "images/nuvex-concept/13_emergency_exit_sign.jpg"
+   }
+  ],
+  "use": "برای انتخاب نهایی، نوع خطر، تناسب و مشخصات فنی محل کار بررسی شود."
+ },
+ {
+  "id": 14,
+  "name": "تابلو هشدار کف لغزنده",
+  "cat": "ایمنی کارگاهی",
+  "sub": "علائم ایمنی",
+  "slot": "none",
+  "standard": "",
+  "desc": "تصویر مفهومی برای نمایش رابط؛ مدل و شرایط استفاده باید بررسی شود.",
+  "colors": [
+   {
+    "id": "14-base",
+    "label": "مدل پایه",
+    "hex": "#d9e2ec",
+    "img": "images/catalog/14-base.webp",
+    "layer": "none",
+    "fallback": "images/nuvex-concept/14_caution_floor_sign.jpg"
+   }
+  ],
+  "use": "برای انتخاب نهایی، نوع خطر، تناسب و مشخصات فنی محل کار بررسی شود."
+ },
+ {
+  "id": 15,
+  "name": "مانع ایمنی",
+  "cat": "ایمنی کارگاهی",
+  "sub": "کنترل مسیر و کارگاه",
+  "slot": "none",
+  "standard": "",
+  "desc": "تصویر مفهومی؛ نوع، ابعاد و پایداری مانع باید با محل کار هماهنگ شود.",
+  "colors": [
+   {
+    "id": "15-base",
+    "label": "مدل پایه",
+    "hex": "#d9e2ec",
+    "img": "images/catalog/15-base.webp",
+    "layer": "none",
+    "fallback": "images/nuvex-concept/15_safety_barrier.jpg"
+   }
+  ],
+  "use": "برای انتخاب نهایی، نوع خطر، تناسب و مشخصات فنی محل کار بررسی شود."
+ },
+ {
+  "id": 101,
+  "name": "کلاه کار در ارتفاع با چانه‌بند",
+  "cat": "حفاظت سر",
+  "sub": "کلاه کار در ارتفاع",
+  "slot": "head",
+  "standard": "EN 397 / EN 12492",
+  "desc": "تصویر مفهومی؛ سازگاری کلاه و چانه‌بند با کار در ارتفاع بررسی شود.",
+  "colors": [
+   {
+    "id": "101-white",
+    "label": "سفید",
+    "hex": "#f4f5f2",
+    "img": "images/catalog/101-white.webp",
+    "layer": "head",
+    "fallback": null
+   },
+   {
+    "id": "101-yellow",
+    "label": "زرد",
+    "hex": "#f1c40f",
+    "img": "images/catalog/101-yellow.webp",
+    "layer": "head",
+    "fallback": null
+   },
+   {
+    "id": "101-red",
+    "label": "قرمز",
+    "hex": "#d63a2f",
+    "img": "images/catalog/101-red.webp",
+    "layer": "head",
+    "fallback": null
+   },
+   {
+    "id": "101-blue",
+    "label": "آبی",
+    "hex": "#1f6fd1",
+    "img": "images/catalog/101-blue.webp",
+    "layer": "head",
+    "fallback": null
+   }
+  ],
+  "use": "برای انتخاب نهایی، نوع خطر، تناسب و مشخصات فنی محل کار بررسی شود.",
+  "brand": "NUVEX"
+ },
+ {
+  "id": 102,
+  "name": "چانه‌بند جدا",
+  "cat": "حفاظت سر",
+  "sub": "لوازم جانبی کلاه",
+  "slot": "chin",
+  "standard": "EN 397 / EN 12492",
+  "desc": "تصویر مفهومی؛ نوع اتصال و سازگاری با کلاه هنگام خرید بررسی شود.",
+  "colors": [
+   {
+    "id": "102-base",
+    "label": "مدل پایه",
+    "hex": "#d9e2ec",
+    "img": "images/catalog/102-base.webp",
+    "layer": "chin",
+    "fallback": null
+   }
+  ],
+  "use": "برای انتخاب نهایی، نوع خطر، تناسب و مشخصات فنی محل کار بررسی شود.",
+  "brand": "NUVEX"
+ },
+ {
+  "id": 103,
+  "name": "عینک ایمنی شفاف",
+  "cat": "حفاظت چشم و صورت",
+  "sub": "عینک ایمنی",
+  "slot": "eyes",
+  "standard": "EN 166 / EN 175",
+  "desc": "تصویر مفهومی؛ رنگ لنز، پوشش و سطح حفاظت باید بر اساس کار بررسی شود.",
+  "colors": [
+   {
+    "id": "103-base",
+    "label": "مدل پایه",
+    "hex": "#d9e2ec",
+    "img": "images/catalog/103-base.webp",
+    "layer": "eyes",
+    "fallback": "images/nuvex-concept/04_safety_goggles.jpg"
+   }
+  ],
+  "use": "برای انتخاب نهایی، نوع خطر، تناسب و مشخصات فنی محل کار بررسی شود."
+ },
+ {
+  "id": 104,
+  "name": "عینک ایمنی دودی",
+  "cat": "حفاظت چشم و صورت",
+  "sub": "عینک ایمنی",
+  "slot": "eyes",
+  "standard": "EN 166 / EN 175",
+  "desc": "تصویر مفهومی؛ رنگ لنز، پوشش و سطح حفاظت باید بر اساس کار بررسی شود.",
+  "colors": [
+   {
+    "id": "104-base",
+    "label": "مدل پایه",
+    "hex": "#d9e2ec",
+    "img": "images/catalog/104-base.webp",
+    "layer": "eyes",
+    "fallback": "images/nuvex-concept/04_safety_goggles.jpg"
+   }
+  ],
+  "use": "برای انتخاب نهایی، نوع خطر، تناسب و مشخصات فنی محل کار بررسی شود."
+ },
+ {
+  "id": 105,
+  "name": "عینک جوشکاری",
+  "cat": "حفاظت چشم و صورت",
+  "sub": "عینک جوشکاری",
+  "slot": "eyes",
+  "standard": "EN 166 / EN 175",
+  "desc": "تصویر مفهومی؛ رنگ لنز، پوشش و سطح حفاظت باید بر اساس کار بررسی شود.",
+  "colors": [
+   {
+    "id": "105-base",
+    "label": "مدل پایه",
+    "hex": "#d9e2ec",
+    "img": "images/catalog/105-base.webp",
+    "layer": "eyes",
+    "fallback": null
+   }
+  ],
+  "use": "برای انتخاب نهایی، نوع خطر، تناسب و مشخصات فنی محل کار بررسی شود."
+ },
+ {
+  "id": 106,
+  "name": "عینک برشکاری گاز",
+  "cat": "حفاظت چشم و صورت",
+  "sub": "عینک برشکاری (گاز)",
+  "slot": "eyes",
+  "standard": "EN 166 / EN 175",
+  "desc": "تصویر مفهومی؛ رنگ لنز، پوشش و سطح حفاظت باید بر اساس کار بررسی شود.",
+  "colors": [
+   {
+    "id": "106-base",
+    "label": "مدل پایه",
+    "hex": "#d9e2ec",
+    "img": "images/catalog/106-base.webp",
+    "layer": "eyes",
+    "fallback": null
+   }
+  ],
+  "use": "برای انتخاب نهایی، نوع خطر، تناسب و مشخصات فنی محل کار بررسی شود."
+ },
+ {
+  "id": 107,
+  "name": "شیلد صورت",
+  "cat": "حفاظت چشم و صورت",
+  "sub": "شیلد صورت",
+  "slot": "face",
+  "standard": "EN 166 / EN 175",
+  "desc": "تصویر مفهومی؛ رنگ لنز، پوشش و سطح حفاظت باید بر اساس کار بررسی شود.",
+  "colors": [
+   {
+    "id": "107-base",
+    "label": "مدل پایه",
+    "hex": "#d9e2ec",
+    "img": "images/catalog/107-base.webp",
+    "layer": "face",
+    "fallback": null
+   }
+  ],
+  "use": "برای انتخاب نهایی، نوع خطر، تناسب و مشخصات فنی محل کار بررسی شود."
+ },
+ {
+  "id": 108,
+  "name": "ماسک جوشکاری الکترود (دستی)",
+  "cat": "ماسک جوشکاری",
+  "sub": "الکترود (دستی)",
+  "slot": "face",
+  "standard": "EN 175 / EN 379",
+  "desc": "تصویر مفهومی؛ درجه تیرگی و تنظیمات باید با فرایند کار تطبیق داده شود.",
+  "colors": [
+   {
+    "id": "108-welding-electrode",
+    "label": "الکترود (دستی)",
+    "hex": "#252a31",
+    "img": "images/catalog/108-welding-electrode.webp",
+    "layer": "face",
+    "fallback": null
+   }
+  ],
+  "use": "برای جوشکاری الکترود دستی؛ درجه تیرگی و تناسب باید هنگام خرید بررسی شود."
+ },
+ {
+  "id": 109,
+  "name": "ماسک جوشکاری اتوماتیک آرگون (TIG)",
+  "cat": "ماسک جوشکاری",
+  "sub": "اتوماتیک برای آرگون (TIG)",
+  "slot": "face",
+  "standard": "EN 175 / EN 379",
+  "desc": "تصویر مفهومی؛ درجه تیرگی و تنظیمات باید با فرایند کار تطبیق داده شود.",
+  "colors": [
+   {
+    "id": "109-welding-tig",
+    "label": "آرگون / TIG",
+    "hex": "#252a31",
+    "img": "images/catalog/109-welding-tig.webp",
+    "layer": "face",
+    "fallback": null
+   }
+  ],
+  "use": "برای جوشکاری آرگون/TIG؛ تنظیمات تیرگی و دید باید با فرایند کار تطبیق داده شود."
+ },
+ {
+  "id": 110,
+  "name": "ماسک جوشکاری CO2 (MIG/MAG)",
+  "cat": "ماسک جوشکاری",
+  "sub": "CO2 (MIG/MAG)",
+  "slot": "face",
+  "standard": "EN 175 / EN 379",
+  "desc": "تصویر مفهومی؛ درجه تیرگی و تنظیمات باید با فرایند کار تطبیق داده شود.",
+  "colors": [
+   {
+    "id": "110-welding-mig",
+    "label": "CO2 / MIG-MAG",
+    "hex": "#252a31",
+    "img": "images/catalog/110-welding-mig.webp",
+    "layer": "face",
+    "fallback": null
+   }
+  ],
+  "use": "برای جوشکاری CO2 و MIG/MAG؛ درجه حفاظت و دید باید بررسی شود."
+ },
+ {
+  "id": 111,
+  "name": "ماسک جوشکاری مخصوص برشکاری",
+  "cat": "ماسک جوشکاری",
+  "sub": "مخصوص برشکاری",
+  "slot": "face",
+  "standard": "EN 175 / EN 379",
+  "desc": "تصویر مفهومی؛ درجه تیرگی و تنظیمات باید با فرایند کار تطبیق داده شود.",
+  "colors": [
+   {
+    "id": "111-welding-cutting",
+    "label": "برشکاری",
+    "hex": "#252a31",
+    "img": "images/catalog/111-welding-cutting.webp",
+    "layer": "face",
+    "fallback": null
+   }
+  ],
+  "use": "برای برشکاری؛ شیلد و عینک داخلی باید متناسب با عملیات انتخاب شود."
+ },
+ {
+  "id": 112,
+  "name": "گوشی روگوشی",
+  "cat": "حفاظت شنوایی",
+  "sub": "گوشی روگوشی",
+  "slot": "ears",
+  "standard": "EN 352",
+  "desc": "تصویر مفهومی؛ میزان کاهش صدا و تناسب باید بر اساس اندازه‌گیری صدا بررسی شود.",
+  "colors": [
+   {
+    "id": "112-base",
+    "label": "مدل پایه",
+    "hex": "#d9e2ec",
+    "img": "images/catalog/112-base.webp",
+    "layer": "ears",
+    "fallback": null
+   }
+  ],
+  "use": "برای انتخاب نهایی، نوع خطر، تناسب و مشخصات فنی محل کار بررسی شود."
+ },
+ {
+  "id": 113,
+  "name": "گوشی کلاهخور",
+  "cat": "حفاظت شنوایی",
+  "sub": "گوشی کلاهخور (نصب روی کلاه)",
+  "slot": "ears",
+  "standard": "EN 352",
+  "desc": "تصویر مفهومی؛ میزان کاهش صدا و تناسب باید بر اساس اندازه‌گیری صدا بررسی شود.",
+  "colors": [
+   {
+    "id": "113-base",
+    "label": "مدل پایه",
+    "hex": "#d9e2ec",
+    "img": "images/catalog/113-base.webp",
+    "layer": "ears",
+    "fallback": null
+   }
+  ],
+  "use": "برای انتخاب نهایی، نوع خطر، تناسب و مشخصات فنی محل کار بررسی شود."
+ },
+ {
+  "id": 114,
+  "name": "گوشی داخل‌گوشی (ایرپلاگ)",
+  "cat": "حفاظت شنوایی",
+  "sub": "گوشی داخل‌گوشی (ایرپلاگ)",
+  "slot": "ears",
+  "standard": "EN 352",
+  "desc": "تصویر مفهومی؛ میزان کاهش صدا و تناسب باید بر اساس اندازه‌گیری صدا بررسی شود.",
+  "colors": [
+   {
+    "id": "114-base",
+    "label": "مدل پایه",
+    "hex": "#d9e2ec",
+    "img": "images/catalog/114-base.webp",
+    "layer": "ears",
+    "fallback": null
+   }
+  ],
+  "use": "برای انتخاب نهایی، نوع خطر، تناسب و مشخصات فنی محل کار بررسی شود."
+ },
+ {
+  "id": 115,
+  "name": "دستکش عمومی",
+  "cat": "حفاظت دست",
+  "sub": "دستکش عمومی",
+  "slot": "hands",
+  "standard": "EN 388",
+  "desc": "تصویر مفهومی؛ سطح مقاومت، سایز و سازگاری با ماده یا فرایند باید بررسی شود.",
+  "colors": [
+   {
+    "id": "115-base",
+    "label": "مدل پایه",
+    "hex": "#d9e2ec",
+    "img": "images/catalog/115-base.webp",
+    "layer": "hands",
+    "fallback": "images/nuvex-concept/03_safety_gloves.jpg"
+   }
+  ],
+  "use": "برای انتخاب نهایی، نوع خطر، تناسب و مشخصات فنی محل کار بررسی شود."
+ },
+ {
+  "id": 116,
+  "name": "دستکش ضدبرش",
+  "cat": "حفاظت دست",
+  "sub": "ضدبرش",
+  "slot": "hands",
+  "standard": "EN 388",
+  "desc": "تصویر مفهومی؛ سطح مقاومت، سایز و سازگاری با ماده یا فرایند باید بررسی شود.",
+  "colors": [
+   {
+    "id": "116-base",
+    "label": "مدل پایه",
+    "hex": "#d9e2ec",
+    "img": "images/catalog/116-base.webp",
+    "layer": "hands",
+    "fallback": null
+   }
+  ],
+  "use": "برای انتخاب نهایی، نوع خطر، تناسب و مشخصات فنی محل کار بررسی شود."
+ },
+ {
+  "id": 117,
+  "name": "دستکش جوشکاری چرمی",
+  "cat": "حفاظت دست",
+  "sub": "جوشکاری چرمی",
+  "slot": "hands",
+  "standard": "EN 388 / EN 12477",
+  "desc": "تصویر مفهومی؛ سطح مقاومت، سایز و سازگاری با ماده یا فرایند باید بررسی شود.",
+  "colors": [
+   {
+    "id": "117-base",
+    "label": "مدل پایه",
+    "hex": "#d9e2ec",
+    "img": "images/catalog/117-base.webp",
+    "layer": "hands",
+    "fallback": null
+   }
+  ],
+  "use": "برای انتخاب نهایی، نوع خطر، تناسب و مشخصات فنی محل کار بررسی شود."
+ },
+ {
+  "id": 118,
+  "name": "دستکش آرگون (نازک)",
+  "cat": "حفاظت دست",
+  "sub": "آرگون (نازک)",
+  "slot": "hands",
+  "standard": "EN 388 / EN 12477",
+  "desc": "تصویر مفهومی؛ سطح مقاومت، سایز و سازگاری با ماده یا فرایند باید بررسی شود.",
+  "colors": [
+   {
+    "id": "118-base",
+    "label": "مدل پایه",
+    "hex": "#d9e2ec",
+    "img": "images/catalog/118-base.webp",
+    "layer": "hands",
+    "fallback": null
+   }
+  ],
+  "use": "برای انتخاب نهایی، نوع خطر، تناسب و مشخصات فنی محل کار بررسی شود."
+ },
+ {
+  "id": 119,
+  "name": "دستکش عایق برق",
+  "cat": "حفاظت دست",
+  "sub": "عایق برق",
+  "slot": "hands",
+  "standard": "EN 60903",
+  "desc": "تصویر مفهومی؛ سطح مقاومت، سایز و سازگاری با ماده یا فرایند باید بررسی شود.",
+  "colors": [
+   {
+    "id": "119-base",
+    "label": "مدل پایه",
+    "hex": "#d9e2ec",
+    "img": "images/catalog/119-base.webp",
+    "layer": "hands",
+    "fallback": null
+   }
+  ],
+  "use": "برای انتخاب نهایی، نوع خطر، تناسب و مشخصات فنی محل کار بررسی شود."
+ },
+ {
+  "id": 120,
+  "name": "دستکش شیمیایی",
+  "cat": "حفاظت دست",
+  "sub": "شیمیایی",
+  "slot": "hands",
+  "standard": "EN 374",
+  "desc": "تصویر مفهومی؛ سطح مقاومت، سایز و سازگاری با ماده یا فرایند باید بررسی شود.",
+  "colors": [
+   {
+    "id": "120-base",
+    "label": "مدل پایه",
+    "hex": "#d9e2ec",
+    "img": "images/catalog/120-base.webp",
+    "layer": "hands",
+    "fallback": null
+   }
+  ],
+  "use": "برای انتخاب نهایی، نوع خطر، تناسب و مشخصات فنی محل کار بررسی شود."
+ },
+ {
+  "id": 121,
+  "name": "لباس یکسره کارگری",
+  "cat": "لباس کار",
+  "sub": "لباس یکسره کارگری",
+  "slot": "body",
+  "standard": "EN ISO 11611 / EN ISO 20471",
+  "desc": "تصویر مفهومی؛ پارچه، دیدپذیری و حفاظت لازم باید با کار بررسی شود.",
+  "colors": [
+   {
+    "id": "121-c1",
+    "label": "سرمه‌ای",
+    "hex": "#243b5a",
+    "img": "images/catalog/121-c1.webp",
+    "layer": "body",
+    "fallback": null
+   },
+   {
+    "id": "121-c2",
+    "label": "نارنجی",
+    "hex": "#f28c28",
+    "img": "images/catalog/121-c2.webp",
+    "layer": "body",
+    "fallback": null
+   },
+   {
+    "id": "121-c3",
+    "label": "طوسی",
+    "hex": "#7b8794",
+    "img": "images/catalog/121-c3.webp",
+    "layer": "body",
+    "fallback": null
+   },
+   {
+    "id": "121-c4",
+    "label": "سبز",
+    "hex": "#4f9b62",
+    "img": "images/catalog/121-c4.webp",
+    "layer": "body",
+    "fallback": null
+   },
+   {
+    "id": "121-c5",
+    "label": "آبی",
+    "hex": "#2d78b7",
+    "img": "images/catalog/121-c5.webp",
+    "layer": "body",
+    "fallback": null
+   }
+  ],
+  "use": "برای انتخاب نهایی، نوع خطر، تناسب و مشخصات فنی محل کار بررسی شود."
+ },
+ {
+  "id": 122,
+  "name": "لباس دوتکهٔ مهندسی",
+  "cat": "لباس کار",
+  "sub": "لباس دوتکهٔ مهندسی",
+  "slot": "body",
+  "standard": "EN ISO 20471",
+  "desc": "تصویر مفهومی؛ سایز، پارچه و دیدپذیری باید هنگام خرید بررسی شود.",
+  "colors": [
+   {
+    "id": "122-base",
+    "label": "مدل پایه",
+    "hex": "#d9e2ec",
+    "img": "images/catalog/122-base.webp",
+    "layer": "body",
+    "fallback": null
+   }
+  ],
+  "use": "برای انتخاب نهایی، نوع خطر، تناسب و مشخصات فنی محل کار بررسی شود."
+ },
+ {
+  "id": 123,
+  "name": "لباس جوشکاری ضدحریق",
+  "cat": "لباس کار",
+  "sub": "لباس جوشکاری ضدحریق",
+  "slot": "body",
+  "standard": "EN ISO 11611",
+  "desc": "تصویر مفهومی؛ سطح حفاظت حرارتی و مواد لباس باید بررسی شود.",
+  "colors": [
+   {
+    "id": "123-base",
+    "label": "مدل پایه",
+    "hex": "#d9e2ec",
+    "img": "images/catalog/123-base.webp",
+    "layer": "body",
+    "fallback": null
+   }
+  ],
+  "use": "برای انتخاب نهایی، نوع خطر، تناسب و مشخصات فنی محل کار بررسی شود."
+ },
+ {
+  "id": 124,
+  "name": "جلیقهٔ شبرنگ",
+  "cat": "لباس کار",
+  "sub": "جلیقهٔ شبرنگ",
+  "slot": "vest",
+  "standard": "EN ISO 20471",
+  "desc": "تصویر مفهومی؛ کلاس دیدپذیری و بازتابندگی باید بررسی شود.",
+  "colors": [
+   {
+    "id": "124-c1",
+    "label": "زرد",
+    "hex": "#f1c40f",
+    "img": "images/catalog/124-c1.webp",
+    "layer": "vest",
+    "fallback": null
+   },
+   {
+    "id": "124-c2",
+    "label": "نارنجی",
+    "hex": "#f28c28",
+    "img": "images/catalog/124-c2.webp",
+    "layer": "vest",
+    "fallback": null
+   }
+  ],
+  "use": "برای انتخاب نهایی، نوع خطر، تناسب و مشخصات فنی محل کار بررسی شود."
+ },
+ {
+  "id": 125,
+  "name": "کفش ایمنی کارگری ساق‌بلند",
+  "cat": "کفش ایمنی",
+  "sub": "کارگری ساق‌بلند",
+  "slot": "feet",
+  "standard": "EN ISO 20345",
+  "desc": "تصویر مفهومی؛ پنجه، زیره، سایز و ویژگی عایقی باید متناسب با خطر بررسی شود.",
+  "colors": [
+   {
+    "id": "125-base",
+    "label": "مدل پایه",
+    "hex": "#d9e2ec",
+    "img": "images/catalog/125-base.webp",
+    "layer": "feet",
+    "fallback": "images/nuvex-concept/02_safety_boot.jpg"
+   }
+  ],
+  "use": "برای انتخاب نهایی، نوع خطر، تناسب و مشخصات فنی محل کار بررسی شود."
+ },
+ {
+  "id": 126,
+  "name": "کفش ایمنی مهندسی (اسپرت)",
+  "cat": "کفش ایمنی",
+  "sub": "مهندسی (اسپرت)",
+  "slot": "feet",
+  "standard": "EN ISO 20345",
+  "desc": "تصویر مفهومی؛ پنجه، زیره، سایز و ویژگی عایقی باید متناسب با خطر بررسی شود.",
+  "colors": [
+   {
+    "id": "126-base",
+    "label": "مدل پایه",
+    "hex": "#d9e2ec",
+    "img": "images/catalog/126-base.webp",
+    "layer": "feet",
+    "fallback": null
+   }
+  ],
+  "use": "برای انتخاب نهایی، نوع خطر، تناسب و مشخصات فنی محل کار بررسی شود."
+ },
+ {
+  "id": 127,
+  "name": "کفش ایمنی زنانه",
+  "cat": "کفش ایمنی",
+  "sub": "زنانه",
+  "slot": "feet",
+  "standard": "EN ISO 20345",
+  "desc": "تصویر مفهومی؛ پنجه، زیره، سایز و ویژگی عایقی باید متناسب با خطر بررسی شود.",
+  "colors": [
+   {
+    "id": "127-base",
+    "label": "مدل پایه",
+    "hex": "#d9e2ec",
+    "img": "images/catalog/127-base.webp",
+    "layer": "feet",
+    "fallback": null
+   }
+  ],
+  "use": "برای انتخاب نهایی، نوع خطر، تناسب و مشخصات فنی محل کار بررسی شود."
+ },
+ {
+  "id": 128,
+  "name": "کفش ایمنی مردانه",
+  "cat": "کفش ایمنی",
+  "sub": "مردانه",
+  "slot": "feet",
+  "standard": "EN ISO 20345",
+  "desc": "تصویر مفهومی؛ پنجه، زیره، سایز و ویژگی عایقی باید متناسب با خطر بررسی شود.",
+  "colors": [
+   {
+    "id": "128-base",
+    "label": "مدل پایه",
+    "hex": "#d9e2ec",
+    "img": "images/catalog/128-base.webp",
+    "layer": "feet",
+    "fallback": null
+   }
+  ],
+  "use": "برای انتخاب نهایی، نوع خطر، تناسب و مشخصات فنی محل کار بررسی شود."
+ },
+ {
+  "id": 129,
+  "name": "کفش ایمنی عایق برق",
+  "cat": "کفش ایمنی",
+  "sub": "عایق برق",
+  "slot": "feet",
+  "standard": "EN ISO 20345",
+  "desc": "تصویر مفهومی؛ پنجه، زیره، سایز و ویژگی عایقی باید متناسب با خطر بررسی شود.",
+  "colors": [
+   {
+    "id": "129-base",
+    "label": "مدل پایه",
+    "hex": "#d9e2ec",
+    "img": "images/catalog/129-base.webp",
+    "layer": "feet",
+    "fallback": null
+   }
+  ],
+  "use": "برای انتخاب نهایی، نوع خطر، تناسب و مشخصات فنی محل کار بررسی شود."
+ },
+ {
+  "id": 130,
+  "name": "کفش ایمنی جوشکاری",
+  "cat": "کفش ایمنی",
+  "sub": "جوشکاری",
+  "slot": "feet",
+  "standard": "EN ISO 20345",
+  "desc": "تصویر مفهومی؛ پنجه، زیره، سایز و ویژگی عایقی باید متناسب با خطر بررسی شود.",
+  "colors": [
+   {
+    "id": "130-base",
+    "label": "مدل پایه",
+    "hex": "#d9e2ec",
+    "img": "images/catalog/130-base.webp",
+    "layer": "feet",
+    "fallback": null
+   }
+  ],
+  "use": "برای انتخاب نهایی، نوع خطر، تناسب و مشخصات فنی محل کار بررسی شود."
+ },
+ {
+  "id": 131,
+  "name": "هارنس کامل",
+  "cat": "کار در ارتفاع",
+  "sub": "هارنس کامل",
+  "slot": "harness",
+  "standard": "EN 361",
+  "desc": "تصویر مفهومی؛ نقاط اتصال و سازگاری سامانهٔ مهار سقوط باید بررسی شود.",
+  "colors": [
+   {
+    "id": "131-base",
+    "label": "مدل پایه",
+    "hex": "#d9e2ec",
+    "img": "images/catalog/131-base.webp",
+    "layer": "harness",
+    "fallback": "images/nuvex-concept/06_fall_arrest_harness.jpg"
+   }
+  ],
+  "use": "برای انتخاب نهایی، نوع خطر، تناسب و مشخصات فنی محل کار بررسی شود."
+ },
+ {
+  "id": 132,
+  "name": "لنیارد با جاذب شوک",
+  "cat": "کار در ارتفاع",
+  "sub": "لنیارد با جاذب شوک",
+  "slot": "harness",
+  "standard": "EN 355",
+  "desc": "تصویر مفهومی؛ طول، اتصال و فضای سقوط باید پیش از خرید بررسی شود.",
+  "colors": [
+   {
+    "id": "132-base",
+    "label": "مدل پایه",
+    "hex": "#d9e2ec",
+    "img": "images/catalog/132-base.webp",
+    "layer": "harness",
+    "fallback": null
+   }
+  ],
+  "use": "برای انتخاب نهایی، نوع خطر، تناسب و مشخصات فنی محل کار بررسی شود."
+ },
+ {
+  "id": 133,
+  "name": "کمربند ابزار",
+  "cat": "ابزار و کیف",
+  "sub": "کمربند ابزار",
+  "slot": "belt",
+  "standard": "",
+  "desc": "تصویر مفهومی؛ جنس، ابعاد و مشخصات ابزار باید هنگام خرید بررسی شود.",
+  "colors": [
+   {
+    "id": "133-base",
+    "label": "مدل پایه",
+    "hex": "#d9e2ec",
+    "img": "images/catalog/133-base.webp",
+    "layer": "belt",
+    "fallback": null
+   }
+  ],
+  "use": "برای انتخاب نهایی، نوع خطر، تناسب و مشخصات فنی محل کار بررسی شود."
+ },
+ {
+  "id": 134,
+  "name": "کیف ابزار",
+  "cat": "ابزار و کیف",
+  "sub": "کیف ابزار",
+  "slot": "belt",
+  "standard": "",
+  "desc": "تصویر مفهومی؛ جنس، ابعاد و مشخصات ابزار باید هنگام خرید بررسی شود.",
+  "colors": [
+   {
+    "id": "134-base",
+    "label": "مدل پایه",
+    "hex": "#d9e2ec",
+    "img": "images/catalog/134-base.webp",
+    "layer": "belt",
+    "fallback": null
+   }
+  ],
+  "use": "برای انتخاب نهایی، نوع خطر، تناسب و مشخصات فنی محل کار بررسی شود."
+ },
+ {
+  "id": 135,
+  "name": "آچار فرانسه",
+  "cat": "ابزار و کیف",
+  "sub": "آچار فرانسه",
+  "slot": "handheld",
+  "standard": "",
+  "desc": "تصویر مفهومی؛ جنس، ابعاد و مشخصات ابزار باید هنگام خرید بررسی شود.",
+  "colors": [
+   {
+    "id": "135-base",
+    "label": "مدل پایه",
+    "hex": "#d9e2ec",
+    "img": "images/catalog/135-base.webp",
+    "layer": "handheld",
+    "fallback": null
+   }
+  ],
+  "use": "برای انتخاب نهایی، نوع خطر، تناسب و مشخصات فنی محل کار بررسی شود."
+ },
+ {
+  "id": 136,
+  "name": "آچار رینگی",
+  "cat": "ابزار و کیف",
+  "sub": "آچار رینگی",
+  "slot": "handheld",
+  "standard": "",
+  "desc": "تصویر مفهومی؛ جنس، ابعاد و مشخصات ابزار باید هنگام خرید بررسی شود.",
+  "colors": [
+   {
+    "id": "136-base",
+    "label": "مدل پایه",
+    "hex": "#d9e2ec",
+    "img": "images/catalog/136-base.webp",
+    "layer": "handheld",
+    "fallback": null
+   }
+  ],
+  "use": "برای انتخاب نهایی، نوع خطر، تناسب و مشخصات فنی محل کار بررسی شود."
+ },
+ {
+  "id": 137,
+  "name": "چکش",
+  "cat": "ابزار و کیف",
+  "sub": "چکش",
+  "slot": "handheld",
+  "standard": "",
+  "desc": "تصویر مفهومی؛ جنس، ابعاد و مشخصات ابزار باید هنگام خرید بررسی شود.",
+  "colors": [
+   {
+    "id": "137-base",
+    "label": "مدل پایه",
+    "hex": "#d9e2ec",
+    "img": "images/catalog/137-base.webp",
+    "layer": "handheld",
+    "fallback": null
+   }
+  ],
+  "use": "برای انتخاب نهایی، نوع خطر، تناسب و مشخصات فنی محل کار بررسی شود."
+ }
 ]

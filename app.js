@@ -255,14 +255,15 @@
     if (!grid) return;
     const q = (window.nvxCatalog?.query || '').trim();
     const sub = window.nvxCatalog?.sub || '';
-    const visible = products.filter(p => (activeFilter === 'همه' || p.cat === activeFilter) && (!sub || p.sub === sub) && (!q || `${p.name} ${p.sub} ${p.cat}`.includes(q)));
+    const brand = window.nvxCatalog?.brand || '';
+    const visible = products.filter(p => (activeFilter === 'همه' || p.cat === activeFilter) && (!sub || p.sub === sub) && (!brand || p.brand === brand) && (!q || `${p.name} ${p.sub} ${p.cat} ${p.brand || ''}`.toLowerCase().includes(q.toLowerCase())));
     window.nvxCatalog?.onRender?.(visible.length);
     grid.innerHTML = visible.map(product => {
       const colors = getColors(product);
       const first = colors[0];
-      const colorButtons = colors.map((color, index) => `<button class="color-swatch${index === 0 ? ' is-active' : ''}" type="button" data-color-product="${product.id}" data-color-id="${esc(color.id)}" data-color-img="${esc(color.img)}" data-color-fallback="${esc(color.fallback || '')}" data-color-label="${esc(color.label)}" aria-label="${esc(product.name)}، رنگ ${esc(color.label)}" title="${esc(color.label)}"><span style="--swatch-color:${esc(color.hex || '#c7d2dc')}"></span></button>`).join('');
+      const colorButtons = colors.map((color, index) => `<button class="color-swatch${index === 0 ? ' is-active' : ''}" type="button" data-color-product="${product.id}" data-color-id="${esc(color.id)}" data-color-img="${esc(color.img)}" data-color-fallback="${esc(color.fallback || '')}" data-color-hex="${esc(color.hex || '')}" data-color-label="${esc(color.label)}" aria-label="${esc(product.name)}، رنگ ${esc(color.label)}" title="${esc(color.label)}"><span style="--swatch-color:${esc(color.hex || '#c7d2dc')}"></span></button>`).join('');
       const standard = product.standard ? `استاندارد مرجع برای بررسی: ${esc(product.standard)}` : 'استاندارد مرجع برای بررسی: طبق مشخصات فنی محصول';
-      return `<article class="product-card" data-product-card="${product.id}" data-color-id="${esc(first.id)}"><div class="product-photo" data-ph="${esc(product.sub)}"><img data-product-photo="${product.id}" data-fallback="${esc(first.fallback || '')}" data-ph="${esc(product.cat)}" src="${esc(first.img || '')}" alt="تصویر مفهومی ${esc(product.name)}، ${esc(first.label)}" width="1200" height="1200" loading="lazy"></div><div class="product-content"><span class="category">${esc(product.sub)}</span><h3>${esc(product.name)}</h3><p>${esc(product.desc)}</p><p class="product-standard"><small>${standard}</small></p><div class="product-colors" aria-label="رنگ‌های ${esc(product.name)}"><div class="color-swatches">${colorButtons}</div><small data-selected-color>رنگ: ${esc(first.label)}</small></div><div class="product-bottom"><small>تصویر مفهومی؛ قیمت: استعلام</small><button class="product-inquiry" type="button" data-inquiry-product="${product.id}">استعلام ↗</button></div></div></article>`;
+      return `<article class="product-card" data-product-card="${product.id}" data-color-id="${esc(first.id)}"><div class="product-photo" data-ph="${esc(product.sub)}" data-shape="${product.slot === 'head' ? 'helmet' : ''}" style="--c:${esc(first.hex || '#d9e2ec')}">${product.slot === 'head' ? window.nvxHelmetSvg || '' : ''}<img data-product-photo="${product.id}" data-fallback="${esc(first.fallback || '')}" data-ph="${esc(product.cat)}" src="${esc(first.img || '')}" alt="تصویر مفهومی ${esc(product.name)}، ${esc(first.label)}" width="1200" height="1200" loading="lazy"></div><div class="product-content"><span class="category">${product.brand ? `<b class="brand">${esc(product.brand)}</b> · ` : ''}${esc(product.sub)}</span><h3>${esc(product.name)}</h3><p>${esc(product.desc)}</p><p class="product-standard"><small>${standard}</small></p><div class="product-colors" aria-label="رنگ‌های ${esc(product.name)}"><div class="color-swatches">${colorButtons}</div><small data-selected-color>رنگ: ${esc(first.label)}</small></div><div class="product-bottom"><small>تصویر مفهومی؛ قیمت: استعلام</small><button class="product-inquiry" type="button" data-inquiry-product="${product.id}">استعلام ↗</button></div></div></article>`;
     }).join('');
   }
 
@@ -338,7 +339,7 @@
         const selected = products.find(item => item.id === Number(colorButton.dataset.colorProduct));
         if (photo && selected) {
           photo.classList.add('is-changing');
-          window.setTimeout(() => { photo.closest('.product-photo')?.classList.remove('is-missing'); photo.dataset.fallback = colorButton.dataset.colorFallback || ''; photo.dataset.tried = ''; photo.src = colorButton.dataset.colorImg; photo.alt = `تصویر مفهومی ${selected.name}، ${colorButton.dataset.colorLabel}`; photo.classList.remove('is-changing'); }, 125);
+          window.setTimeout(() => { const box = photo.closest('.product-photo'); box?.classList.remove('is-missing'); if (colorButton.dataset.colorHex) box?.style.setProperty('--c', colorButton.dataset.colorHex); photo.dataset.fallback = colorButton.dataset.colorFallback || ''; photo.dataset.tried = ''; photo.src = colorButton.dataset.colorImg; photo.alt = `تصویر مفهومی ${selected.name}، ${colorButton.dataset.colorLabel}`; photo.classList.remove('is-changing'); }, 125);
           card.dataset.colorId = colorButton.dataset.colorId;
           card.querySelectorAll('[data-color-product]').forEach(button => button.classList.toggle('is-active', button === colorButton));
           card.querySelector('[data-selected-color]').textContent = `رنگ: ${colorButton.dataset.colorLabel}`;
