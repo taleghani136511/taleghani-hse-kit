@@ -1,0 +1,106 @@
+/* NUVEX HSE — image-only corrections. Load AFTER every existing stylesheet.
+   Keep the existing colors, component shapes, grids, and motion.
+   HTML image width/height attributes should describe the source file, not its frame.
+   There are no digital-page-specific overrides or image substitutions here. */
+
+/* The home assistant image has height="1012" but no component sizing rule.
+   max-width alone shrinks its width while leaving that HTML height in place. */
+body.ix .ix-ai > .ix-chat {
+  min-width: 0;
+}
+
+body.ix .ix-chat > .ix-ai-meeting {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  min-height: 0;
+  aspect-ratio: auto;
+  object-fit: contain;
+}
+
+/* An HTML height of 750px was defeating the portrait's responsive 4:5 frame. */
+body.ix .ix-hero-10-portrait > img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
+/* Product rail: retain the intended compact frame, not height="760".
+   Contain keeps the whole helmet/boot/harness visible rather than cropping it. */
+body.ix .ix-rail-card > img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 4.5;
+  object-fit: contain;
+  object-position: center;
+}
+
+/* Product imagery only: editorial photos in the same .ix-ph component keep cover.
+   Do not zoom a contained product back outside its frame on hover. */
+body.ix .ix-photo-card .ix-ph > img[src^="images/nuvex-concept/"],
+body.ix .product-photo > img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  transform: none;
+}
+
+/* About portfolio: supplied images are genuine tall phone screenshots.
+   The existing design's intended min-height becomes a bounded frame so auto
+   grid tracks cannot grow from the screenshots' 1500/1536px intrinsic heights. */
+body.ix .ix-henry-projects {
+  height: 420px;
+}
+
+body.ix .ix-henry-project > img {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: contain;
+  object-position: center;
+  transform: none;
+}
+
+/* Integration support ONLY: after removing redundant .ix-quote-thumb wrappers,
+   let the original copy use the full card. Cards that retain a thumbnail are
+   untouched; no content or images are hidden with CSS. */
+body.ix .ix-feedback .ix-quote-card:not(:has(> .ix-quote-thumb)) {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (max-width: 900px) {
+  body.ix .ix-henry-projects {
+    height: 380px;
+  }
+}
+
+@media (max-width: 760px) {
+  /* The old .ix-capsule { width:30%!important } was intended for the three
+     home hero columns, but also wins against every inner-page capsule.
+     Override only inner-page media; leave the home collage untouched. */
+  body.ix .ix-phero-media .ix-capsule {
+    width: min(42vw, 190px) !important;
+    flex: none;
+  }
+
+  /* Keep the existing shader hero's smaller, deliberate mobile capsule. */
+  body.ix .ix-shader-hero .ix-phero-media .ix-capsule {
+    width: 138px !important;
+  }
+
+  body.ix .ix-henry-projects {
+    height: 320px;
+  }
+}
+
+@media (max-width: 420px) {
+  body.ix .ix-henry-projects {
+    height: 280px;
+  }
+}
+
+/* Rectangular editorial image: preserve its real source ratio. */
+body.ix .ix-rect > img { display: block; width: 100%; height: auto; object-fit: contain; }

@@ -1,1 +1,52 @@
-{"routes": [{"path": "/", "title": "خانه | NUVEX HSE"}, {"path": "/products.html", "title": "تجهیزات ایمنی NUVEX | NUVEX HSE"}, {"path": "/services.html", "title": "خدمات متناسب با ریسک واقعی پروژه | NUVEX HSE"}, {"path": "/academy.html", "title": "یادگیری کوتاه برای تصمیم بهتر در میدان | NUVEX HSE"}, {"path": "/news.html", "title": "دانش ایمنی برای اقدام به‌موقع | NUVEX HSE"}, {"path": "/digital.html", "title": "ابزارهای دیجیتال برای کار روزمرهٔ HSE | NUVEX HSE"}, {"path": "/projects.html", "title": "پروژه‌ها برای تصمیم‌های ایمن‌تر | NUVEX HSE"}, {"path": "/about.html", "title": "تجربهٔ میدانی؛ راهکارِ قابل اجرا | NUVEX HSE"}, {"path": "/contact.html", "title": "برای مسئلهٔ HSE خود راهی پیدا کنیم | NUVEX HSE"}]}
+{
+  "routes": [
+    {
+      "path": "/",
+      "title": "خانه | نووکس اچ اس ای"
+    },
+    {
+      "path": "/products.html",
+      "title": "تجهیزات ایمنی"
+    },
+    {
+      "path": "/services.html",
+      "title": "خدمات نووکس"
+    },
+    {
+      "path": "/academy.html",
+      "title": "آموزش | آکادمی نووکس اچ اس ای"
+    },
+    {
+      "path": "/news.html",
+      "title": "مطالب روز"
+    },
+    {
+      "path": "/digital.html",
+      "title": "راهکارهای دیجیتال"
+    },
+    {
+      "path": "/projects.html",
+      "title": "پروژه‌ها"
+    },
+    {
+      "path": "/pricing.html",
+      "title": "قیمت‌ها"
+    },
+    {
+      "path": "/about.html",
+      "title": "درباره ما"
+    },
+    {
+      "path": "/contact.html",
+      "title": "تماس با نووکس"
+    },
+    {
+      "path": "/index.html",
+      "title": "خانه | NUVEX HSE"
+    },
+    {
+      "path": "/admin.html",
+      "title": "مدیریت درخواست‌ها"
+    }
+  ]
+}
