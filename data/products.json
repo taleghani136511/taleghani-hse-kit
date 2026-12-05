@@ -20,7 +20,7 @@
     "id": "1-yellow",
     "label": "زرد",
     "hex": "#f1c40f",
-    "img": "images/catalog/1-yellow.webp",
+    "img": "images/catalog/helmet-yellow.webp",
     "layer": "head",
     "fallback": null
    },
@@ -28,7 +28,7 @@
     "id": "1-orange",
     "label": "نارنجی",
     "hex": "#f28c28",
-    "img": "images/catalog/1-orange.webp",
+    "img": "images/catalog/helmet-orange.webp",
     "layer": "head",
     "fallback": null
    },
@@ -36,7 +36,7 @@
     "id": "1-blue",
     "label": "آبی",
     "hex": "#2d78b7",
-    "img": "images/catalog/1-blue.webp",
+    "img": "images/catalog/helmet-blue.webp",
     "layer": "head",
     "fallback": null
    },
@@ -44,7 +44,7 @@
     "id": "1-red",
     "label": "قرمز",
     "hex": "#d94b45",
-    "img": "images/catalog/1-red.webp",
+    "img": "images/catalog/helmet-red.webp",
     "layer": "head",
     "fallback": null
    },
@@ -52,7 +52,7 @@
     "id": "1-green",
     "label": "سبز",
     "hex": "#4f9b62",
-    "img": "images/catalog/1-green.webp",
+    "img": "images/catalog/helmet-green.webp",
     "layer": "head",
     "fallback": null
    }
