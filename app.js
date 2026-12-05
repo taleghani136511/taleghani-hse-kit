@@ -3,6 +3,14 @@
   const LEADS_ENDPOINT = '/api/leads';
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let products = [];
+  // Image fallback: dedicated catalog photo -> matching concept photo -> designed placeholder
+  document.addEventListener('error', event => {
+    const img = event.target;
+    if (!(img instanceof HTMLImageElement) || !(img.matches('[data-product-photo],[data-detail-image]'))) return;
+    const fb = img.dataset.fallback;
+    if (fb && !img.dataset.tried) { img.dataset.tried = '1'; img.src = fb; return; }
+    img.parentElement?.classList.add('is-missing');
+  }, true);
   const grid = document.getElementById('productGrid');
   const form = document.getElementById('leadForm');
   const membershipForm = document.getElementById('membershipForm');
@@ -245,13 +253,16 @@
 
   function renderProducts() {
     if (!grid) return;
-    const visible = activeFilter === 'همه' ? products : products.filter(p => p.cat === activeFilter);
+    const q = (window.nvxCatalog?.query || '').trim();
+    const sub = window.nvxCatalog?.sub || '';
+    const visible = products.filter(p => (activeFilter === 'همه' || p.cat === activeFilter) && (!sub || p.sub === sub) && (!q || `${p.name} ${p.sub} ${p.cat}`.includes(q)));
+    window.nvxCatalog?.onRender?.(visible.length);
     grid.innerHTML = visible.map(product => {
       const colors = getColors(product);
       const first = colors[0];
-      const colorButtons = colors.map((color, index) => `<button class="color-swatch${index === 0 ? ' is-active' : ''}" type="button" data-color-product="${product.id}" data-color-id="${esc(color.id)}" data-color-img="${esc(color.img)}" data-color-label="${esc(color.label)}" aria-label="${esc(product.name)}، رنگ ${esc(color.label)}" title="${esc(color.label)}"><span style="--swatch-color:${esc(color.hex || '#c7d2dc')}"></span></button>`).join('');
+      const colorButtons = colors.map((color, index) => `<button class="color-swatch${index === 0 ? ' is-active' : ''}" type="button" data-color-product="${product.id}" data-color-id="${esc(color.id)}" data-color-img="${esc(color.img)}" data-color-fallback="${esc(color.fallback || '')}" data-color-label="${esc(color.label)}" aria-label="${esc(product.name)}، رنگ ${esc(color.label)}" title="${esc(color.label)}"><span style="--swatch-color:${esc(color.hex || '#c7d2dc')}"></span></button>`).join('');
       const standard = product.standard ? `استاندارد مرجع برای بررسی: ${esc(product.standard)}` : 'استاندارد مرجع برای بررسی: طبق مشخصات فنی محصول';
-      return `<article class="product-card" data-product-card="${product.id}" data-color-id="${esc(first.id)}"><div class="product-photo"><img data-product-photo="${product.id}" src="${esc(first.img || '')}" alt="تصویر مفهومی ${esc(product.name)}، ${esc(first.label)}" width="1200" height="1200" loading="lazy"></div><div class="product-content"><span class="category">${esc(product.sub)}</span><h3>${esc(product.name)}</h3><p>${esc(product.desc)}</p><p class="product-standard"><small>${standard}</small></p><div class="product-colors" aria-label="رنگ‌های ${esc(product.name)}"><div class="color-swatches">${colorButtons}</div><small data-selected-color>رنگ: ${esc(first.label)}</small></div><div class="product-bottom"><small>تصویر مفهومی؛ قیمت: استعلام</small><button class="product-inquiry" type="button" data-inquiry-product="${product.id}">استعلام ↗</button></div></div></article>`;
+      return `<article class="product-card" data-product-card="${product.id}" data-color-id="${esc(first.id)}"><div class="product-photo" data-ph="${esc(product.sub)}"><img data-product-photo="${product.id}" data-fallback="${esc(first.fallback || '')}" data-ph="${esc(product.cat)}" src="${esc(first.img || '')}" alt="تصویر مفهومی ${esc(product.name)}، ${esc(first.label)}" width="1200" height="1200" loading="lazy"></div><div class="product-content"><span class="category">${esc(product.sub)}</span><h3>${esc(product.name)}</h3><p>${esc(product.desc)}</p><p class="product-standard"><small>${standard}</small></p><div class="product-colors" aria-label="رنگ‌های ${esc(product.name)}"><div class="color-swatches">${colorButtons}</div><small data-selected-color>رنگ: ${esc(first.label)}</small></div><div class="product-bottom"><small>تصویر مفهومی؛ قیمت: استعلام</small><button class="product-inquiry" type="button" data-inquiry-product="${product.id}">استعلام ↗</button></div></div></article>`;
     }).join('');
   }
 
@@ -273,7 +284,7 @@
     const image = dialog.querySelector('[data-detail-image]');
     const setColor = selected => {
       image.classList.add('is-changing');
-      window.setTimeout(() => { image.src = selected.img; image.alt = `تصویر مفهومی ${product.name}، ${selected.label}`; image.classList.remove('is-changing'); }, 125);
+      window.setTimeout(() => { image.dataset.fallback = selected.fallback || ''; image.dataset.tried = ''; image.closest('.is-missing')?.classList.remove('is-missing'); image.src = selected.img; image.alt = `تصویر مفهومی ${product.name}، ${selected.label}`; image.classList.remove('is-changing'); }, 125);
       dialog.querySelectorAll('[data-detail-color]').forEach(button => button.classList.toggle('is-active', button.dataset.detailColor === selected.id));
       const text = dialog.querySelector('[data-detail-selected-color]');
       if (text) text.textContent = `رنگ: ${selected.label}`;
@@ -327,7 +338,7 @@
         const selected = products.find(item => item.id === Number(colorButton.dataset.colorProduct));
         if (photo && selected) {
           photo.classList.add('is-changing');
-          window.setTimeout(() => { photo.src = colorButton.dataset.colorImg; photo.alt = `تصویر مفهومی ${selected.name}، ${colorButton.dataset.colorLabel}`; photo.classList.remove('is-changing'); }, 125);
+          window.setTimeout(() => { photo.closest('.product-photo')?.classList.remove('is-missing'); photo.dataset.fallback = colorButton.dataset.colorFallback || ''; photo.dataset.tried = ''; photo.src = colorButton.dataset.colorImg; photo.alt = `تصویر مفهومی ${selected.name}، ${colorButton.dataset.colorLabel}`; photo.classList.remove('is-changing'); }, 125);
           card.dataset.colorId = colorButton.dataset.colorId;
           card.querySelectorAll('[data-color-product]').forEach(button => button.classList.toggle('is-active', button === colorButton));
           card.querySelector('[data-selected-color]').textContent = `رنگ: ${colorButton.dataset.colorLabel}`;
