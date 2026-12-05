@@ -9,106 +9,55 @@
     "desc": "تصویر مفهومی؛ رنگ و مشخصات فنی هنگام خرید بررسی شود.",
     "colors": [
       {
-        "id": "helmet-white",
+        "id": "1-white",
         "label": "سفید",
         "hex": "#f4f5f2",
-        "img": "/manus-storage/public/async-images/zgLoAuPcRvCt85bqB2Udkv/image-1.webp",
-        "layer": "head"
+        "img": "images/catalog/1-white.webp",
+        "layer": "head",
+        "fallback": "images/nuvex-concept/01_safety_helmet.jpg"
       },
       {
-        "id": "helmet-yellow",
+        "id": "1-yellow",
         "label": "زرد",
         "hex": "#f1c40f",
-        "img": "/images/catalog/helmet-yellow.webp",
-        "layer": "head"
+        "img": "images/catalog/1-yellow.webp",
+        "layer": "head",
+        "fallback": "images/nuvex-concept/01_safety_helmet.jpg"
       },
       {
-        "id": "helmet-orange",
+        "id": "1-orange",
         "label": "نارنجی",
         "hex": "#f28c28",
-        "img": "/images/catalog/helmet-orange.webp",
-        "layer": "head"
+        "img": "images/catalog/1-orange.webp",
+        "layer": "head",
+        "fallback": "images/nuvex-concept/01_safety_helmet.jpg"
       },
       {
-        "id": "helmet-blue",
+        "id": "1-blue",
         "label": "آبی",
         "hex": "#2d78b7",
-        "img": "/images/catalog/helmet-blue.webp",
-        "layer": "head"
+        "img": "images/catalog/1-blue.webp",
+        "layer": "head",
+        "fallback": "images/nuvex-concept/01_safety_helmet.jpg"
       },
       {
-        "id": "helmet-red",
+        "id": "1-red",
         "label": "قرمز",
         "hex": "#d94b45",
-        "img": "/images/catalog/helmet-red.webp",
-        "layer": "head"
+        "img": "images/catalog/1-red.webp",
+        "layer": "head",
+        "fallback": "images/nuvex-concept/01_safety_helmet.jpg"
       },
       {
-        "id": "helmet-green",
+        "id": "1-green",
         "label": "سبز",
         "hex": "#4f9b62",
-        "img": "/images/catalog/helmet-green.webp",
-        "layer": "head"
+        "img": "images/catalog/1-green.webp",
+        "layer": "head",
+        "fallback": "images/nuvex-concept/01_safety_helmet.jpg"
       }
     ],
     "use": "برای کارگاه و پروژه‌های عمومی؛ رنگ‌بندی برای تفکیک نقش یا محیط قابل انتخاب است."
-  },
-  {
-    "id": 2,
-    "name": "کفش ایمنی",
-    "cat": "کفش ایمنی",
-    "sub": "کفش ایمنی",
-    "slot": "feet",
-    "standard": "EN ISO 20345",
-    "desc": "تصویر مفهومی؛ پنجه، زیره و تناسب باید با خطر کار بررسی شود.",
-    "colors": [
-      {
-        "id": "2-default",
-        "label": "مدل پایه",
-        "hex": "#d9e2ec",
-        "img": "images/nuvex-concept/02_safety_boot.jpg",
-        "layer": "feet"
-      }
-    ],
-    "use": "برای انتخاب نهایی، نوع خطر، تناسب و مشخصات فنی محل کار بررسی شود."
-  },
-  {
-    "id": 3,
-    "name": "دستکش ایمنی",
-    "cat": "حفاظت دست",
-    "sub": "دستکش عمومی",
-    "slot": "hands",
-    "standard": "EN 388",
-    "desc": "تصویر مفهومی؛ مقاومت لازم باید بر اساس خطر انتخاب شود.",
-    "colors": [
-      {
-        "id": "3-default",
-        "label": "مدل پایه",
-        "hex": "#d9e2ec",
-        "img": "images/nuvex-concept/03_safety_gloves.jpg",
-        "layer": "hands"
-      }
-    ],
-    "use": "برای انتخاب نهایی، نوع خطر، تناسب و مشخصات فنی محل کار بررسی شود."
-  },
-  {
-    "id": 4,
-    "name": "عینک ایمنی",
-    "cat": "حفاظت چشم و صورت",
-    "sub": "عینک ایمنی",
-    "slot": "eyes",
-    "standard": "EN 166",
-    "desc": "تصویر مفهومی؛ نوع لنز و پوشش باید هنگام خرید بررسی شود.",
-    "colors": [
-      {
-        "id": "4-default",
-        "label": "مدل پایه",
-        "hex": "#d9e2ec",
-        "img": "images/nuvex-concept/04_safety_goggles.jpg",
-        "layer": "eyes"
-      }
-    ],
-    "use": "برای انتخاب نهایی، نوع خطر، تناسب و مشخصات فنی محل کار بررسی شود."
   },
   {
     "id": 5,
@@ -120,30 +69,12 @@
     "desc": "تصویر مفهومی؛ فیلتر و کاربرد واقعی باید با ارزیابی مواجهه تعیین شود.",
     "colors": [
       {
-        "id": "5-default",
+        "id": "5-base",
         "label": "مدل پایه",
         "hex": "#d9e2ec",
-        "img": "images/nuvex-concept/05_respirator.jpg",
-        "layer": "face"
-      }
-    ],
-    "use": "برای انتخاب نهایی، نوع خطر، تناسب و مشخصات فنی محل کار بررسی شود."
-  },
-  {
-    "id": 6,
-    "name": "هارنس ضدسقوط",
-    "cat": "کار در ارتفاع",
-    "sub": "هارنس کامل",
-    "slot": "harness",
-    "standard": "EN 361",
-    "desc": "تصویر مفهومی؛ سازگاری سیستم مهار سقوط باید پیش از خرید بررسی شود.",
-    "colors": [
-      {
-        "id": "6-default",
-        "label": "مدل پایه",
-        "hex": "#d9e2ec",
-        "img": "images/nuvex-concept/06_fall_arrest_harness.jpg",
-        "layer": "harness"
+        "img": "images/catalog/5-base.webp",
+        "layer": "face",
+        "fallback": "images/nuvex-concept/05_respirator.jpg"
       }
     ],
     "use": "برای انتخاب نهایی، نوع خطر، تناسب و مشخصات فنی محل کار بررسی شود."
@@ -158,11 +89,12 @@
     "desc": "تصویر مفهومی؛ نوع و ظرفیت باید بر اساس بار حریق و محل بررسی شود.",
     "colors": [
       {
-        "id": "7-default",
+        "id": "7-base",
         "label": "مدل پایه",
         "hex": "#d9e2ec",
-        "img": "images/nuvex-concept/07_fire_extinguisher.jpg",
-        "layer": "none"
+        "img": "images/catalog/7-base.webp",
+        "layer": "none",
+        "fallback": "images/nuvex-concept/07_fire_extinguisher.jpg"
       }
     ],
     "use": "برای انتخاب نهایی، نوع خطر، تناسب و مشخصات فنی محل کار بررسی شود."
@@ -177,11 +109,12 @@
     "desc": "تصویر مفهومی؛ ابعاد، اتصال و تجهیزات داخل کابینت باید بررسی شود.",
     "colors": [
       {
-        "id": "8-default",
+        "id": "8-base",
         "label": "مدل پایه",
         "hex": "#d9e2ec",
-        "img": "images/nuvex-concept/08_fire_hose_cabinet.jpg",
-        "layer": "none"
+        "img": "images/catalog/8-base.webp",
+        "layer": "none",
+        "fallback": "images/nuvex-concept/08_fire_hose_cabinet.jpg"
       }
     ],
     "use": "برای انتخاب نهایی، نوع خطر، تناسب و مشخصات فنی محل کار بررسی شود."
@@ -196,11 +129,12 @@
     "desc": "تصویر مفهومی؛ محتویات کیت باید با تعداد نفرات و خطرهای محل تطبیق داده شود.",
     "colors": [
       {
-        "id": "9-default",
+        "id": "9-base",
         "label": "مدل پایه",
         "hex": "#d9e2ec",
-        "img": "images/nuvex-concept/09_first_aid_case.jpg",
-        "layer": "none"
+        "img": "images/catalog/9-base.webp",
+        "layer": "none",
+        "fallback": "images/nuvex-concept/09_first_aid_case.jpg"
       }
     ],
     "use": "برای انتخاب نهایی، نوع خطر، تناسب و مشخصات فنی محل کار بررسی شود."
@@ -215,11 +149,12 @@
     "desc": "تصویر مفهومی؛ سازگاری با سامانهٔ هشدار محل باید بررسی شود.",
     "colors": [
       {
-        "id": "10-default",
+        "id": "10-base",
         "label": "مدل پایه",
         "hex": "#d9e2ec",
-        "img": "images/nuvex-concept/10_smoke_detector.jpg",
-        "layer": "none"
+        "img": "images/catalog/10-base.webp",
+        "layer": "none",
+        "fallback": "images/nuvex-concept/10_smoke_detector.jpg"
       }
     ],
     "use": "برای انتخاب نهایی، نوع خطر، تناسب و مشخصات فنی محل کار بررسی شود."
@@ -234,11 +169,12 @@
     "desc": "تصویر مفهومی؛ سنسورها، کالیبراسیون و محدودهٔ اندازه‌گیری باید بررسی شود.",
     "colors": [
       {
-        "id": "11-default",
+        "id": "11-base",
         "label": "مدل پایه",
         "hex": "#d9e2ec",
-        "img": "images/nuvex-concept/11_portable_gas_detector.jpg",
-        "layer": "none"
+        "img": "images/catalog/11-base.webp",
+        "layer": "none",
+        "fallback": "images/nuvex-concept/11_portable_gas_detector.jpg"
       }
     ],
     "use": "برای انتخاب نهایی، نوع خطر، تناسب و مشخصات فنی محل کار بررسی شود."
@@ -253,11 +189,12 @@
     "desc": "تصویر مفهومی؛ ابعاد و بازتابندگی برای محل استفاده بررسی شود.",
     "colors": [
       {
-        "id": "12-default",
+        "id": "12-base",
         "label": "مدل پایه",
         "hex": "#d9e2ec",
-        "img": "images/nuvex-concept/12_traffic_cone.jpg",
-        "layer": "none"
+        "img": "images/catalog/12-base.webp",
+        "layer": "none",
+        "fallback": "images/nuvex-concept/12_traffic_cone.jpg"
       }
     ],
     "use": "برای انتخاب نهایی، نوع خطر، تناسب و مشخصات فنی محل کار بررسی شود."
@@ -272,11 +209,12 @@
     "desc": "تصویر مفهومی؛ متن، دیدپذیری و محل نصب باید با مقررات محل تطبیق داده شود.",
     "colors": [
       {
-        "id": "13-default",
+        "id": "13-base",
         "label": "مدل پایه",
         "hex": "#d9e2ec",
-        "img": "images/nuvex-concept/13_emergency_exit_sign.jpg",
-        "layer": "none"
+        "img": "images/catalog/13-base.webp",
+        "layer": "none",
+        "fallback": "images/nuvex-concept/13_emergency_exit_sign.jpg"
       }
     ],
     "use": "برای انتخاب نهایی، نوع خطر، تناسب و مشخصات فنی محل کار بررسی شود."
@@ -291,11 +229,12 @@
     "desc": "تصویر مفهومی برای نمایش رابط؛ مدل و شرایط استفاده باید بررسی شود.",
     "colors": [
       {
-        "id": "14-default",
+        "id": "14-base",
         "label": "مدل پایه",
         "hex": "#d9e2ec",
-        "img": "images/nuvex-concept/14_caution_floor_sign.jpg",
-        "layer": "none"
+        "img": "images/catalog/14-base.webp",
+        "layer": "none",
+        "fallback": "images/nuvex-concept/14_caution_floor_sign.jpg"
       }
     ],
     "use": "برای انتخاب نهایی، نوع خطر، تناسب و مشخصات فنی محل کار بررسی شود."
@@ -310,30 +249,12 @@
     "desc": "تصویر مفهومی؛ نوع، ابعاد و پایداری مانع باید با محل کار هماهنگ شود.",
     "colors": [
       {
-        "id": "15-default",
+        "id": "15-base",
         "label": "مدل پایه",
         "hex": "#d9e2ec",
-        "img": "images/nuvex-concept/15_safety_barrier.jpg",
-        "layer": "none"
-      }
-    ],
-    "use": "برای انتخاب نهایی، نوع خطر، تناسب و مشخصات فنی محل کار بررسی شود."
-  },
-  {
-    "id": 16,
-    "name": "کپسول آتش‌نشانی · تصویر کمپین",
-    "cat": "آتش‌نشانی",
-    "sub": "اطفای حریق",
-    "slot": "none",
-    "standard": "",
-    "desc": "تصویر مفهومی تولیدشده با هوش مصنوعی؛ محصول واقعی را معرفی نمی‌کند.",
-    "colors": [
-      {
-        "id": "16-default",
-        "label": "مدل پایه",
-        "hex": "#d9e2ec",
-        "img": "images/nuvex-concept/16_fire_extinguisher_hero.jpg",
-        "layer": "none"
+        "img": "images/catalog/15-base.webp",
+        "layer": "none",
+        "fallback": "images/nuvex-concept/15_safety_barrier.jpg"
       }
     ],
     "use": "برای انتخاب نهایی، نوع خطر، تناسب و مشخصات فنی محل کار بررسی شود."
@@ -348,11 +269,36 @@
     "desc": "تصویر مفهومی؛ سازگاری کلاه و چانه‌بند با کار در ارتفاع بررسی شود.",
     "colors": [
       {
-        "id": "101-default",
-        "label": "مدل پایه",
-        "hex": "#d9e2ec",
-        "img": "images/nuvex-concept/01_safety_helmet.jpg",
-        "layer": "head"
+        "id": "101-white",
+        "label": "سفید",
+        "hex": "#f4f5f2",
+        "img": "images/catalog/101-white.webp",
+        "layer": "head",
+        "fallback": null
+      },
+      {
+        "id": "101-yellow",
+        "label": "زرد",
+        "hex": "#f1c40f",
+        "img": "images/catalog/101-yellow.webp",
+        "layer": "head",
+        "fallback": null
+      },
+      {
+        "id": "101-red",
+        "label": "قرمز",
+        "hex": "#d63a2f",
+        "img": "images/catalog/101-red.webp",
+        "layer": "head",
+        "fallback": null
+      },
+      {
+        "id": "101-blue",
+        "label": "آبی",
+        "hex": "#1f6fd1",
+        "img": "images/catalog/101-blue.webp",
+        "layer": "head",
+        "fallback": null
       }
     ],
     "use": "برای انتخاب نهایی، نوع خطر، تناسب و مشخصات فنی محل کار بررسی شود."
@@ -367,11 +313,12 @@
     "desc": "تصویر مفهومی؛ نوع اتصال و سازگاری با کلاه هنگام خرید بررسی شود.",
     "colors": [
       {
-        "id": "102-default",
+        "id": "102-base",
         "label": "مدل پایه",
         "hex": "#d9e2ec",
-        "img": "images/nuvex-concept/01_safety_helmet.jpg",
-        "layer": "chin"
+        "img": "images/catalog/102-base.webp",
+        "layer": "chin",
+        "fallback": null
       }
     ],
     "use": "برای انتخاب نهایی، نوع خطر، تناسب و مشخصات فنی محل کار بررسی شود."
@@ -386,11 +333,12 @@
     "desc": "تصویر مفهومی؛ رنگ لنز، پوشش و سطح حفاظت باید بر اساس کار بررسی شود.",
     "colors": [
       {
-        "id": "103-default",
+        "id": "103-base",
         "label": "مدل پایه",
         "hex": "#d9e2ec",
-        "img": "images/nuvex-concept/04_safety_goggles.jpg",
-        "layer": "eyes"
+        "img": "images/catalog/103-base.webp",
+        "layer": "eyes",
+        "fallback": "images/nuvex-concept/04_safety_goggles.jpg"
       }
     ],
     "use": "برای انتخاب نهایی، نوع خطر، تناسب و مشخصات فنی محل کار بررسی شود."
@@ -405,11 +353,12 @@
     "desc": "تصویر مفهومی؛ رنگ لنز، پوشش و سطح حفاظت باید بر اساس کار بررسی شود.",
     "colors": [
       {
-        "id": "104-default",
+        "id": "104-base",
         "label": "مدل پایه",
         "hex": "#d9e2ec",
-        "img": "images/nuvex-concept/04_safety_goggles.jpg",
-        "layer": "eyes"
+        "img": "images/catalog/104-base.webp",
+        "layer": "eyes",
+        "fallback": "images/nuvex-concept/04_safety_goggles.jpg"
       }
     ],
     "use": "برای انتخاب نهایی، نوع خطر، تناسب و مشخصات فنی محل کار بررسی شود."
@@ -424,11 +373,12 @@
     "desc": "تصویر مفهومی؛ رنگ لنز، پوشش و سطح حفاظت باید بر اساس کار بررسی شود.",
     "colors": [
       {
-        "id": "105-default",
+        "id": "105-base",
         "label": "مدل پایه",
         "hex": "#d9e2ec",
-        "img": "images/nuvex-concept/04_safety_goggles.jpg",
-        "layer": "eyes"
+        "img": "images/catalog/105-base.webp",
+        "layer": "eyes",
+        "fallback": null
       }
     ],
     "use": "برای انتخاب نهایی، نوع خطر، تناسب و مشخصات فنی محل کار بررسی شود."
@@ -443,11 +393,12 @@
     "desc": "تصویر مفهومی؛ رنگ لنز، پوشش و سطح حفاظت باید بر اساس کار بررسی شود.",
     "colors": [
       {
-        "id": "106-default",
+        "id": "106-base",
         "label": "مدل پایه",
         "hex": "#d9e2ec",
-        "img": "images/nuvex-concept/04_safety_goggles.jpg",
-        "layer": "eyes"
+        "img": "images/catalog/106-base.webp",
+        "layer": "eyes",
+        "fallback": null
       }
     ],
     "use": "برای انتخاب نهایی، نوع خطر، تناسب و مشخصات فنی محل کار بررسی شود."
@@ -462,11 +413,12 @@
     "desc": "تصویر مفهومی؛ رنگ لنز، پوشش و سطح حفاظت باید بر اساس کار بررسی شود.",
     "colors": [
       {
-        "id": "107-default",
+        "id": "107-base",
         "label": "مدل پایه",
         "hex": "#d9e2ec",
-        "img": "images/nuvex-concept/04_safety_goggles.jpg",
-        "layer": "face"
+        "img": "images/catalog/107-base.webp",
+        "layer": "face",
+        "fallback": null
       }
     ],
     "use": "برای انتخاب نهایی، نوع خطر، تناسب و مشخصات فنی محل کار بررسی شود."
@@ -481,11 +433,12 @@
     "desc": "تصویر مفهومی؛ درجه تیرگی و تنظیمات باید با فرایند کار تطبیق داده شود.",
     "colors": [
       {
-        "id": "welding-electrode",
+        "id": "108-welding-electrode",
         "label": "الکترود (دستی)",
         "hex": "#252a31",
-        "img": "/manus-storage/public/async-images/zgLoAuPcRvCt85bqB2Udkv/image-2.webp",
-        "layer": "face"
+        "img": "images/catalog/108-welding-electrode.webp",
+        "layer": "face",
+        "fallback": null
       }
     ],
     "use": "برای جوشکاری الکترود دستی؛ درجه تیرگی و تناسب باید هنگام خرید بررسی شود."
@@ -500,11 +453,12 @@
     "desc": "تصویر مفهومی؛ درجه تیرگی و تنظیمات باید با فرایند کار تطبیق داده شود.",
     "colors": [
       {
-        "id": "welding-tig",
+        "id": "109-welding-tig",
         "label": "آرگون / TIG",
         "hex": "#252a31",
-        "img": "/manus-storage/public/async-images/zgLoAuPcRvCt85bqB2Udkv/image-3.webp",
-        "layer": "face"
+        "img": "images/catalog/109-welding-tig.webp",
+        "layer": "face",
+        "fallback": null
       }
     ],
     "use": "برای جوشکاری آرگون/TIG؛ تنظیمات تیرگی و دید باید با فرایند کار تطبیق داده شود."
@@ -519,11 +473,12 @@
     "desc": "تصویر مفهومی؛ درجه تیرگی و تنظیمات باید با فرایند کار تطبیق داده شود.",
     "colors": [
       {
-        "id": "welding-mig",
+        "id": "110-welding-mig",
         "label": "CO2 / MIG-MAG",
         "hex": "#252a31",
-        "img": "/manus-storage/public/async-images/zgLoAuPcRvCt85bqB2Udkv/image-4.webp",
-        "layer": "face"
+        "img": "images/catalog/110-welding-mig.webp",
+        "layer": "face",
+        "fallback": null
       }
     ],
     "use": "برای جوشکاری CO2 و MIG/MAG؛ درجه حفاظت و دید باید بررسی شود."
@@ -538,11 +493,12 @@
     "desc": "تصویر مفهومی؛ درجه تیرگی و تنظیمات باید با فرایند کار تطبیق داده شود.",
     "colors": [
       {
-        "id": "welding-cutting",
+        "id": "111-welding-cutting",
         "label": "برشکاری",
         "hex": "#252a31",
-        "img": "/manus-storage/public/async-images/zgLoAuPcRvCt85bqB2Udkv/image-5.webp",
-        "layer": "face"
+        "img": "images/catalog/111-welding-cutting.webp",
+        "layer": "face",
+        "fallback": null
       }
     ],
     "use": "برای برشکاری؛ شیلد و عینک داخلی باید متناسب با عملیات انتخاب شود."
@@ -557,11 +513,12 @@
     "desc": "تصویر مفهومی؛ میزان کاهش صدا و تناسب باید بر اساس اندازه‌گیری صدا بررسی شود.",
     "colors": [
       {
-        "id": "112-default",
+        "id": "112-base",
         "label": "مدل پایه",
         "hex": "#d9e2ec",
-        "img": "images/nuvex-concept/05_respirator.jpg",
-        "layer": "ears"
+        "img": "images/catalog/112-base.webp",
+        "layer": "ears",
+        "fallback": null
       }
     ],
     "use": "برای انتخاب نهایی، نوع خطر، تناسب و مشخصات فنی محل کار بررسی شود."
@@ -576,11 +533,12 @@
     "desc": "تصویر مفهومی؛ میزان کاهش صدا و تناسب باید بر اساس اندازه‌گیری صدا بررسی شود.",
     "colors": [
       {
-        "id": "113-default",
+        "id": "113-base",
         "label": "مدل پایه",
         "hex": "#d9e2ec",
-        "img": "images/nuvex-concept/05_respirator.jpg",
-        "layer": "ears"
+        "img": "images/catalog/113-base.webp",
+        "layer": "ears",
+        "fallback": null
       }
     ],
     "use": "برای انتخاب نهایی، نوع خطر، تناسب و مشخصات فنی محل کار بررسی شود."
@@ -595,11 +553,12 @@
     "desc": "تصویر مفهومی؛ میزان کاهش صدا و تناسب باید بر اساس اندازه‌گیری صدا بررسی شود.",
     "colors": [
       {
-        "id": "114-default",
+        "id": "114-base",
         "label": "مدل پایه",
         "hex": "#d9e2ec",
-        "img": "images/nuvex-concept/05_respirator.jpg",
-        "layer": "ears"
+        "img": "images/catalog/114-base.webp",
+        "layer": "ears",
+        "fallback": null
       }
     ],
     "use": "برای انتخاب نهایی، نوع خطر، تناسب و مشخصات فنی محل کار بررسی شود."
@@ -614,11 +573,12 @@
     "desc": "تصویر مفهومی؛ سطح مقاومت، سایز و سازگاری با ماده یا فرایند باید بررسی شود.",
     "colors": [
       {
-        "id": "115-default",
+        "id": "115-base",
         "label": "مدل پایه",
         "hex": "#d9e2ec",
-        "img": "images/nuvex-concept/03_safety_gloves.jpg",
-        "layer": "hands"
+        "img": "images/catalog/115-base.webp",
+        "layer": "hands",
+        "fallback": "images/nuvex-concept/03_safety_gloves.jpg"
       }
     ],
     "use": "برای انتخاب نهایی، نوع خطر، تناسب و مشخصات فنی محل کار بررسی شود."
@@ -633,11 +593,12 @@
     "desc": "تصویر مفهومی؛ سطح مقاومت، سایز و سازگاری با ماده یا فرایند باید بررسی شود.",
     "colors": [
       {
-        "id": "116-default",
+        "id": "116-base",
         "label": "مدل پایه",
         "hex": "#d9e2ec",
-        "img": "images/nuvex-concept/03_safety_gloves.jpg",
-        "layer": "hands"
+        "img": "images/catalog/116-base.webp",
+        "layer": "hands",
+        "fallback": null
       }
     ],
     "use": "برای انتخاب نهایی، نوع خطر، تناسب و مشخصات فنی محل کار بررسی شود."
@@ -652,11 +613,12 @@
     "desc": "تصویر مفهومی؛ سطح مقاومت، سایز و سازگاری با ماده یا فرایند باید بررسی شود.",
     "colors": [
       {
-        "id": "117-default",
+        "id": "117-base",
         "label": "مدل پایه",
         "hex": "#d9e2ec",
-        "img": "images/nuvex-concept/03_safety_gloves.jpg",
-        "layer": "hands"
+        "img": "images/catalog/117-base.webp",
+        "layer": "hands",
+        "fallback": null
       }
     ],
     "use": "برای انتخاب نهایی، نوع خطر، تناسب و مشخصات فنی محل کار بررسی شود."
@@ -671,11 +633,12 @@
     "desc": "تصویر مفهومی؛ سطح مقاومت، سایز و سازگاری با ماده یا فرایند باید بررسی شود.",
     "colors": [
       {
-        "id": "118-default",
+        "id": "118-base",
         "label": "مدل پایه",
         "hex": "#d9e2ec",
-        "img": "images/nuvex-concept/03_safety_gloves.jpg",
-        "layer": "hands"
+        "img": "images/catalog/118-base.webp",
+        "layer": "hands",
+        "fallback": null
       }
     ],
     "use": "برای انتخاب نهایی، نوع خطر، تناسب و مشخصات فنی محل کار بررسی شود."
@@ -690,11 +653,12 @@
     "desc": "تصویر مفهومی؛ سطح مقاومت، سایز و سازگاری با ماده یا فرایند باید بررسی شود.",
     "colors": [
       {
-        "id": "119-default",
+        "id": "119-base",
         "label": "مدل پایه",
         "hex": "#d9e2ec",
-        "img": "images/nuvex-concept/03_safety_gloves.jpg",
-        "layer": "hands"
+        "img": "images/catalog/119-base.webp",
+        "layer": "hands",
+        "fallback": null
       }
     ],
     "use": "برای انتخاب نهایی، نوع خطر، تناسب و مشخصات فنی محل کار بررسی شود."
@@ -709,11 +673,12 @@
     "desc": "تصویر مفهومی؛ سطح مقاومت، سایز و سازگاری با ماده یا فرایند باید بررسی شود.",
     "colors": [
       {
-        "id": "120-default",
+        "id": "120-base",
         "label": "مدل پایه",
         "hex": "#d9e2ec",
-        "img": "images/nuvex-concept/03_safety_gloves.jpg",
-        "layer": "hands"
+        "img": "images/catalog/120-base.webp",
+        "layer": "hands",
+        "fallback": null
       }
     ],
     "use": "برای انتخاب نهایی، نوع خطر، تناسب و مشخصات فنی محل کار بررسی شود."
@@ -728,39 +693,44 @@
     "desc": "تصویر مفهومی؛ پارچه، دیدپذیری و حفاظت لازم باید با کار بررسی شود.",
     "colors": [
       {
-        "id": "121-1",
+        "id": "121-c1",
         "label": "سرمه‌ای",
         "hex": "#243b5a",
-        "img": "images/nuvex-concept/15_safety_barrier.jpg",
-        "layer": "body"
+        "img": "images/catalog/121-c1.webp",
+        "layer": "body",
+        "fallback": null
       },
       {
-        "id": "121-2",
+        "id": "121-c2",
         "label": "نارنجی",
         "hex": "#f28c28",
-        "img": "images/nuvex-concept/15_safety_barrier.jpg",
-        "layer": "body"
+        "img": "images/catalog/121-c2.webp",
+        "layer": "body",
+        "fallback": null
       },
       {
-        "id": "121-3",
+        "id": "121-c3",
         "label": "طوسی",
         "hex": "#7b8794",
-        "img": "images/nuvex-concept/15_safety_barrier.jpg",
-        "layer": "body"
+        "img": "images/catalog/121-c3.webp",
+        "layer": "body",
+        "fallback": null
       },
       {
-        "id": "121-4",
+        "id": "121-c4",
         "label": "سبز",
         "hex": "#4f9b62",
-        "img": "images/nuvex-concept/15_safety_barrier.jpg",
-        "layer": "body"
+        "img": "images/catalog/121-c4.webp",
+        "layer": "body",
+        "fallback": null
       },
       {
-        "id": "121-5",
+        "id": "121-c5",
         "label": "آبی",
         "hex": "#2d78b7",
-        "img": "images/nuvex-concept/15_safety_barrier.jpg",
-        "layer": "body"
+        "img": "images/catalog/121-c5.webp",
+        "layer": "body",
+        "fallback": null
       }
     ],
     "use": "برای انتخاب نهایی، نوع خطر، تناسب و مشخصات فنی محل کار بررسی شود."
@@ -775,11 +745,12 @@
     "desc": "تصویر مفهومی؛ سایز، پارچه و دیدپذیری باید هنگام خرید بررسی شود.",
     "colors": [
       {
-        "id": "122-default",
+        "id": "122-base",
         "label": "مدل پایه",
         "hex": "#d9e2ec",
-        "img": "images/nuvex-concept/15_safety_barrier.jpg",
-        "layer": "body"
+        "img": "images/catalog/122-base.webp",
+        "layer": "body",
+        "fallback": null
       }
     ],
     "use": "برای انتخاب نهایی، نوع خطر، تناسب و مشخصات فنی محل کار بررسی شود."
@@ -794,11 +765,12 @@
     "desc": "تصویر مفهومی؛ سطح حفاظت حرارتی و مواد لباس باید بررسی شود.",
     "colors": [
       {
-        "id": "123-default",
+        "id": "123-base",
         "label": "مدل پایه",
         "hex": "#d9e2ec",
-        "img": "images/nuvex-concept/15_safety_barrier.jpg",
-        "layer": "body"
+        "img": "images/catalog/123-base.webp",
+        "layer": "body",
+        "fallback": null
       }
     ],
     "use": "برای انتخاب نهایی، نوع خطر، تناسب و مشخصات فنی محل کار بررسی شود."
@@ -813,18 +785,20 @@
     "desc": "تصویر مفهومی؛ کلاس دیدپذیری و بازتابندگی باید بررسی شود.",
     "colors": [
       {
-        "id": "124-1",
+        "id": "124-c1",
         "label": "زرد",
         "hex": "#f1c40f",
-        "img": "images/nuvex-concept/15_safety_barrier.jpg",
-        "layer": "vest"
+        "img": "images/catalog/124-c1.webp",
+        "layer": "vest",
+        "fallback": null
       },
       {
-        "id": "124-2",
+        "id": "124-c2",
         "label": "نارنجی",
         "hex": "#f28c28",
-        "img": "images/nuvex-concept/15_safety_barrier.jpg",
-        "layer": "vest"
+        "img": "images/catalog/124-c2.webp",
+        "layer": "vest",
+        "fallback": null
       }
     ],
     "use": "برای انتخاب نهایی، نوع خطر، تناسب و مشخصات فنی محل کار بررسی شود."
@@ -839,11 +813,12 @@
     "desc": "تصویر مفهومی؛ پنجه، زیره، سایز و ویژگی عایقی باید متناسب با خطر بررسی شود.",
     "colors": [
       {
-        "id": "125-default",
+        "id": "125-base",
         "label": "مدل پایه",
         "hex": "#d9e2ec",
-        "img": "images/nuvex-concept/02_safety_boot.jpg",
-        "layer": "feet"
+        "img": "images/catalog/125-base.webp",
+        "layer": "feet",
+        "fallback": "images/nuvex-concept/02_safety_boot.jpg"
       }
     ],
     "use": "برای انتخاب نهایی، نوع خطر، تناسب و مشخصات فنی محل کار بررسی شود."
@@ -858,11 +833,12 @@
     "desc": "تصویر مفهومی؛ پنجه، زیره، سایز و ویژگی عایقی باید متناسب با خطر بررسی شود.",
     "colors": [
       {
-        "id": "126-default",
+        "id": "126-base",
         "label": "مدل پایه",
         "hex": "#d9e2ec",
-        "img": "images/nuvex-concept/02_safety_boot.jpg",
-        "layer": "feet"
+        "img": "images/catalog/126-base.webp",
+        "layer": "feet",
+        "fallback": null
       }
     ],
     "use": "برای انتخاب نهایی، نوع خطر، تناسب و مشخصات فنی محل کار بررسی شود."
@@ -877,11 +853,12 @@
     "desc": "تصویر مفهومی؛ پنجه، زیره، سایز و ویژگی عایقی باید متناسب با خطر بررسی شود.",
     "colors": [
       {
-        "id": "127-default",
+        "id": "127-base",
         "label": "مدل پایه",
         "hex": "#d9e2ec",
-        "img": "images/nuvex-concept/02_safety_boot.jpg",
-        "layer": "feet"
+        "img": "images/catalog/127-base.webp",
+        "layer": "feet",
+        "fallback": null
       }
     ],
     "use": "برای انتخاب نهایی، نوع خطر، تناسب و مشخصات فنی محل کار بررسی شود."
@@ -896,11 +873,12 @@
     "desc": "تصویر مفهومی؛ پنجه، زیره، سایز و ویژگی عایقی باید متناسب با خطر بررسی شود.",
     "colors": [
       {
-        "id": "128-default",
+        "id": "128-base",
         "label": "مدل پایه",
         "hex": "#d9e2ec",
-        "img": "images/nuvex-concept/02_safety_boot.jpg",
-        "layer": "feet"
+        "img": "images/catalog/128-base.webp",
+        "layer": "feet",
+        "fallback": null
       }
     ],
     "use": "برای انتخاب نهایی، نوع خطر، تناسب و مشخصات فنی محل کار بررسی شود."
@@ -915,11 +893,12 @@
     "desc": "تصویر مفهومی؛ پنجه، زیره، سایز و ویژگی عایقی باید متناسب با خطر بررسی شود.",
     "colors": [
       {
-        "id": "129-default",
+        "id": "129-base",
         "label": "مدل پایه",
         "hex": "#d9e2ec",
-        "img": "images/nuvex-concept/02_safety_boot.jpg",
-        "layer": "feet"
+        "img": "images/catalog/129-base.webp",
+        "layer": "feet",
+        "fallback": null
       }
     ],
     "use": "برای انتخاب نهایی، نوع خطر، تناسب و مشخصات فنی محل کار بررسی شود."
@@ -934,11 +913,12 @@
     "desc": "تصویر مفهومی؛ پنجه، زیره، سایز و ویژگی عایقی باید متناسب با خطر بررسی شود.",
     "colors": [
       {
-        "id": "130-default",
+        "id": "130-base",
         "label": "مدل پایه",
         "hex": "#d9e2ec",
-        "img": "images/nuvex-concept/02_safety_boot.jpg",
-        "layer": "feet"
+        "img": "images/catalog/130-base.webp",
+        "layer": "feet",
+        "fallback": null
       }
     ],
     "use": "برای انتخاب نهایی، نوع خطر، تناسب و مشخصات فنی محل کار بررسی شود."
@@ -953,11 +933,12 @@
     "desc": "تصویر مفهومی؛ نقاط اتصال و سازگاری سامانهٔ مهار سقوط باید بررسی شود.",
     "colors": [
       {
-        "id": "131-default",
+        "id": "131-base",
         "label": "مدل پایه",
         "hex": "#d9e2ec",
-        "img": "images/nuvex-concept/06_fall_arrest_harness.jpg",
-        "layer": "harness"
+        "img": "images/catalog/131-base.webp",
+        "layer": "harness",
+        "fallback": "images/nuvex-concept/06_fall_arrest_harness.jpg"
       }
     ],
     "use": "برای انتخاب نهایی، نوع خطر، تناسب و مشخصات فنی محل کار بررسی شود."
@@ -972,11 +953,12 @@
     "desc": "تصویر مفهومی؛ طول، اتصال و فضای سقوط باید پیش از خرید بررسی شود.",
     "colors": [
       {
-        "id": "132-default",
+        "id": "132-base",
         "label": "مدل پایه",
         "hex": "#d9e2ec",
-        "img": "images/nuvex-concept/06_fall_arrest_harness.jpg",
-        "layer": "harness"
+        "img": "images/catalog/132-base.webp",
+        "layer": "harness",
+        "fallback": null
       }
     ],
     "use": "برای انتخاب نهایی، نوع خطر، تناسب و مشخصات فنی محل کار بررسی شود."
@@ -991,11 +973,12 @@
     "desc": "تصویر مفهومی؛ جنس، ابعاد و مشخصات ابزار باید هنگام خرید بررسی شود.",
     "colors": [
       {
-        "id": "133-default",
+        "id": "133-base",
         "label": "مدل پایه",
         "hex": "#d9e2ec",
-        "img": "images/nuvex-concept/11_portable_gas_detector.jpg",
-        "layer": "belt"
+        "img": "images/catalog/133-base.webp",
+        "layer": "belt",
+        "fallback": null
       }
     ],
     "use": "برای انتخاب نهایی، نوع خطر، تناسب و مشخصات فنی محل کار بررسی شود."
@@ -1010,11 +993,12 @@
     "desc": "تصویر مفهومی؛ جنس، ابعاد و مشخصات ابزار باید هنگام خرید بررسی شود.",
     "colors": [
       {
-        "id": "134-default",
+        "id": "134-base",
         "label": "مدل پایه",
         "hex": "#d9e2ec",
-        "img": "images/nuvex-concept/11_portable_gas_detector.jpg",
-        "layer": "belt"
+        "img": "images/catalog/134-base.webp",
+        "layer": "belt",
+        "fallback": null
       }
     ],
     "use": "برای انتخاب نهایی، نوع خطر، تناسب و مشخصات فنی محل کار بررسی شود."
@@ -1029,11 +1013,12 @@
     "desc": "تصویر مفهومی؛ جنس، ابعاد و مشخصات ابزار باید هنگام خرید بررسی شود.",
     "colors": [
       {
-        "id": "135-default",
+        "id": "135-base",
         "label": "مدل پایه",
         "hex": "#d9e2ec",
-        "img": "images/nuvex-concept/11_portable_gas_detector.jpg",
-        "layer": "handheld"
+        "img": "images/catalog/135-base.webp",
+        "layer": "handheld",
+        "fallback": null
       }
     ],
     "use": "برای انتخاب نهایی، نوع خطر، تناسب و مشخصات فنی محل کار بررسی شود."
@@ -1048,11 +1033,12 @@
     "desc": "تصویر مفهومی؛ جنس، ابعاد و مشخصات ابزار باید هنگام خرید بررسی شود.",
     "colors": [
       {
-        "id": "136-default",
+        "id": "136-base",
         "label": "مدل پایه",
         "hex": "#d9e2ec",
-        "img": "images/nuvex-concept/11_portable_gas_detector.jpg",
-        "layer": "handheld"
+        "img": "images/catalog/136-base.webp",
+        "layer": "handheld",
+        "fallback": null
       }
     ],
     "use": "برای انتخاب نهایی، نوع خطر، تناسب و مشخصات فنی محل کار بررسی شود."
@@ -1067,11 +1053,12 @@
     "desc": "تصویر مفهومی؛ جنس، ابعاد و مشخصات ابزار باید هنگام خرید بررسی شود.",
     "colors": [
       {
-        "id": "137-default",
+        "id": "137-base",
         "label": "مدل پایه",
         "hex": "#d9e2ec",
-        "img": "images/nuvex-concept/11_portable_gas_detector.jpg",
-        "layer": "handheld"
+        "img": "images/catalog/137-base.webp",
+        "layer": "handheld",
+        "fallback": null
       }
     ],
     "use": "برای انتخاب نهایی، نوع خطر، تناسب و مشخصات فنی محل کار بررسی شود."
