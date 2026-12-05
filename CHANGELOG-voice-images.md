@@ -23,3 +23,5 @@
 متن‌های راهنما: ده فایل `content/narration-<page>.json` برای همین صفحه‌ها. مستندات همراه: `content/digital-app-evidence.md`، `image-replacements.json`، `image-audit.md`، `TODO.md` و همین فایل `CHANGELOG-voice-images.md`.
 
 نسخه اصلاح‌شده برای بررسی در Preview است؛ انتشار سایت اصلی در این مرحله انجام نشده است.
+
+برای اجرای قابل‌بازیابی همان سرور موجود، `Dockerfile` و `.dockerignore` نیز اضافه شدند. تعریف اجرای سرور و مسیر سلامت `/api/health` ثبت شده است؛ این کار به‌معنای انتشار جدید سایت نیست.
