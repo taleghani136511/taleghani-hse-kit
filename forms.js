@@ -8,7 +8,7 @@ const LOCK='<svg class="fm-lock" viewBox="0 0 24 24" fill="none" stroke="current
 function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
 function card(it){
   const f=!!it.free;
-  const act=f?`<a class="fm-btn free" href="${esc(it.file)}" download>دانلود رایگان</a>`
+  const act=f?`<a class="fm-btn free" href="${esc(it.href||it.file)}"${it.href?'':' download'}>${it.href?'باز کردن آنلاین':'دانلود رایگان'}</a>`
     :`<a class="fm-btn" href="${wa(D.wa,'سلام، می‌خواهم دسترسی «'+it.title+'» را از NUVEX HSE بگیرم.')}" target="_blank" rel="noopener noreferrer">${LOCK}خرید دسترسی</a>`;
   const price=f?'<span class="fm-price">رایگان</span>':`<span class="fm-price">${fa(it.price)}<small>${D.currency}</small></span>`;
   return `<article class="fm-card"><div class="fm-top"><span class="fm-ext" data-t="${it.type}">${it.type.toUpperCase()}</span><span class="fm-badge" data-p="${f?0:1}">${f?'نمونهٔ رایگان':'دسترسی پولی'}</span></div><h3>${esc(it.title)}</h3><p>${esc(it.desc)}</p><ul class="fm-has">${it.has.map(h=>`<li>${esc(h)}</li>`).join('')}</ul><div class="fm-foot">${price}${act}</div></article>`;

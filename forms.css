@@ -51,3 +51,4 @@
 @media(prefers-reduced-motion:reduce){.fm-card,.fm-btn{transition:none}.fm-card:hover{transform:none}}
 a.fm-btn,button.fm-btn{color:#fff!important;opacity:1}
 .fm-bundle a.fm-btn{color:#0f3d63!important}
+.fm-ext[data-t=online]{background:#7a3ff0}
