@@ -28,7 +28,7 @@
   const card = it => `<article class="ext-card" data-id="${it.id}">
     <div class="ext-photo">${svg(it)}<img src="${esc(it.img)}" alt="${esc(it.name)}" loading="lazy" width="1200" height="1200" onerror="this.remove()"><span class="ext-classes">${it.classes.map(c => `<i>${c}</i>`).join('')}</span></div>
     <div class="ext-body"><h3>${esc(it.name)}</h3><p>${esc(it.use)}</p>
-      <div class="ext-sizes" role="group" aria-label="ظرفیت">${it.sizes.map((s, i) => `<button type="button" data-size="${s}" aria-pressed="${i === Math.min(1, it.sizes.length - 1)}">${fa(s)}<small>${it.unit}</small></button>`).join('')}</div>
+      <div class="ext-sizes" role="group" aria-label="ظرفیت">${it.sizes.map(s => `<button type="button" data-size="${s}" aria-pressed="${s === (it.defaultSize ?? it.sizes[Math.min(1, it.sizes.length - 1)])}">${fa(s)}<small>${it.unit}</small></button>`).join('')}</div>
       <div class="ext-foot"><label class="ext-brand"><span class="ix-sr">برند</span><select>${['هر برند', ...data.brands].map(b => `<option${b === st.brand ? ' selected' : ''}>${b}</option>`).join('')}</select></label><a class="ext-cta" target="_blank" rel="noopener noreferrer" href="#">استعلام</a></div>
     </div></article>`;
 
