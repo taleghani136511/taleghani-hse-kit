@@ -53,6 +53,36 @@
     renderCategoryTabs();
   }
   function setColor(product, id) { return colorList(product).find(c => c.id === id) || firstColor(product); }
+  // Recolor the grey base clothing under the body layer so it does not peek out around the garment.
+  let tintKey = '';
+  function syncTint() {
+    const base = $('[data-base]'); const body = $('[data-layer="body"]', figure);
+    let cv = $('[data-tint]', figure);
+    const on = base && base.naturalWidth && body && !body.hidden && body.naturalWidth && body.complete;
+    if (!on) { if (cv) cv.hidden = true; if (base) base.style.visibility = ''; tintKey = ''; return; }
+    if (cv && !cv.hidden && tintKey === body.src) return;
+    const W = base.naturalWidth, H = base.naturalHeight;
+    try {
+      const c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d', { willReadFrequently: true });
+      x.drawImage(base, 0, 0); const bd = x.getImageData(0, 0, W, H);
+      const m = document.createElement('canvas'); m.width = W; m.height = H; const mx = m.getContext('2d', { willReadFrequently: true });
+      for (const [dx, dy] of [[0,0],[-24,0],[24,0],[0,-20],[0,20],[-17,-14],[17,-14],[-17,14],[17,14]]) mx.drawImage(body, dx, dy, W, H);
+      const md = mx.getImageData(0, 0, W, H).data;
+      let r = 0, g = 0, b = 0, n = 0; const ld = md;
+      for (let i = 0; i < ld.length; i += 4 * 37) if (ld[i + 3] > 240) { r += ld[i]; g += ld[i + 1]; b += ld[i + 2]; n++; }
+      if (!n) return; r /= n; g /= n; b /= n;
+      const d = bd.data;
+      for (let p = 0, i = 0; p < W * H; p++, i += 4) {
+        if (md[i + 3] < 40) continue;
+        const row = (p / W) | 0; if (row > 1860 || row < 250) continue;
+        const R = d[i], G = d[i + 1], B = d[i + 2], mx2 = Math.max(R, G, B), mn = Math.min(R, G, B), lum = (R + G + B) / 3;
+        if (mx2 - mn < 28 && lum > 60 && lum < 205) { const k = lum / 115; d[i] = Math.min(255, r * k); d[i + 1] = Math.min(255, g * k); d[i + 2] = Math.min(255, b * k); }
+      }
+      x.putImageData(bd, 0, 0);
+      if (!cv) { cv = document.createElement('canvas'); cv.className = 'ppe-base ppe-base-tint'; cv.setAttribute('data-tint', ''); cv.setAttribute('aria-hidden', 'true'); base.after(cv); }
+      cv.width = W; cv.height = H; cv.getContext('2d').drawImage(c, 0, 0); cv.hidden = false; base.style.visibility = 'hidden'; tintKey = body.src;
+    } catch (e) { if (cv) cv.hidden = true; base.style.visibility = ''; }
+  }
   function refreshStage() {
     const base = $('[data-base]');
     const placeholder = $('[data-base-placeholder]');
@@ -69,7 +99,7 @@
         layer.hidden = false;
         layer.dataset.variant = item.color.id;
         layer.alt = `${item.product.name}، ${item.color.label}`;
-        layer.onload = () => { layer.classList.remove('ppe-layer-failed'); delete layer.dataset.failed; layer.hidden = false; };
+        layer.onload = () => { layer.classList.remove('ppe-layer-failed'); delete layer.dataset.failed; layer.hidden = false; syncTint(); };
         layer.onerror = () => { layer.hidden = true; layer.classList.add('ppe-layer-failed'); layer.dataset.failed = 'true'; say(`لایهٔ تصویری «${item.product.name}» آماده نیست؛ انتخاب در سبد نگه داشته شد.`); };
         layer.src = src;
         layer.classList.remove('ppe-layer-failed');
@@ -78,6 +108,7 @@
         layer.hidden = true;
       } else if (layer.complete && layer.naturalWidth) layer.hidden = false;
     }
+    syncTint();
     const words = [...selected.values()].map(item => `${item.color.label} ${item.product.name}`);
     if (base) base.alt = words.length ? `کارگر با ${words.join('، ')}` : 'کارگر با لباس پایه، بدون تجهیزات';
   }
@@ -200,7 +231,7 @@
       if (stage.dataset.bg !== 'plain' && $('[data-bg-image]').naturalWidth) await drawImage($('[data-bg-image]'), ctx, canvas);
       const base = $('[data-base]');
       if (!base?.naturalWidth) throw new Error('تصویر پایهٔ مانکن آماده نیست.');
-      await drawImage(base, ctx, canvas);
+      const tint = $('[data-tint]'); await drawImage(tint && !tint.hidden ? tint : base, ctx, canvas);
       for (const slot of slots) {
         const layer = $(`[data-layer="${slot}"]`, figure);
         if (layer && !layer.hidden && layer.naturalWidth) await drawImage(layer, ctx, canvas);

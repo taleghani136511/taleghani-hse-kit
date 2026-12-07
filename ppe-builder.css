@@ -8,3 +8,5 @@
 
 /* Grid tracks follow the requested left-to-right layout while each panel remains Persian RTL. */
 .ppe-builder{direction:ltr}.ppe-side,.ppe-stage-column{direction:rtl}
+.ppe-base-tint{z-index:1}.ppe-layer[data-layer="feet"]{scale:1.25;transform-origin:50% 99%}.ppe-layer[data-variant="136-base"]{translate:0 9.5%}.ppe-layer[data-variant="137-base"]{translate:0 13%}.ppe-layer[data-layer="head"]{translate:0 -1.6%}.ppe-layer[data-variant="136-base"]{translate:3% 9.5%}
+.ppe-layer[data-layer="body"]{clip-path:inset(16.2% 0 0 0)}
