@@ -3,7 +3,7 @@
   const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
   const productsEl = $('#ppeProducts'), selectedEl = $('#ppeSelected'), stage = $('#ppeStage'), figure = $('#ppeFigure');
   if (!productsEl || !selectedEl || !stage) return;
-  const slots = ['feet','body','vest','harness','belt','hands','chin','ears','eyes','face','head','handheld'];
+  const slots = ['body','feet','vest','harness','belt','hands','chin','ears','eyes','face','head','handheld'];
   const slotLabels = {head:'کلاه',eyes:'چشم',face:'ماسک و شیلد',ears:'گوش',hands:'دست',body:'لباس',vest:'جلیقه',feet:'کفش',harness:'ارتفاع',belt:'ابزار',chin:'چانه‌بند',handheld:'ابزار دستی'};
   const categoryOrder = ['head','eyes','face','ears','hands','body','feet','harness','belt'];
   const selected = new Map();
