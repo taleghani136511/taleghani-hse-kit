@@ -1,7 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://taleghani-hse-kit.pages.dev/</loc>
-  </url>
+  <url><loc>https://taleghani-hse-kit.pages.dev/</loc></url>
+  <url><loc>https://taleghani-hse-kit.pages.dev/about.html</loc></url>
+  <url><loc>https://taleghani-hse-kit.pages.dev/academy.html</loc></url>
+  <url><loc>https://taleghani-hse-kit.pages.dev/contact.html</loc></url>
+  <url><loc>https://taleghani-hse-kit.pages.dev/digital.html</loc></url>
+  <url><loc>https://taleghani-hse-kit.pages.dev/extinguishers.html</loc></url>
+  <url><loc>https://taleghani-hse-kit.pages.dev/forms.html</loc></url>
+  <url><loc>https://taleghani-hse-kit.pages.dev/news.html</loc></url>
   <url><loc>https://taleghani-hse-kit.pages.dev/pricing.html</loc></url>
+  <url><loc>https://taleghani-hse-kit.pages.dev/products.html</loc></url>
+  <url><loc>https://taleghani-hse-kit.pages.dev/projects.html</loc></url>
+  <url><loc>https://taleghani-hse-kit.pages.dev/services.html</loc></url>
 </urlset>

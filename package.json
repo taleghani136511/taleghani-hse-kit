@@ -4,6 +4,7 @@
   "version": "1.0.0",
   "description": "TALEGHANI.HSE static site with a small leads backend",
   "scripts": {
-    "start": "node server.js"
+    "start": "node server.js",
+    "test": "node tests/camera.test.cjs && node tests/leads.test.cjs && node tests/seo.test.cjs"
   }
 }
