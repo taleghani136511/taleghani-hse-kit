@@ -12,11 +12,13 @@ const publicPages = [
   'digital.html',
   'extinguishers.html',
   'forms.html',
+  'jsa-guide.html',
   'news.html',
   'pricing.html',
   'products.html',
   'projects.html',
-  'services.html'
+  'services.html',
+  'tbm-guide.html'
 ];
 
 function metaContent(html, targetName) {
