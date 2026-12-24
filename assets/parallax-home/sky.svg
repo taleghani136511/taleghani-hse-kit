@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="640" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0a1430"/>
+      <stop offset=".2" stop-color="#211d3f"/>
+      <stop offset=".36" stop-color="#4b2848"/>
+      <stop offset=".5" stop-color="#8f3945"/>
+      <stop offset=".62" stop-color="#d95839"/>
+      <stop offset=".76" stop-color="#ff8a3f"/>
+      <stop offset=".9" stop-color="#ffb859"/>
+      <stop offset="1" stop-color="#ffd27d"/>
+    </linearGradient>
+    <radialGradient id="sunGlow" cx="330" cy="430" r="300" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffe9ae" stop-opacity=".95"/>
+      <stop offset=".22" stop-color="#ffc15a" stop-opacity=".72"/>
+      <stop offset=".48" stop-color="#ff8a38" stop-opacity=".33"/>
+      <stop offset=".75" stop-color="#d65745" stop-opacity=".12"/>
+      <stop offset="1" stop-color="#d65745" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="sunDisc" cx="330" cy="432" r="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff8db"/>
+      <stop offset=".55" stop-color="#ffe29a"/>
+      <stop offset="1" stop-color="#ffb04a"/>
+    </radialGradient>
+    <linearGradient id="cloudA" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#161735" stop-opacity=".8"/>
+      <stop offset="1" stop-color="#5c2f4f" stop-opacity=".14"/>
+    </linearGradient>
+    <linearGradient id="cloudB" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffb867" stop-opacity=".6"/>
+      <stop offset="1" stop-color="#c24e45" stop-opacity=".06"/>
+    </linearGradient>
+    <linearGradient id="haze" x1="0" y1="350" x2="0" y2="640" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffb35c" stop-opacity="0"/>
+      <stop offset=".58" stop-color="#ffb35c" stop-opacity=".24"/>
+      <stop offset="1" stop-color="#ffd58a" stop-opacity=".52"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="640" fill="url(#sky)"/>
+  <g fill="#fff" opacity=".28">
+    <circle cx="84" cy="62" r="1.2"/>
+    <circle cx="156" cy="108" r=".9"/>
+    <circle cx="262" cy="48" r="1.1"/>
+    <circle cx="468" cy="74" r="1"/>
+    <circle cx="612" cy="42" r="1.2"/>
+    <circle cx="708" cy="116" r=".9"/>
+    <circle cx="744" cy="58" r="1.1"/>
+  </g>
+  <circle cx="330" cy="430" r="300" fill="url(#sunGlow)"/>
+  <circle cx="330" cy="432" r="64" fill="url(#sunDisc)"/>
+  <g fill="url(#cloudA)">
+    <path d="M-20 204 C70 186 132 202 212 190 C302 176 362 194 452 182 C532 172 612 186 692 176 C742 170 782 174 820 170 L820 216 C730 228 650 212 560 222 C450 234 360 214 260 226 C170 236 80 220 -20 232 Z"/>
+    <path d="M-20 298 C90 280 182 296 282 284 C392 270 472 288 572 277 C662 268 742 280 820 270 L820 296 C730 308 650 294 550 302 C450 314 350 296 250 306 C160 314 70 304 -20 310 Z" opacity=".72"/>
+  </g>
+  <g fill="url(#cloudB)">
+    <path d="M-20 348 C80 336 170 350 270 340 C380 330 470 348 570 338 C660 330 740 342 820 334 L820 360 C720 372 630 358 530 366 C430 376 330 362 230 370 C140 376 60 366 -20 372 Z" opacity=".78"/>
+    <path d="M-20 390 C120 382 240 392 360 386 C500 378 620 392 820 380 L820 402 C650 410 520 400 380 408 C250 414 110 406 -20 412 Z" opacity=".58"/>
+  </g>
+  <rect y="350" width="800" height="290" fill="url(#haze)"/>
+  <g fill="#251d38" opacity=".55">
+    <path d="M586 250 Q595 240 604 248 Q613 239 622 247 Q613 245 604 255 Q595 245 586 250 Z"/>
+    <path d="M640 222 Q647 214 654 221 Q661 213 668 220 Q661 219 654 228 Q647 219 640 222 Z"/>
+    <path d="M556 230 Q562 224 568 229 Q574 223 580 228 Q574 227 568 233 Q562 227 556 230 Z"/>
+  </g>
+</svg>

@@ -1,0 +1,49 @@
+{
+  "scene": "NUVEX Site homepage hero — sunset construction parallax",
+  "method": "hand-authored vector layers (SVG fills and gradients, no stroke-only line art); not photo segmentation and not an AI depth map",
+  "layers": [
+    {
+      "id": "sky",
+      "source": "assets/parallax-home/sky.svg",
+      "description": "Sunset sky with sun disc, clouds, haze and a few birds",
+      "depth": 0.2,
+      "scrollPx": -12,
+      "z": 0
+    },
+    {
+      "id": "slogan",
+      "source": "index.html (HTML text layer) + favicon-nuvex.svg",
+      "description": "NUVEX HSE brand lockup and tagline «ایمنی هوشمند، برای کار واقعی.» sitting below the completed-building layer so it slides behind them on scroll",
+      "depth": 0.35,
+      "scrollPx": 150,
+      "z": 1
+    },
+    {
+      "id": "city",
+      "source": "assets/parallax-home/city.svg",
+      "description": "Completed/constructed buildings skyline with lit windows, roofs and rooftop details",
+      "depth": 0.6,
+      "scrollPx": -24,
+      "z": 2
+    },
+    {
+      "id": "worker",
+      "source": "assets/parallax-home/worker.svg",
+      "description": "Worker in white helmet, hi-vis vest, full-body harness, work boots and shock-absorbing lanyard connected to an overhead horizontal lifeline, standing on a steel skeleton beam at sunset",
+      "depth": 1.1,
+      "scrollPx": -34,
+      "z": 3
+    }
+  ],
+  "methodSection": {
+    "method": "real project WebP photographs layered in CSS/JS (no new image generation, no segmentation claimed)",
+    "layers": [
+      { "id": "back", "source": "images/gen/hse-meeting.webp", "note": "toolbox meeting / awareness", "depth": 0.3, "scrollPx": 22 },
+      { "id": "front", "source": "images/gen/height-work.webp", "note": "field control at height", "depth": 0.7, "scrollPx": -26 },
+      { "id": "chip", "source": "images/gen/office-dashboard.webp", "note": "action follow-up and reporting", "depth": 1.0, "scrollPx": 36 }
+    ]
+  },
+  "interaction": "Hero progress runs from 0 to 1 as the page scrolls after the scene enters; the slogan translates down while the completed buildings translate up, so the slogan passes behind the buildings. Method photo layers ease with a gentle wave as they cross the viewport. All layers also respond to fine-pointer movement with small depth-scaled offsets.",
+  "accessibility": "The scene has role=img and a Persian aria-label; decorative layers and interior slogan are aria-hidden; text and buttons outside the scene stay stable. prefers-reduced-motion freezes the static rest composition and removes will-change.",
+  "cost": "zero paid API / zero new packages; all SVG and JPEG/WebP images are local project assets"
+}
