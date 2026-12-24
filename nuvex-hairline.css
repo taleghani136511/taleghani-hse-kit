@@ -9,6 +9,7 @@
 }
 .nv-site .ix-util { background: #0b1728; border-bottom: 1px solid rgba(255, 255, 255, .08); font-size: 13px; }
 .nv-site .nuvex-voice-toggle { border-radius: 8px; border: 1px solid rgba(255, 255, 255, .3); background: transparent; color: #e7eef6; font: inherit; font-size: 12px; padding: 7px 10px; min-height: 36px; cursor: pointer; }
+.nv-site .ix-util .nuvex-voice-toggle { font-size: 12px; padding: 7px 10px; }
 .nv-site .nuvex-voice-toggle:hover { background: rgba(255, 255, 255, .08); }
 .nv-site .ix-util a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: #e7eef6 !important; text-decoration: none; }
 .nv-site .ix-util a:hover { color: #fff !important; text-decoration: underline; }
@@ -30,12 +31,16 @@
 .nv-site .ix-horizon-glow { display: none; }
 .nv-site .ix-horizon-content { width: min(1180px, 100%); margin: 0 auto; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; text-align: start; }
 .nv-site .ix-horizon-kicker { color: #b8cde2; font-size: 12px; letter-spacing: .08em; font-weight: 700; direction: ltr; }
-.nv-site .ix-horizon h1 { display: flex; flex-direction: column; gap: 2px; margin: 0; color: #fff; font-size: clamp(26px, 3.6vw, 40px); font-weight: 800; line-height: 1.35; letter-spacing: -.01em; text-shadow: none; }
-.nv-site .ix-horizon h1 .ix-horizon-en { font-size: .62em; letter-spacing: .01em; color: #dce8f4; line-height: 1.3; }
-.nv-site .ix-horizon h1 .ix-horizon-fa { font-size: 1em; color: #fff; }
+.nv-site .ix-horizon h1, .nv-site .ix-horizon .ix-horizon-title { display: flex; flex-direction: column; gap: 2px; margin: 0; color: #fff; font-size: clamp(26px, 3.6vw, 40px); font-weight: 800; line-height: 1.35; letter-spacing: -.01em; text-shadow: none; }
+.nv-site .ix-horizon h1 .ix-horizon-en, .nv-site .ix-horizon-title .ix-horizon-en { font-size: .62em; letter-spacing: .01em; color: #dce8f4; line-height: 1.3; }
+.nv-site .ix-horizon h1 .ix-horizon-fa, .nv-site .ix-horizon-title .ix-horizon-fa { font-size: 1em; color: #fff; }
 .nv-site .ix-horizon-link { margin-top: 6px; padding: 8px 12px; border-radius: 8px; background: transparent; border: 1px solid rgba(220, 232, 244, .32); font-size: 13px; font-weight: 700; }
 .nv-site .ix-horizon-link:hover { transform: none; background: rgba(255, 255, 255, .08); }
 .nv-site .nuvex-page-guide { padding: 18px 0; background: var(--nv-paper); border-bottom: 1px solid var(--nv-line); }
+.nv-site .nuvex-guide-intro .nuvex-guide-title { font-size: clamp(20px, 2.5vw, 28px); line-height: 1.6; margin: 0 0 8px; font-weight: 800; color: var(--nv-ink); }
+.nv-site .ix-quote-label { font-size: 12px; }
+.nv-site .ix-quote-copy p { font-size: 13px; line-height: 1.75; }
+.nv-site .ix-team-stat span { font-size: 12px; }
 
 /* Main hero: calm solid ink-blue, hairline edges, no glow */
 .nv-site .ix-hero { background: #0d426d; background-image: none; text-align: start; padding: 60px 0 0; border-bottom: 1px solid #0a2e4f; color: #fff; }
