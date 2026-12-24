@@ -1,0 +1,106 @@
+/* NUVEX Site · Hairline refresh (original work; design references credited in NOTICE) */
+.nv-site {
+  --nv-ink: #101b2d;
+  --nv-muted: #516070;
+  --nv-line: #d7dfe8;
+  --nv-paper: #fbfaf7;
+  --nv-accent: #e8590c;
+  background: #fff;
+}
+.nv-site .ix-util { background: #0b1728; border-bottom: 1px solid rgba(255, 255, 255, .08); font-size: 13px; }
+.nv-site .nuvex-voice-toggle { border-radius: 8px; border: 1px solid rgba(255, 255, 255, .3); background: transparent; color: #e7eef6; font: inherit; font-size: 12px; padding: 7px 10px; min-height: 36px; cursor: pointer; }
+.nv-site .nuvex-voice-toggle:hover { background: rgba(255, 255, 255, .08); }
+.nv-site .ix-util a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: #e7eef6 !important; text-decoration: none; }
+.nv-site .ix-util a:hover { color: #fff !important; text-decoration: underline; }
+.nv-site .nv-ico { flex: none; display: block; }
+.nv-site .ix-header { border-bottom: 1px solid var(--nv-line); }
+.nv-site .ix-header.is-scrolled { box-shadow: 0 2px 0 rgba(15, 27, 45, .05); }
+.nv-site .ix-header .ix-wrap { gap: 14px; }
+.nv-site .ix-brand { gap: 8px; }
+.nv-site .ix-brand b { font-size: 19px; letter-spacing: 0; }
+.nv-site .ix-nav { gap: 0; min-width: 0; }
+.nv-site .ix-nav a { font-size: 13.5px; padding: 8px 7px; white-space: nowrap; border-radius: 6px; }
+.nv-site .ix-nav a::after { inset-inline: 7px; bottom: 1px; }
+.nv-site .ix-cta-sm { background: var(--nv-ink); color: #fff !important; border-radius: 8px; font-size: 13px; font-weight: 700; padding: 9px 12px; }
+.nv-site .ix-cta-sm:hover { filter: none; background: #1c3557; }
+
+/* Compact editorial masthead above the main hero */
+.nv-site .ix-horizon { min-height: auto; padding: 34px 20px 32px; background: #0b1728; color: #fff; display: block; text-align: start; }
+.nv-site .ix-horizon::before { opacity: .06; }
+.nv-site .ix-horizon-glow { display: none; }
+.nv-site .ix-horizon-content { width: min(1180px, 100%); margin: 0 auto; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; text-align: start; }
+.nv-site .ix-horizon-kicker { color: #b8cde2; font-size: 12px; letter-spacing: .08em; font-weight: 700; direction: ltr; }
+.nv-site .ix-horizon h1 { display: flex; flex-direction: column; gap: 2px; margin: 0; color: #fff; font-size: clamp(26px, 3.6vw, 40px); font-weight: 800; line-height: 1.35; letter-spacing: -.01em; text-shadow: none; }
+.nv-site .ix-horizon h1 .ix-horizon-en { font-size: .62em; letter-spacing: .01em; color: #dce8f4; line-height: 1.3; }
+.nv-site .ix-horizon h1 .ix-horizon-fa { font-size: 1em; color: #fff; }
+.nv-site .ix-horizon-link { margin-top: 6px; padding: 8px 12px; border-radius: 8px; background: transparent; border: 1px solid rgba(220, 232, 244, .32); font-size: 13px; font-weight: 700; }
+.nv-site .ix-horizon-link:hover { transform: none; background: rgba(255, 255, 255, .08); }
+.nv-site .nuvex-page-guide { padding: 18px 0; background: var(--nv-paper); border-bottom: 1px solid var(--nv-line); }
+
+/* Main hero: calm solid ink-blue, hairline edges, no glow */
+.nv-site .ix-hero { background: #0d426d; background-image: none; text-align: start; padding: 60px 0 0; border-bottom: 1px solid #0a2e4f; color: #fff; }
+.nv-site .ix-hero::before, .nv-site .ix-hero::after { display: none; }
+.nv-site .ix-hero .ix-eyebrow { letter-spacing: .08em; font-size: 12px; opacity: .8; margin-bottom: 10px; }
+.nv-site .ix-hero h1 { max-width: 820px; margin: 0 0 16px; font-size: clamp(30px, 4.5vw, 50px); line-height: 1.36; font-weight: 800; letter-spacing: -.01em; }
+.nv-site .ix-hero p.ix-lede { max-width: 760px; margin: 0 0 24px; font-size: 17px; line-height: 2; color: #dce8f4; opacity: 1; }
+.nv-site .ix-hero .ix-actions { justify-content: flex-start; }
+.nv-site .ix-btn { border-radius: 10px; padding: 12px 22px; font-size: 15px; font-weight: 700; border-width: 1px; box-shadow: none; }
+.nv-site .ix-btn:hover { transform: none; box-shadow: 0 3px 0 rgba(0, 0, 0, .08); }
+.nv-site .ix-stage { height: 340px; margin-top: 34px; gap: 16px; }
+.nv-site .ix-capsule { width: 200px; border-radius: 10px 10px 0 0; border: 1px solid rgba(255, 255, 255, .22); box-shadow: none; }
+.nv-site .ix-capsule.c1 { height: 280px; }
+.nv-site .ix-capsule.c2 { height: 340px; width: 230px; }
+.nv-site .ix-capsule.c3 { height: 260px; }
+.nv-site .ix-float { border: 1px solid var(--nv-line); border-radius: 10px; box-shadow: 0 10px 24px rgba(7, 20, 36, .16); animation: none; }
+
+/* Hairline cards and restrained controls */
+.nv-site .ix-trust { background: var(--nv-paper); border-top: 1px solid var(--nv-line); border-bottom: 1px solid var(--nv-line); }
+.nv-site .ix-badge { border-width: 1px; border-color: var(--nv-line); border-radius: 10px; background: #fff; font-size: 12px; }
+.nv-site .ix-badge b { color: var(--nv-ink); }
+.nv-site .ix-card { background: #fff; border: 1px solid var(--nv-line); border-radius: 10px; box-shadow: none; padding: 22px; }
+.nv-site .ix-card:hover { transform: none; border-color: #b8c4d2; box-shadow: 0 2px 0 rgba(15, 27, 45, .05); }
+.nv-site .ix-card h3 { font-size: 19px; line-height: 1.5; color: var(--nv-ink); }
+.nv-site .ix-card p { font-size: 15px; line-height: 1.9; color: var(--nv-muted); }
+.nv-site .ix-card-feature { background: var(--nv-ink); border-color: var(--nv-ink); color: #fff; }
+.nv-site .ix-card-feature h3 { color: #fff; }
+.nv-site .ix-card-feature p { color: #c7d3e0; }
+.nv-site .ix-ico { width: 40px; height: 40px; border-radius: 8px; background: #f6f8fa; border: 1px solid var(--nv-line); color: var(--c); font-size: 0; }
+.nv-site .ix-ico .nv-ico { width: 22px; height: 22px; }
+
+/* Method block: construction-site scan clarity, hairline diagram */
+.nv-site .nv-method { background: var(--nv-paper); border-top: 1px solid var(--nv-line); border-bottom: 1px solid var(--nv-line); padding: 72px 0; }
+.nv-method-grid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1fr); gap: 48px; align-items: center; }
+.nv-method-figure { margin: 0; border: 1px solid var(--nv-line); border-radius: 12px; background: #fff; padding: 20px; }
+.nv-method-figure img { display: block; width: 100%; height: auto; }
+.nv-method-copy .ix-kick { color: #9a3d0a; font-weight: 700; letter-spacing: .04em; }
+.nv-method-copy h2 { font-size: clamp(26px, 3vw, 36px); line-height: 1.4; margin: 10px 0 12px; color: var(--nv-ink); }
+.nv-method-copy p { margin: 0; color: var(--nv-muted); font-size: 16px; line-height: 1.95; }
+.nv-method-list { list-style: none; padding: 0; margin: 22px 0 26px; }
+.nv-method-list li { display: grid; grid-template-columns: 140px 1fr; gap: 16px; padding: 13px 0; border-top: 1px solid var(--nv-line); align-items: baseline; }
+.nv-method-list li:last-child { border-bottom: 1px solid var(--nv-line); }
+.nv-method-list b { color: var(--nv-ink); font-size: 15px; }
+.nv-method-list span { color: var(--nv-muted); font-size: 14px; line-height: 1.8; }
+
+@media (max-width: 900px) {
+  .nv-method-grid { grid-template-columns: 1fr; gap: 26px; }
+  .nv-site .ix-stage { height: 290px; }
+  .nv-site .ix-capsule.c2 { height: 290px; }
+  .nv-site .ix-capsule.c1 { height: 240px; }
+  .nv-site .ix-capsule.c3 { height: 220px; }
+  .nv-site .ix-float { display: none; }
+}
+@media (max-width: 760px) {
+  .nv-site .ix-horizon { padding: 26px 18px 24px; }
+  .nv-site .ix-hero { padding-top: 42px; }
+  .nv-site .ix-stage { height: 210px; margin-top: 26px; gap: 10px; }
+  .nv-site .ix-capsule { width: 28%; border-radius: 8px 8px 0 0; }
+  .nv-site .ix-capsule.c1 { height: 170px; }
+  .nv-site .ix-capsule.c2 { height: 210px; width: 32%; }
+  .nv-site .ix-capsule.c3 { height: 160px; }
+  .nv-site .nv-method { padding: 52px 0; }
+  .nv-method-list li { grid-template-columns: 1fr; gap: 4px; }
+  .nv-site .ix-sec { padding-top: 56px; padding-bottom: 56px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nv-site .ix-horizon-link, .nv-site .ix-btn, .nv-site .ix-card { transition: none !important; }
+}
