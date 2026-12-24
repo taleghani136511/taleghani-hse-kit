@@ -1,0 +1,222 @@
+/* NUVEX Site · Homepage parallax layer
+   Hero: hand-authored multi-layer sunset scene (sky → brand/slogan → completed buildings → worker on steel + lifeline).
+   Method section: layered photographic parallax replacing the Hairline diagram.
+   No external assets, no stroke-only line drawings; layers move with scroll + gentle pointer parallax. */
+
+/* ---------- Hero layout ---------- */
+.nv-site .ix-hero.nv-hero {
+  position: relative;
+  overflow: hidden;
+  padding: 52px 0 56px;
+  background-color: #0a1c31;
+  background-image:
+    radial-gradient(58% 85% at 12% 82%, rgba(255, 138, 61, .18) 0%, rgba(255, 138, 61, 0) 62%),
+    radial-gradient(50% 60% at 88% 8%, rgba(93, 148, 214, .22) 0%, rgba(93, 148, 214, 0) 70%),
+    linear-gradient(138deg, #071526 0%, #0c2942 52%, #113a58 100%);
+  border-bottom: 0;
+  text-align: start;
+  color: #fff;
+}
+.nv-site .nv-hero .ix-grid-bg { display: none; }
+.nv-hero-grid { display: grid; grid-template-columns: minmax(0, 1.04fr) minmax(0, .96fr); gap: clamp(28px, 4vw, 52px); align-items: center; }
+.nv-hero-copy { min-width: 0; position: relative; z-index: 2; }
+.nv-site .nv-hero h1 { max-width: 640px; margin: 0 0 14px; }
+.nv-site .nv-hero p.ix-lede { max-width: 570px; margin: 0 0 24px; }
+.nv-site .nv-hero .ix-actions { margin: 0; }
+
+.nv-hero-visual.nv-parallax-scene {
+  position: relative;
+  isolation: isolate;
+  margin: 0;
+  width: 100%;
+  min-width: 0;
+  aspect-ratio: 5 / 4;
+  overflow: hidden;
+  border: 0;
+  border-radius: 20px;
+  background: #15162e;
+  box-shadow: 0 34px 70px -36px rgba(2, 8, 20, .82);
+}
+.nv-parallax-scene::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(7, 11, 25, .2) 0%, rgba(7, 11, 25, 0) 16%),
+    linear-gradient(0deg, rgba(5, 8, 18, .82) 0%, rgba(5, 8, 18, 0) 20%);
+}
+.nv-parallax-scene [data-parallax-layer] { position: absolute; pointer-events: none; }
+.nv-parallax-scene.is-parallax-live [data-parallax-layer] { will-change: transform; }
+.nv-parallax-scene .nv-scene-layer img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  user-select: none;
+  -webkit-user-drag: none;
+  transform: scale(1.05);
+  transform-origin: center;
+}
+.nv-scene-sky { inset: -3%; z-index: 0; }
+.nv-scene-sky img { transform: scale(1.04) !important; }
+.nv-scene-city { inset: -4%; z-index: 2; }
+.nv-scene-worker { inset: 0; z-index: 3; }
+.nv-scene-worker img { transform: none !important; object-fit: cover; }
+
+.nv-scene-slogan {
+  position: absolute;
+  z-index: 1;
+  top: 7%;
+  right: 7%;
+  left: 34%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  text-align: right;
+  direction: rtl;
+  color: #fff;
+  pointer-events: none;
+}
+.nv-scene-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  direction: ltr;
+  padding: 5px 10px 5px 8px;
+  border-radius: 8px;
+  background: rgba(7, 13, 28, .5);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 900;
+  line-height: 1.4;
+  letter-spacing: .12em;
+  backdrop-filter: blur(4px);
+}
+.nv-scene-brand img { display: block; flex: none; width: 20px; height: 20px; }
+.nv-scene-brand b { color: #ffb15a; font-weight: 900; letter-spacing: .1em; }
+.nv-scene-tagline {
+  display: block;
+  font-size: clamp(22px, 2.35vw, 31px);
+  font-weight: 900;
+  line-height: 1.55;
+  color: #fff;
+  text-shadow: 0 3px 22px rgba(6, 10, 24, .68), 0 1px 2px rgba(6, 10, 24, .92);
+}
+.nv-hero-tag {
+  position: absolute;
+  z-index: 6;
+  top: 12px;
+  inset-inline-end: 12px;
+  margin: 0;
+  padding: 4px 10px;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(7, 14, 28, .68);
+  color: #dce8f4;
+  font-size: 12px;
+  line-height: 1.7;
+  backdrop-filter: blur(6px);
+}
+
+/* ---------- Method section: layered photo parallax instead of the line diagram ---------- */
+.nv-site .nv-method-figure.nv-method-parallax {
+  position: relative;
+  isolation: isolate;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  aspect-ratio: 5 / 4;
+  overflow: hidden;
+  border: 0;
+  border-radius: 20px;
+  background: #0f1a2a;
+  box-shadow: 0 30px 60px -34px rgba(7, 18, 34, .45);
+}
+.nv-method-parallax::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(5, 11, 22, 0) 58%, rgba(5, 11, 22, .34) 100%);
+}
+.nv-method-parallax .nv-method-layer { position: absolute; pointer-events: none; overflow: hidden; }
+.nv-method-parallax.is-parallax-live .nv-method-layer { will-change: transform; }
+.nv-method-parallax img { display: block; width: 100%; height: 100%; object-fit: cover; user-select: none; -webkit-user-drag: none; }
+.nv-method-bg { inset: -4%; z-index: 0; }
+.nv-method-bg img { transform: scale(1.03); filter: blur(1.2px) brightness(.8) saturate(.9); }
+.nv-method-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(155deg, rgba(6, 15, 28, .26) 0%, rgba(6, 15, 28, .62) 100%);
+  pointer-events: none;
+}
+.nv-method-front {
+  z-index: 1;
+  left: 6%;
+  bottom: 7%;
+  width: 43%;
+  aspect-ratio: 3 / 4;
+  border-radius: 16px;
+  box-shadow: 0 22px 42px -20px rgba(2, 8, 20, .7);
+  background: #102136;
+}
+.nv-method-chip {
+  z-index: 2;
+  right: 6%;
+  top: 8%;
+  width: 35%;
+  aspect-ratio: 4 / 3;
+  border-radius: 14px;
+  box-shadow: 0 18px 36px -18px rgba(2, 8, 20, .64);
+  background: #102136;
+}
+.nv-method-parallax .nv-method-front img,
+.nv-method-parallax .nv-method-chip img { transform: none; }
+
+/* ---------- Solution cards: numbered colour tiles, no line icons ---------- */
+.nv-site .ix-card .ix-ico {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 12px;
+  background: #f3f2ee;
+  background: color-mix(in srgb, var(--c, #0f639e) 15%, #fff);
+  color: #101b2d;
+  font-size: 15px;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: 0;
+}
+.nv-site .ix-card .ix-ico .nv-index { display: block; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 980px) {
+  .nv-hero-grid { grid-template-columns: 1fr; gap: 30px; }
+  .nv-hero-visual.nv-parallax-scene { width: min(100%, 620px); justify-self: center; }
+}
+@media (max-width: 760px) {
+  .nv-site .ix-hero.nv-hero { padding: 34px 0 42px; }
+  .nv-hero-grid { gap: 26px; }
+  .nv-hero-visual.nv-parallax-scene { border-radius: 16px; box-shadow: 0 24px 50px -28px rgba(2, 8, 20, .8); }
+  .nv-scene-slogan { top: 8%; right: 6%; left: 30%; gap: 6px; }
+  .nv-scene-brand { padding: 4px 8px 4px 6px; font-size: 12px; letter-spacing: .1em; gap: 6px; }
+  .nv-scene-brand img { width: 17px; height: 17px; }
+  .nv-scene-tagline { font-size: 21px; line-height: 1.5; }
+  .nv-hero-tag { top: 9px; inset-inline-end: 9px; padding: 3px 9px; }
+  .nv-site .nv-method-figure.nv-method-parallax { border-radius: 16px; }
+  .nv-method-front { left: 5%; bottom: 6%; width: 46%; border-radius: 13px; }
+  .nv-method-chip { right: 5%; top: 7%; width: 38%; border-radius: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nv-parallax-scene [data-parallax-layer],
+  .nv-method-parallax .nv-method-layer { transform: none !important; will-change: auto !important; }
+}
