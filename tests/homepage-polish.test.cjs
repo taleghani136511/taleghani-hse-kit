@@ -34,24 +34,14 @@ assert(hero < guide && guide < trust, 'homepage order must be hero, narration gu
 assert.equal((html.match(/<h1\b/g) || []).length, 1, 'homepage keeps exactly one H1');
 assert(html.includes('id="hero-title"'), 'hero title anchor remains');
 
-// Multi-layer hero: slogan sits in the DOM before the completed city and the worker,
-// and the CSS stack puts the slogan underneath the buildings.
-const scene = html.indexOf('id="nv-parallax-hero"');
-const slogan = html.indexOf('class="nv-scene-slogan"');
-const city = html.indexOf('class="nv-scene-layer nv-scene-city"');
-const worker = html.indexOf('class="nv-scene-layer nv-scene-worker"');
-assert(scene > 0 && slogan > scene && slogan < city && city < worker, 'hero parallax layer order: sky/slogan, city, worker');
-for (const src of ['assets/parallax-home/sky.svg', 'assets/parallax-home/city.svg', 'assets/parallax-home/worker.svg']) {
-  assert(fs.existsSync(path.join(root, src)), `${src} must exist`);
-  assert(html.includes(src), `${src} must be used in the homepage hero`);
+// Photo parallax: brand sits between the sky and the building, worker/steel in front.
+const at = (name) => html.indexOf(`data-pp="${name}"`);
+assert(at('sky') > 0 && at('sky') < at('brand') && at('brand') < at('city') && at('city') < at('front'), 'photo parallax layer order');
+for (const n of ['sky', 'city', 'front']) {
+  const src = `assets/parallax-photo/${n}.webp`;
+  assert(fs.existsSync(path.join(root, src)) && html.includes(src), `${src} must exist and be used`);
 }
-assert(html.includes('NUVEX <b>HSE</b>'), 'brand lockup sits in the slogan layer');
-assert(html.includes('ایمنی هوشمند،'), 'approved brand slogan sits in the slogan layer');
-assert(/\.nv-scene-slogan\s*\{[^}]*z-index:\s*1\b/s.test(parallax), 'slogan layer must be below the city');
-assert(/\.nv-scene-city\s*\{[^}]*z-index:\s*2\b/s.test(parallax), 'completed city layer must cover the slogan');
-assert(/\.nv-scene-worker\s*\{[^}]*z-index:\s*3\b/s.test(parallax), 'worker/steel layer must sit in front of the city');
-assert(html.includes('data-scroll="150"'), 'slogan has the downward scroll travel that hides it behind the buildings');
-assert(!/<svg[^>]*assets\/parallax-home/.test(html), 'hero layers load as local SVG image files, not inline clutter');
+assert(html.includes('nuvex-photo-parallax.js'), 'homepage loads the photo parallax script');
 
 // Method section uses real photo layers instead of line art.
 assert(html.includes('id="nv-method-parallax"') && html.includes('data-nv-parallax="pass"'), 'method photo parallax scene exists');
