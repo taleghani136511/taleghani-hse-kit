@@ -31,3 +31,10 @@ stage2-v2-shots/: before-home-desktop/mobile, before-products-*, before-services
 - projects.html: 4 new cards (TBM Matrix, HSE Mind, HSE PRO, Hanif Iranian) with live-status chips. External links only where verified live: HSE PRO https://tandis-hse.vercel.app/hsepro.html (200), Hanif https://taleghani136511.github.io/hanif-iranian-construction-site/ (200), NUVEX HSE App https://nuvex-hse-app.taleghani136511.workers.dev (302 -> /login, live Worker). tbm-matrix and hse-mind are PRIVATE repos with no live deployment found (vercel/pages probes 404), so their cards link to contact/projects instead of a fake URL. No repo named *skeleton* exists under taleghani136511 (checked via GitHub API search).
 - about.html: new "project ecosystem" strip (NUVEX HSE App, TBM Matrix, HSE Mind, HSE PRO, Hanif Iranian) before the closing CTA; dark-band card text contrast fixed (p rgb(51,71,95)).
 - Tests: npm test all 5 PASS exit=0. Screenshots: stage2-v2-shots/after-pricing-v3.png, after-projects-v3.png, after-about-v3b.png.
+
+## v4 addendum (NUVEX TANK card)
+- projects.html: new card 09 "NUVEX TANK" (management of tank inventory & quality) with a real tank photograph (`images/gen/nuvex-tank.webp`, 1800x1202, 86 KB) — white steel storage tanks with exterior stairways, Kris Christiaens via Pexels (https://www.pexels.com/photo/white-oil-tanks-under-the-blue-sky-4793456/, free license; source page checked before use and recorded in IMAGE_SOURCES.md). Earlier candidates with Unsplash+ watermarks and dark/rusty tanks were rejected.
+- Live link verified: https://nuvex-tank.taleghani136511.workers.dev returns 200 with title "NUVEX TANK" (Persian RTL app, manifest + icons). Chip: "نسخهٔ آنلاین روی Cloudflare". Private repo taleghani136511/nuvex-tank ("سامانه مدیریت موجودی و کیفیت مخازن").
+- about.html: matching ecosystem card (icon ◉, --c:#1975bb) with the same live link.
+- Tests: npm test all 5 PASS exit=0. Screenshots: stage2-v2-shots/after-tank-projects-v4.png, after-projects-tank-v4.png, after-tank-about-v4.png (real, local preview 4175).
+- Permanent site (gh-pages) republished with this card; this delivery doc stays out of the publish tree.
