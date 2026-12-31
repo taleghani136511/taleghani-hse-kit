@@ -1,0 +1,15 @@
+/* Work Wall / Tilted Grid adaptation: preserve existing NUVEX images and actions. */
+.equipment-wall-section{padding-block:clamp(58px,8vw,108px);overflow:hidden;background:#f5f3ee}
+.equipment-wall-head{max-width:1160px;margin:0 auto 30px;padding-inline:24px}
+.equipment-wall-head h2{max-width:12ch;font-size:clamp(38px,7vw,84px);line-height:1.02;letter-spacing:-.055em;text-wrap:balance}
+.equipment-wall{display:grid;grid-template-columns:repeat(4,minmax(240px,1fr));gap:clamp(12px,2vw,22px);padding:16px max(24px,calc((100vw - 1160px)/2));perspective:1300px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:#a8e83d transparent}
+.equipment-panel{position:relative;min-width:0;overflow:hidden;border-radius:4px!important;background:#151a17;transform:rotateY(var(--wall-angle,0deg));transform-origin:center;animation:equipment-drift 7s ease-in-out infinite;animation-delay:calc(var(--wall-i,0)*-.9s);scroll-snap-align:center;transition:transform .55s cubic-bezier(.2,.75,.25,1),box-shadow .55s}
+.equipment-panel:nth-child(1){--wall-angle:5deg;--wall-i:0}.equipment-panel:nth-child(2){--wall-angle:2deg;--wall-i:1}.equipment-panel:nth-child(3){--wall-angle:-2deg;--wall-i:2}.equipment-panel:nth-child(4){--wall-angle:-5deg;--wall-i:3}
+.equipment-panel:hover,.equipment-panel:focus-within{z-index:2;transform:translateY(-8px) rotateY(0) scale(1.025);box-shadow:0 26px 55px #1018102e}
+.equipment-panel-image{aspect-ratio:4/5;overflow:hidden}
+.equipment-panel-image img{width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.7,.2,1),filter .5s}
+.equipment-panel:hover .equipment-panel-image img,.equipment-panel-image:focus-visible img{transform:scale(1.1);filter:saturate(1.08)}
+.equipment-panel-info{padding:18px 16px}
+@keyframes equipment-drift{0%,100%{translate:0 0}50%{translate:0 -9px}}
+@media(max-width:900px){.equipment-wall{grid-template-columns:repeat(4,minmax(220px,72vw));padding-inline:20px}.equipment-panel{animation-duration:8s}}
+@media(prefers-reduced-motion:reduce){.equipment-panel{animation:none;transition:none}.equipment-panel-image img{transition:none}}

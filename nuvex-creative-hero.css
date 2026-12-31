@@ -1,0 +1,30 @@
+/* NUVEX Site · Creative hero stage (procedural Three.js hard hat, local assets only) */
+.nv-site .ix-hero.nv-hero { padding: 56px 0; }
+.nv-hero-grid { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr); gap: clamp(28px, 4vw, 52px); align-items: center; }
+.nv-hero-copy { min-width: 0; }
+.nv-site .nv-hero .ix-eyebrow { display: inline-block; margin: 0 0 12px; }
+.nv-site .nv-hero h1 { max-width: 640px; margin: 0 0 14px; }
+.nv-site .nv-hero p.ix-lede { max-width: 580px; margin: 0 0 24px; }
+.nv-site .nv-hero .ix-actions { margin: 0; }
+
+.nv-hero-visual { position: relative; margin: 0; min-width: 0; aspect-ratio: 5 / 4; min-height: 320px; border: 1px solid rgba(220, 232, 244, .22); border-radius: 14px; background: #0a3357; overflow: hidden; }
+.nv-hero-stage { position: absolute; inset: 0; background: radial-gradient(85% 80% at 50% 38%, #1a568a 0%, #0d3c66 58%, #082945 100%); }
+.nv-hero-fallback, .nv-hero-stage canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+.nv-hero-fallback { z-index: 0; padding: 8%; opacity: 1; transition: opacity .4s ease; }
+.nv-hero-stage canvas { z-index: 1; opacity: 0; transition: opacity .4s ease; }
+.nv-hero-stage.is-ready canvas { opacity: 1; }
+.nv-hero-stage.is-ready .nv-hero-fallback { opacity: 0; }
+.nv-hero-tag { position: absolute; z-index: 2; top: 12px; inset-inline-start: 12px; margin: 0; padding: 4px 10px; border: 1px solid rgba(220, 232, 244, .22); border-radius: 999px; background: rgba(7, 26, 45, .72); color: #dce8f4; font-size: 12px; line-height: 1.7; }
+
+@media (max-width: 980px) {
+  .nv-hero-grid { grid-template-columns: 1fr; gap: 28px; }
+  .nv-hero-visual { aspect-ratio: 4 / 3; min-height: 0; max-height: 420px; }
+}
+@media (max-width: 760px) {
+  .nv-site .ix-hero.nv-hero { padding: 40px 0; }
+  .nv-hero-visual { aspect-ratio: 4 / 3; }
+  .nv-hero-stage canvas { max-height: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nv-hero-fallback, .nv-hero-stage canvas { transition: none; }
+}

@@ -1,0 +1,13 @@
+/* Homepage: photo parallax. The camera moves down the steel frame and the brand sinks behind the building. */
+.nv-site .nv-hero .nv-hero-grid { grid-template-columns: minmax(0, 1fr); text-align: center; }
+.nv-site .nv-hero h1, .nv-site .nv-hero p.ix-lede { margin-inline: auto; }
+.nv-site .nv-hero .ix-actions { justify-content: center; }
+.nv-photo { --top: 64px; height: 440vh; background: #101725; color: #fff; }
+.nv-photo-stage { position: sticky; top: var(--top); height: calc(100vh - var(--top)); height: calc(100svh - var(--top)); overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; }
+.nv-photo svg { display: block; overflow: hidden; width: min(100%, calc((100svh - var(--top) - 130px) * .93)); aspect-ratio: 1024 / 1100; }
+.nv-photo-cap { margin: 0; padding: 0 16px; font-weight: 800; font-size: clamp(17px, 3vw, 26px); text-align: center; color: #fff; }
+.nv-photo-steps { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; min-height: 40px; margin: 0; padding: 0 12px; list-style: none; }
+.nv-photo-steps li { border: 1px solid #f5a623; border-radius: 99px; padding: 5px 14px; font-weight: 800; font-size: clamp(14px, 2.4vw, 18px); opacity: 0; transform: translateY(12px); transition: opacity .4s, transform .4s; }
+.nv-photo-steps li.on { opacity: 1; transform: none; }
+.nv-photo.is-still { height: auto; }
+.nv-photo.is-still .nv-photo-stage { position: static; height: auto; padding: 24px 0; }

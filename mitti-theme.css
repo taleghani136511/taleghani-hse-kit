@@ -1,0 +1,67 @@
+/* NUVEX — global theme layer inspired by the layout language of modern SaaS pricing pages.
+   Loaded last on every public page. Brand, copy and imagery remain NUVEX's own. */
+:root{
+  --mx-ink:#1c1714;          /* warm near-black */
+  --mx-ink-2:#2c2724;
+  --mx-line:#454140;
+  --mx-line-soft:#e7e3df;
+  --mx-accent:#4a42c8;       /* indigo-violet */
+  --mx-accent-hover:#3d36ad;
+  --mx-sun:#f6c445;          /* yellow highlight CTA */
+  --mx-paper:#ffffff;
+  --mx-paper-2:#f6f4f1;
+  --mx-muted:#bcb8b8;
+  --mx-radius:16px;
+  --mx-radius-btn:12px;
+  --mx-ease:cubic-bezier(.2,.8,.2,1);
+}
+html{scroll-behavior:smooth}
+body{font-family:Vazirmatn,system-ui,sans-serif}
+
+/* Floating, blurred header box */
+.site-header{
+  position:sticky!important;top:12px!important;z-index:50!important;
+  width:min(1140px,calc(100% - 24px))!important;margin:12px auto 0!important;
+  padding:10px 20px!important;border-radius:var(--mx-radius)!important;
+  background:rgba(28,23,20,.82)!important;color:#fff!important;
+  -webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);
+  border:1px solid rgba(255,255,255,.08)!important;box-shadow:0 10px 30px rgba(28,23,20,.18)!important;
+}
+.site-header .brand,.site-header .brand b,.site-header .brand small,.site-header nav a{color:#fff!important}
+.site-header .brand small{opacity:.6}
+.site-header nav a{font-size:14px!important;font-weight:500!important;padding:4px 8px!important;border-radius:8px}
+.site-header nav a:hover{background:rgba(255,255,255,.08)}
+.site-header .nav-indicator{background:rgba(255,255,255,.1)!important;border-radius:8px!important}
+.site-header .header-cta{
+  background:var(--mx-accent)!important;color:#fff!important;border:0!important;
+  border-radius:var(--mx-radius-btn)!important;padding:8px 16px!important;font-weight:500!important;
+  transition:background .2s,transform .2s var(--mx-ease)!important;
+}
+.site-header .header-cta:hover{background:var(--mx-accent-hover)!important;transform:translateY(-1px)}
+.menu-toggle span{background:#fff!important}
+@media(max-width:720px){
+  .site-header nav.open{background:var(--mx-ink)!important;border-radius:var(--mx-radius)!important}
+}
+
+/* Accent + buttons */
+a.button,.button,.btn,.btn-primary,button.primary,.home-welcome-link{
+  border-radius:var(--mx-radius-btn)!important;
+}
+.btn-primary,.button-primary,.button.primary,button.primary{background:var(--mx-accent)!important;color:#fff!important;border-color:transparent!important}
+
+/* Cards: thin line, 16px corners */
+.product-card,.news-card,.academy-card,.service-card,.digital-card,.project-card{
+  border-radius:var(--mx-radius)!important;border:1.5px solid var(--mx-line-soft)!important;box-shadow:none!important;
+  transition:transform .35s var(--mx-ease),border-color .25s!important;
+}
+.product-card:hover,.news-card:hover,.academy-card:hover,.service-card:hover,.digital-card:hover,.project-card:hover{
+  transform:translateY(-3px);border-color:var(--mx-accent)!important;
+}
+
+/* Footer: dark band */
+.footer{background:var(--mx-ink)!important;color:#fff!important;padding:56px 0 40px!important;margin-top:80px}
+.footer a,.footer b,.footer small{color:#fff!important}
+.footer nav a{opacity:.75}.footer nav a:hover{opacity:1}
+.footer small{opacity:.6}
+
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}

@@ -1,0 +1,13 @@
+/* Premium editorial education section: distinct from shop and project gallery */
+#academy{position:relative;isolation:isolate;box-shadow:0 0 0 100vmax #f4f1e9;clip-path:inset(0 -100vmax);margin-top:0;padding-top:78px;padding-bottom:92px;background:#f4f1e9;color:#202a26}
+#academy .section-head{margin-bottom:35px}#academy .eyebrow{color:#94723e}#academy .section-head h2{color:#202a26;letter-spacing:-.7px}#academy .section-head p{color:#6b756d}#academy .text-link{color:#8d6d3b}
+#academy .academy-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+#academy .content-card{position:relative;min-height:340px;padding:25px 24px 22px;border:1px solid #dedbd1;border-radius:12px;background:#fff;box-shadow:0 9px 20px #28362b0c;color:#27312c;overflow:hidden;transition:transform .25s,box-shadow .25s,border-color .25s}
+#academy .content-card:before{content:'';position:absolute;inset:0 0 auto;height:4px;background:linear-gradient(90deg,#bd9859,#e0c989 55%,#e9e2d1)}
+#academy .content-card:after{content:'';position:absolute;left:-28px;bottom:-44px;width:120px;height:120px;border:1px solid #d9c89d;border-radius:50%;opacity:.42}
+#academy .content-card:hover{transform:translateY(-7px);border-color:#bd9859;box-shadow:0 18px 35px #28362b18}
+#academy .content-meta{padding-top:3px;margin-bottom:19px}#academy .content-meta time{color:#8a9189}#academy .academy-type{background:#f1e8d4;color:#8b6833;border:1px solid #ddc99e;border-radius:4px;padding:4px 9px;font-size:10px}
+#academy .content-card h3{position:relative;color:#222d28;font-size:17px;line-height:1.75;margin:0 0 10px;z-index:1}#academy .content-card>p{position:relative;color:#6b756d;font-size:11px;line-height:2;min-height:54px;z-index:1}
+#academy .content-card details{position:relative;margin-top:auto;padding-top:15px;border-top:1px solid #e7e4dc;color:#657068;font-size:10px;line-height:2.1;z-index:1}#academy .content-card summary{color:#8c6b37;font-size:11px}#academy .content-card summary:before{border-color:#bd9859;color:#99743b;background:#fbf7ed}#academy .content-card details p{color:#68736a;margin-top:12px}
+@media(max-width:900px){#academy .academy-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:720px){#academy{padding-top:55px;padding-bottom:62px}#academy .academy-grid{grid-template-columns:1fr;gap:13px}#academy .content-card{min-height:0;padding:21px 19px 18px}#academy .content-card h3{font-size:15px}#academy .content-card>p{min-height:0}}

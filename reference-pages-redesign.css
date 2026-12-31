@@ -1,0 +1,164 @@
+/* NUVEX — reference-led editorial treatment for the seven requested pages.
+   Visual-only layer: existing wording, assets, controls, anchors and behavior stay in their HTML/JS. */
+.page-services,.page-academy,.page-news,.page-digital,.page-projects,.page-about,.contact-page{--ref-ink:#171a17;--ref-paper:#fbfbf8;--ref-line:#d9ddd4;--ref-accent:#a8e83d;color:var(--ref-ink)}
+.page-services main,.page-academy main,.page-news main,.page-digital main,.page-projects main,.page-about main,.contact-page main{overflow:hidden}
+.page-services .page-hero,.page-academy .page-hero,.page-news .page-hero,.page-projects .page-hero,.page-about .page-hero,.contact-page .page-hero{width:100%;height:clamp(500px,70svh,820px);min-height:500px;max-height:none;margin:0 0 clamp(28px,5vw,66px);border-radius:0;transform:none!important;background:#171a17}
+.page-services .page-hero figure:after,.page-academy .page-hero figure:after,.page-news .page-hero figure:after,.page-projects .page-hero figure:after,.page-about .page-hero figure:after,.contact-page .page-hero figure:after{background:linear-gradient(90deg,#0709078c 0%,#07090712 74%),linear-gradient(0deg,#080a08a8 0%,transparent 60%)}
+.page-services .page-hero-label,.page-academy .page-hero-label,.page-news .page-hero-label,.page-projects .page-hero-label,.page-about .page-hero-label,.contact-page .page-hero-label{top:auto;right:clamp(22px,7vw,112px);bottom:clamp(56px,9vw,122px);left:auto;max-width:min(12ch,78vw);color:#fff}
+.page-services .page-hero-label .eyebrow,.page-academy .page-hero-label .eyebrow,.page-news .page-hero-label .eyebrow,.page-projects .page-hero-label .eyebrow,.page-about .page-hero-label .eyebrow,.contact-page .page-hero-label .eyebrow{display:block;padding:0;border:0;border-radius:0;background:none;color:#fff;font-size:clamp(48px,8.6vw,124px);font-weight:650;line-height:1.04;letter-spacing:-.065em;text-wrap:balance;backdrop-filter:none;text-shadow:0 3px 24px #0007}
+.page-services .page-hero-label>span:last-child,.page-academy .page-hero-label>span:last-child,.page-news .page-hero-label>span:last-child,.page-projects .page-hero-label>span:last-child,.page-about .page-hero-label>span:last-child,.contact-page .page-hero-label>span:last-child{display:none}
+.page-services .reference-hero-kicker,.page-academy .reference-hero-kicker,.page-news .reference-hero-kicker,.page-projects .reference-hero-kicker,.page-about .reference-hero-kicker,.contact-page .reference-hero-kicker{display:block;margin-bottom:clamp(9px,1.7vw,20px);color:#d9efbe;font-size:clamp(10px,1vw,14px);font-weight:750;letter-spacing:.16em;line-height:1.4;direction:ltr;text-shadow:0 2px 14px #0008}
+.page-services .page-hero figcaption,.page-academy .page-hero figcaption,.page-news .page-hero figcaption,.page-projects .page-hero figcaption,.page-about .page-hero figcaption,.contact-page .page-hero figcaption{right:clamp(20px,7vw,112px);bottom:22px;color:#ffffffc4;font-size:10px}
+.page-services .section,.page-academy .section,.page-news .section,.page-projects .section,.page-about .about-section,.contact-page .section{padding-block:clamp(68px,9vw,132px)}
+.page-services .page-wrap,.page-academy .page-wrap,.page-news .page-wrap,.page-projects .page-wrap,.page-about .page-wrap,.contact-page .page-wrap{width:min(1320px,calc(100% - 48px))}
+.page-services .section-head h2,.page-academy .section-head h2,.page-news .section-head h2,.page-projects .section-head h2,.page-about .about-layout h2,.contact-page .contact-copy h2{font-size:clamp(50px,9vw,124px);line-height:1.02;letter-spacing:-.07em;font-weight:650;text-wrap:balance}
+.page-services .section-head p,.page-academy .section-head p,.page-news .section-head p,.page-projects .section-head p{max-width:46ch;color:#646961;font-size:clamp(14px,1.35vw,18px);line-height:1.9}
+.page-services .eyebrow,.page-academy .eyebrow,.page-news .eyebrow,.page-projects .eyebrow,.page-about .eyebrow,.contact-page .eyebrow{font-size:10px;letter-spacing:.12em;font-weight:750}
+/* Services — editorial service rows; image-led field notes remain secondary. */
+.page-services .risk-band{padding:clamp(35px,6vw,76px) 0;border-block:1px solid var(--ref-line);background:var(--ref-paper);color:var(--ref-ink)}
+.page-services .risk-lead .eyebrow{color:#526b22!important}
+.page-services .risk-layout{display:grid;grid-template-columns:1.15fr repeat(3,1fr);gap:clamp(18px,3vw,42px);align-items:start}
+.page-services .risk-lead h2{font-size:clamp(30px,4vw,54px);line-height:1.25;letter-spacing:-.045em;color:var(--ref-ink)}
+.page-services .risk-step{display:flex;gap:14px;padding-top:14px;border-top:1px solid var(--ref-line)}
+.page-services .risk-step>span{color:#78933d;font-size:11px}
+.page-services .risk-step b{font-size:17px}
+.page-services .risk-step p{color:#666b62;font-size:12px;line-height:1.8}
+.page-services .services-section .services-head{display:grid;grid-template-columns:1fr .55fr;align-items:end;gap:36px;padding-bottom:30px;border-bottom:1px solid var(--ref-line)}
+.page-services .services-section .services-head h2{max-width:10ch;font-size:clamp(55px,9.5vw,132px);line-height:.98}
+.page-services .service-card-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 36px}
+.page-services .service-item{min-height:0;padding:28px 4px;border:0!important;border-bottom:1px solid var(--ref-line)!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+.page-services .service-item:hover{transform:translateY(-2px)}
+.page-services .service-item h3{font-size:clamp(22px,2.8vw,38px);line-height:1.25;letter-spacing:-.04em}
+.page-services .service-item p{max-width:50ch;font-size:13px;line-height:1.9}
+.page-services .service-item>a{border-radius:50%;background:var(--ref-ink);color:#fff}
+.page-services .services-documents-cta{margin-top:44px;border-radius:2px}
+.page-services .service-parallax .section-head h2,.page-services .media-expansion .expansion-heading h2{font-size:clamp(42px,7vw,92px);line-height:1.06}
+.page-services .parallax-gallery{gap:clamp(12px,2vw,24px)}
+.page-services .parallax-frame{border-radius:2px}
+/* Academy — three quiet editorial columns, native disclosure controls retained. */
+.page-academy .academy-section .section-head{display:grid;grid-template-columns:1fr .55fr;align-items:end;gap:34px;margin-bottom:clamp(34px,6vw,72px);padding-bottom:28px;border-bottom:1px solid var(--ref-line)}
+.page-academy .academy-section .section-head h2{max-width:9ch}
+.page-academy .academy-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:0}
+.page-academy .academy-card{min-height:290px;padding:20px clamp(18px,2.4vw,34px);border:0!important;border-inline-start:1px solid var(--ref-line);border-radius:0!important;background:transparent!important;box-shadow:none!important}
+.page-academy .academy-card:first-child{padding-inline-start:0;border-inline-start:0}
+.page-academy .academy-card:last-child{padding-inline-end:0}
+.page-academy .academy-number{font-size:11px;color:#819d44}
+.page-academy .academy-kind{display:block;margin-top:35px;color:#6c7169;font-size:10px}
+.page-academy .academy-card h3{margin:11px 0;font-size:clamp(22px,2.5vw,34px);line-height:1.3;letter-spacing:-.035em}
+.page-academy .academy-card>p,.page-academy .academy-card details p{font-size:13px;line-height:1.9;color:#62675f}
+.page-academy .academy-card details{margin-top:24px;border-top:1px solid var(--ref-line);padding-top:14px}
+.page-academy .academy-card summary{cursor:pointer;font-size:12px;font-weight:750}
+/* News — editorial lead story plus two rectangular supporting stories. */
+.page-news .news-section .news-head{display:grid;grid-template-columns:1fr .55fr;align-items:end;gap:30px;margin-bottom:32px;padding-bottom:28px;border-bottom:1px solid var(--ref-line)}
+.page-news .news-section .news-head h2{max-width:10ch;font-size:clamp(55px,9vw,126px);line-height:.98}
+.page-news .news-filters{margin:25px 0 34px}
+.page-news .news-filter{border-radius:2px;padding:10px 16px}
+.page-news .news-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,3vw,38px)}
+.page-news .news-card{display:flex;flex-direction:column;border:0!important;border-bottom:1px solid var(--ref-line)!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+.page-news .news-feature{grid-column:1/-1;display:grid;grid-template-columns:1.2fr .8fr;min-height:clamp(340px,42vw,590px)}
+.page-news .news-image{min-height:240px;border-radius:0;overflow:hidden}
+.page-news .news-feature .news-image{height:100%;min-height:clamp(330px,42vw,580px)}
+.page-news .news-image img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.page-news .news-card:hover .news-image img{transform:scale(1.025)}
+.page-news .news-copy{padding:clamp(18px,3vw,36px) 0}
+.page-news .news-feature .news-copy{align-self:end;padding:clamp(22px,4vw,48px)}
+.page-news .news-feature h3{max-width:12ch;font-size:clamp(30px,5vw,68px);line-height:1.15;letter-spacing:-.05em}
+.page-news .news-card:not(.news-feature) h3{font-size:clamp(21px,2.6vw,32px);line-height:1.3}
+.page-news .news-disclaimer{padding-top:15px;border-top:1px solid var(--ref-line);font-size:11px}
+/* Digital — fracture is the first hero; slogan remains unique to this page. */
+.page-digital .page-hero{display:none}
+.page-digital .digital-section{padding:0;background:#080a0f}
+.page-digital .digital-section>.page-wrap{width:100%;max-width:none}
+.page-digital .fracture-digital{width:100%;min-height:min(82svh,920px);margin:0;border-radius:0}
+.page-digital .fracture-content{width:min(1160px,88%);text-align:right}
+.page-digital .fracture-content h2{font-size:clamp(72px,14vw,190px);line-height:.82;letter-spacing:-.08em}
+.page-digital .fracture-kicker{color:#d5defc;font-size:11px}
+.page-digital .fracture-link{border-radius:2px}
+.page-digital .digital-grid{width:min(1320px,calc(100% - 48px));margin:0 auto;padding-block:clamp(35px,6vw,76px)}
+.page-digital .digital-card{min-height:260px;border-radius:2px;box-shadow:none}
+.page-digital .digital-saas{padding-block:clamp(56px,9vw,120px)}
+.page-digital .saas-layout,.page-digital .gallery-cta-layout{grid-template-columns:.9fr 1.1fr}
+.page-digital .saas-copy h2,.page-digital .gallery-cta-layout h2{font-size:clamp(45px,8vw,100px);line-height:1.08;letter-spacing:-.06em}
+.page-digital .dashboard-mockup,.page-digital .stagger-shot{border-radius:2px;box-shadow:none}
+.page-digital .digital-gallery-cta{padding-block:clamp(55px,9vw,120px)}
+.page-digital .stagger-shot:nth-child(n){transform:none}
+/* Projects — preserve the actual project descriptions and links; no fabricated thumbnails. */
+.page-projects .projects-section .section-head{display:grid;grid-template-columns:1fr .58fr;align-items:end;gap:35px;margin-bottom:clamp(38px,6vw,74px);padding-bottom:28px;border-bottom:1px solid var(--ref-line)}
+.page-projects .projects-section .section-head h2{max-width:9ch}
+.page-projects .project-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 42px}
+.page-projects .project-card{min-height:0;padding:25px 0;border:0!important;border-bottom:1px solid var(--ref-line)!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;color:var(--ref-ink)!important}
+.page-projects .project-card:hover{transform:translateY(-2px)}
+.page-projects .project-index{font-size:10px;letter-spacing:.08em;color:#71843c}
+.page-projects .project-card h3{margin:17px 0 10px;font-size:clamp(25px,3vw,42px);line-height:1.25;letter-spacing:-.04em;color:var(--ref-ink)!important}
+.page-projects .project-card p{font-size:13px;line-height:1.95;color:#666b62!important}
+.page-projects .project-tags span{border-radius:2px}
+.page-projects .project-card>a{display:inline-flex;margin-top:18px;color:#343930!important}
+/* About — editorial person introduction; both existing content sections stay distinct. */
+.page-about .about-section{background:#f7f8f4}
+.page-about .about-layout{grid-template-columns:minmax(170px,.52fr) minmax(0,1.5fr) auto;gap:clamp(24px,5vw,70px);align-items:center}
+.page-about .about-mark{font-size:clamp(100px,18vw,250px);line-height:.8;letter-spacing:-.1em;color:#e0e7d7}
+.page-about .about-mark span{color:#92b246}
+.page-about .about-layout h2{max-width:9ch;margin-block:18px 24px}
+.page-about .about-layout p{max-width:52ch;font-size:clamp(15px,1.5vw,19px);line-height:2}
+.page-about .about-layout ul{display:grid;gap:11px;margin-top:28px;padding:0;list-style:none}
+.page-about .about-layout li{padding-block:10px;border-bottom:1px solid var(--ref-line);font-size:14px}
+.page-about .henry-intro{padding-block:clamp(56px,8vw,108px);background:#fbfbf8}
+.page-about .henry-sheet{border:0;border-top:1px solid var(--ref-line);border-radius:0;background:transparent;box-shadow:none}
+.page-about .henry-layout{gap:clamp(28px,6vw,82px)}
+.page-about .henry-copy h2{font-size:clamp(38px,6.5vw,84px);line-height:1.15;letter-spacing:-.055em}
+.page-about .henry-screen{border-radius:2px}
+/* Contact — quiet light contact field and disciplined, accessible form hierarchy. */
+.contact-page .contact-section{background:#fbfbf8!important;color:var(--ref-ink)!important}
+.contact-page .contact-section:before,.contact-page .contact-section:after{display:none}
+.contact-page .contact-layout{grid-template-columns:minmax(260px,.8fr) minmax(0,1.2fr);gap:clamp(30px,6vw,90px);align-items:start}
+.contact-page .contact-copy h2{max-width:9ch;margin-block:18px 24px;color:var(--ref-ink)}
+.contact-page .contact-copy>p{max-width:42ch;color:#62675f;font-size:15px;line-height:1.9}
+.contact-page .contact-action{border-radius:2px}
+.contact-page .contact-socials a{border-radius:2px}
+.contact-page .membership-panel{margin-top:40px;border:1px solid var(--ref-line);border-radius:2px;background:#f3f5ef;color:var(--ref-ink);box-shadow:none}
+.contact-page .membership-panel:after{display:none}
+.contact-page .membership-copy h2,.contact-page .membership-form-head h3{color:var(--ref-ink)}
+.contact-page .membership-copy>p,.contact-page .membership-copy ul,.contact-page .membership-copy>small{color:#5e645b}
+.contact-page .membership-eyebrow{color:#63842c}
+.contact-page .membership-form{border:1px solid var(--ref-line);border-radius:2px;background:#fff;backdrop-filter:none}
+.contact-page .membership-form-head p,.contact-page .membership-fields label,.contact-page .membership-consent{color:#41463f}
+.contact-page .membership-fields input,.contact-page .membership-fields select{border-color:#d7dbd1;border-radius:2px;background:#fff;color:var(--ref-ink)}
+.contact-page .membership-fields input::placeholder{color:#858a81}
+.contact-page .membership-note{color:#666b62}
+.contact-page .membership-status{color:#486b23}
+.contact-page .lead-form,.contact-page .feedback-form{border:1px solid var(--ref-line);border-radius:2px;background:#fff;box-shadow:none}
+.contact-page .lead-form input,.contact-page .lead-form select,.contact-page .lead-form textarea,.contact-page .feedback-form input,.contact-page .feedback-form select,.contact-page .feedback-form textarea{border-radius:2px}
+.contact-page .assistant-section{background:#f2f4ef}
+.contact-page .chatbox{border-radius:2px;box-shadow:none}
+.contact-page .feedback-section{background:#fbfbf8}
+.contact-page .testimonial-quote,.contact-page .feedback-form{border-radius:2px;box-shadow:none}
+.contact-page .footer{border-radius:0}
+/* Keyboard and small-screen behavior; no interaction depends on hover. */
+@media(max-width:850px){
+ .page-services .risk-layout{grid-template-columns:repeat(3,minmax(0,1fr))}.page-services .risk-lead{grid-column:1/-1}
+ .page-academy .academy-grid{grid-template-columns:1fr}.page-academy .academy-card,.page-academy .academy-card:first-child,.page-academy .academy-card:last-child{min-height:0;padding:22px 0;border-inline-start:0;border-bottom:1px solid var(--ref-line)}
+ .page-news .news-feature{grid-template-columns:1.05fr .95fr}
+ .page-about .about-layout{grid-template-columns:120px 1fr}.page-about .about-layout>.button{grid-column:2}
+ .contact-page .contact-layout{grid-template-columns:1fr}.contact-page .contact-copy{padding:0;border-radius:0;background:transparent}
+}
+@media(max-width:620px){
+ .page-services .page-hero,.page-academy .page-hero,.page-news .page-hero,.page-projects .page-hero,.page-about .page-hero,.contact-page .page-hero{height:clamp(450px,72svh,640px);min-height:450px;margin-bottom:36px}
+ .page-services .page-hero-label,.page-academy .page-hero-label,.page-news .page-hero-label,.page-projects .page-hero-label,.page-about .page-hero-label,.contact-page .page-hero-label{right:22px;bottom:60px;max-width:11ch}
+ .page-services .page-hero-label .eyebrow,.page-academy .page-hero-label .eyebrow,.page-news .page-hero-label .eyebrow,.page-projects .page-hero-label .eyebrow,.page-about .page-hero-label .eyebrow,.contact-page .page-hero-label .eyebrow{font-size:clamp(42px,13vw,72px);line-height:1.1}
+ .page-services .page-wrap,.page-academy .page-wrap,.page-news .page-wrap,.page-projects .page-wrap,.page-about .page-wrap,.contact-page .page-wrap{width:calc(100% - 36px)}
+ .page-services .section-head h2,.page-academy .section-head h2,.page-news .section-head h2,.page-projects .section-head h2,.page-about .about-layout h2,.contact-page .contact-copy h2{font-size:clamp(46px,13vw,76px)}
+ .page-services .services-section .services-head,.page-academy .academy-section .section-head,.page-news .news-section .news-head,.page-projects .projects-section .section-head{grid-template-columns:1fr;gap:16px}
+ .page-services .services-section .services-head h2,.page-news .news-section .news-head h2{font-size:clamp(48px,14vw,82px)}
+ .page-services .risk-layout{grid-template-columns:1fr;gap:18px}.page-services .risk-lead{grid-column:auto}.page-services .risk-step{padding-top:12px}
+ .page-services .service-card-grid,.page-projects .project-grid{grid-template-columns:1fr;gap:0}
+ .page-services .service-item{grid-template-columns:35px minmax(0,1fr) 34px;gap:12px;padding:22px 0}
+ .page-services .service-item h3{font-size:24px}.page-services .service-item p{font-size:12px}
+ .page-news .news-grid{grid-template-columns:1fr;gap:26px}.page-news .news-feature{grid-column:auto;grid-template-columns:1fr;min-height:0}.page-news .news-feature .news-image{height:58vw;min-height:240px}.page-news .news-feature .news-copy{padding:20px 0}.page-news .news-feature h3{font-size:clamp(30px,9vw,48px)}
+ .page-digital .fracture-digital{min-height:calc(82svh - 68px)}.page-digital .fracture-content{width:calc(100% - 40px);text-align:right}.page-digital .fracture-content h2{font-size:clamp(62px,17vw,100px)}.page-digital .digital-grid{width:calc(100% - 36px);grid-template-columns:1fr}.page-digital .saas-layout,.page-digital .gallery-cta-layout{grid-template-columns:1fr;gap:28px}.page-digital .staggered-gallery{min-height:300px}
+ .page-about .about-layout{grid-template-columns:1fr;gap:20px}.page-about .about-mark{font-size:100px}.page-about .about-layout>.button{grid-column:auto;justify-self:start}.page-about .henry-layout{grid-template-columns:1fr}
+ .contact-page .contact-layout{gap:24px}.contact-page .membership-panel{padding:18px}.contact-page .membership-fields{grid-template-columns:1fr}.contact-page .lead-form,.contact-page .feedback-form{padding:18px}.contact-page .feedback-lower-layout{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){
+ .page-services .parallax-frame,.page-services .news-image img,.page-news .news-image img,.page-academy .academy-card,.page-projects .project-card{transition:none!important;transform:none!important}
+ .page-services .parallax-gallery{transform:none!important}
+}
