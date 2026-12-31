@@ -1,0 +1,27 @@
+/* Page-specific spoken guidance, preserving the site's existing visual system. */
+:is(body.ix, body.page-pricing) .nuvex-voice-toggle { font: inherit; font-size: 12px; font-weight: 700; border: 1px solid currentColor; border-radius: 999px; padding: 5px 11px; background: transparent; color: inherit; cursor: pointer; }
+:is(body.ix, body.page-pricing) .nuvex-voice-toggle[aria-pressed="true"] { background: #fff; color: #155a89; }
+:is(body.ix, body.page-pricing) .nuvex-page-guide { padding: 28px 0; background: #f4f8fb; color: #132d40; border-block: 1px solid #dce6ef; scroll-margin-top: 110px; }
+:is(body.ix, body.page-pricing) .nuvex-guide-layout { display: flex; align-items: flex-start; justify-content: space-between; gap: 24px; }
+:is(body.ix, body.page-pricing) .nuvex-guide-intro { flex: 1; min-width: 0; }
+:is(body.ix, body.page-pricing) .nuvex-guide-intro h2 { font-size: clamp(20px, 2.5vw, 28px); line-height: 1.6; margin: 0 0 8px; }
+:is(body.ix, body.page-pricing) .nuvex-guide-intro p { margin: 0; font-size: 14px; }
+:is(body.ix, body.page-pricing) .nuvex-guide-controls { width: min(440px, 100%); display: grid; gap: 10px; }
+:is(body.ix, body.page-pricing) .nuvex-guide-controls audio { width: 100%; height: 42px; }
+:is(body.ix, body.page-pricing) .nuvex-guide-options { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; font-size: 13px; }
+:is(body.ix, body.page-pricing) .nuvex-guide-options button, :is(body.ix, body.page-pricing) .nuvex-guide-options select { font: inherit; color: #132d40; border: 1px solid #c4d4e1; background: #fff; border-radius: 8px; padding: 5px 9px; cursor: pointer; }
+:is(body.ix, body.page-pricing) .nuvex-guide-autoplay { display: flex; align-items: center; gap: 8px; font-size: 12px; }
+:is(body.ix, body.page-pricing) .nuvex-guide-autoplay input { accent-color: #1975bb; }
+:is(body.ix, body.page-pricing) .nuvex-guide-transcript { margin-top: 18px; max-width: 100%; }
+:is(body.ix, body.page-pricing) .nuvex-guide-transcript summary { cursor: pointer; font-weight: 700; font-size: 14px; }
+:is(body.ix, body.page-pricing) .nuvex-guide-transcript p { max-width: 900px; font-size: 15px; line-height: 2.15; margin: 16px 0 0; }
+:is(body.ix, body.page-pricing) .nuvex-guide-transcript summary:focus-visible, :is(body.ix, body.page-pricing) .nuvex-voice-toggle:focus-visible { outline: 3px solid #ff6a1a; outline-offset: 4px; }
+@media(max-width: 760px) { :is(body.ix, body.page-pricing) .nuvex-guide-layout { flex-direction: column; gap: 14px; } :is(body.ix, body.page-pricing) .nuvex-guide-controls { width: 100%; } :is(body.ix, body.page-pricing) .nuvex-page-guide { padding: 22px 0; } :is(body.ix, body.page-pricing) .nuvex-voice-toggle { font-size: 10px; padding: 4px 7px; } }
+
+body.page-pricing .nuvex-page-guide .ix-wrap { width: min(1200px, 100%); margin-inline: auto; padding-inline: 24px; box-sizing: border-box; }
+
+body.page-pricing .nuvex-voice-jump { font: inherit; font-size: 12px; border: 1px solid #777; border-radius: 999px; padding: 6px 10px; color: #fff; text-decoration: none; white-space: nowrap; }
+body.page-pricing .nuvex-page-guide .ix-kick { font-size: 12px; font-weight: 700; color: #1975bb; }
+body.page-pricing .site-header { gap: 10px; }
+body.ix .nuvex-tandis-preview > img { width: 100%; max-height: 460px; object-fit: contain; background: #e7eef4; border-radius: 18px; }
+@media(max-width: 420px) { body.page-pricing .nuvex-voice-jump { font-size: 10px; padding: 5px 7px; } body.ix .nuvex-tandis-preview > img { max-height: 380px; } }

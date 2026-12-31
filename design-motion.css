@@ -1,0 +1,162 @@
+/* TALEGHANI.HSE design-motion v2 — presentation only, loaded LAST on every page.
+   Visible first-glance pass: cinematic layered hero, coloured glass cards,
+   strong Vazirmatn typography, logo morph. No content/links/layout-structure
+   changes, no new fonts, no new dependencies.
+   Kill switch: <html data-motion="off"> or remove design-motion.css/js tags.
+   Colours reuse the existing brand blues/orange; card accent comes from the
+   per-card --c variable already set inline on .ix-ico. */
+:root{
+  --dm-spring:cubic-bezier(.22,1.35,.36,1);
+  --dm-out:cubic-bezier(.22,1,.36,1);
+  --dm-glass-bg:rgba(255,255,255,.72);
+  --dm-glass-border:rgba(255,255,255,.55);
+  --dm-glass-shadow:0 18px 44px rgba(11,42,84,.16),0 4px 14px rgba(11,42,84,.08),inset 0 1px 0 rgba(255,255,255,.8);
+  --dm-neon:rgba(74,222,128,.45);
+  --dm-accent:#1975bb;
+  --dm-accent-2:#ff6a1a;
+}
+[data-theme="dark"]{--dm-glass-bg:rgba(13,26,48,.72);--dm-glass-border:rgba(255,255,255,.14);--dm-glass-shadow:0 18px 44px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.08)}
+
+/* ================= Header: glass bar + logo morph ================= */
+.ix-header{backdrop-filter:blur(10px) saturate(140%);-webkit-backdrop-filter:blur(10px) saturate(140%);background:color-mix(in srgb,#fff 88%,transparent)}
+.ix-brand img{transition:transform .45s var(--dm-spring),border-radius .45s var(--dm-out),box-shadow .45s ease;border-radius:10px}
+.ix-brand:hover img,.ix-brand:focus-visible img{transform:rotate(-6deg) scale(1.12);border-radius:16px;box-shadow:0 8px 20px rgba(25,117,187,.35)}
+.ix-brand b{transition:color .3s ease}
+.ix-brand:hover b{color:var(--dm-accent)}
+
+/* ================= Cinematic hero (home #ix-blue-hero) =================
+   Existing dark gradient stays; v2 adds depth orbs, an animated light sweep
+   and a stronger title. Pseudo-elements only — no HTML changes. */
+#ix-blue-hero{isolation:isolate}
+#ix-blue-hero::before,#ix-blue-hero::after{content:"";position:absolute;pointer-events:none;border-radius:50%;z-index:0}
+#ix-blue-hero::before{width:min(46vw,520px);height:min(46vw,520px);inset-inline-start:-8%;top:-18%;
+  background:radial-gradient(circle,rgba(255,106,26,.32),rgba(255,106,26,0) 65%);filter:blur(6px)}
+#ix-blue-hero::after{width:min(52vw,600px);height:min(52vw,600px);inset-inline-end:-10%;bottom:-24%;
+  background:radial-gradient(circle,rgba(74,168,255,.30),rgba(74,168,255,0) 65%);filter:blur(6px)}
+#ix-blue-hero .nv-hero-copy{position:relative;z-index:2}
+#ix-blue-hero .ix-grid-bg{display:block!important;opacity:.16}
+#hero-title{font-size:clamp(2rem,5.2vw,3.6rem);font-weight:900;line-height:1.28;text-wrap:balance;
+  text-shadow:0 4px 24px rgba(3,18,36,.45)}
+#ix-blue-hero .ix-lede{font-size:clamp(1.02rem,1.6vw,1.22rem);line-height:1.9;color:#e8f1fb;opacity:1}
+#ix-blue-hero .ix-eyebrow{color:#bfe0ff;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.22);
+  padding:6px 14px;border-radius:999px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+/* slow light sweep across the hero copy (transform/opacity only) */
+@media (prefers-reduced-motion:no-preference){
+  #ix-blue-hero .nv-hero-copy::after{content:"";position:absolute;inset:-12% -20%;pointer-events:none;z-index:-1;
+    background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.10) 50%,transparent 58%);
+    transform:translateX(60%);animation:dmSweep 7s var(--dm-out) infinite}
+  @keyframes dmSweep{0%,55%{transform:translateX(60%)}85%,100%{transform:translateX(-60%)}}
+}
+/* Sub-page heroes get the same depth treatment (no layout change) */
+.fx-hero,.ix-phero{position:relative}
+.fx-hero::after,.ix-phero::after{content:"";position:absolute;pointer-events:none;border-radius:50%;
+  width:min(40vw,420px);height:min(40vw,420px);inset-inline-end:-6%;top:-30%;
+  background:radial-gradient(circle,rgba(255,154,92,.26),rgba(255,154,92,0) 65%)}
+.fx-hero h1,.ix-phero h1{text-wrap:balance}
+.fx-hero .fx-kick,.ix-phero .ix-crumb{position:relative;z-index:1}
+
+/* ================= Pricing page (px-*) — same brand family as ix-* pages =================
+   pricing.html uses its own stylesheet set (styles.css/pricing.css, .site-header),
+   so the v2 layer above never reached it. This block only re-skins its surfaces
+   with the existing brand blues/orange; plan content, prices and JS untouched. */
+.px-hero{background:linear-gradient(150deg,#071526 0%,#0c2942 52%,#113a58 100%)!important;color:#fff;position:relative;overflow:hidden}
+.px-hero::before,.px-hero::after{content:"";position:absolute;pointer-events:none;border-radius:50%}
+.px-hero::before{width:min(44vw,480px);height:min(44vw,480px);inset-inline-start:-8%;top:-22%;
+  background:radial-gradient(circle,rgba(255,106,26,.30),rgba(255,106,26,0) 65%)}
+.px-hero::after{width:min(48vw,540px);height:min(48vw,540px);inset-inline-end:-10%;bottom:-28%;
+  background:radial-gradient(circle,rgba(74,168,255,.28),rgba(74,168,255,0) 65%)}
+.px-hero .px-wrap{position:relative;z-index:1}
+.px-plan{transition:transform .25s var(--dm-out),box-shadow .25s ease,border-color .25s ease}
+.px-plan.is-best{border-color:#ff6a1a!important;box-shadow:0 24px 54px rgba(7,21,38,.45),0 0 0 1px rgba(255,106,26,.45)}
+@media (hover:hover) and (pointer:fine){
+  .px-plan:hover{transform:translateY(-4px);box-shadow:0 22px 48px rgba(11,42,84,.20),0 0 0 1px rgba(25,117,187,.35)}
+  .px-card:hover{transform:translateY(-3px)}
+}
+.px-card{transition:transform .25s var(--dm-out),box-shadow .25s ease}
+
+/* ================= Projects / About enrichment =================
+   New project cards reuse .ix-photo-card (tilt/stagger/glass already apply).
+   Live-project cards get a visible status chip; external links are real
+   only where a live URL was verified (workers.dev / vercel / github.io). */
+.ix-live-chip{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:800;line-height:1;
+  padding:6px 10px;border-radius:999px;color:#0b3d66;background:rgba(25,117,187,.12);border:1px solid rgba(25,117,187,.30)}
+.ix-live-chip::before{content:"";width:8px;height:8px;border-radius:50%;background:#ff6a1a;box-shadow:0 0 0 3px rgba(255,106,26,.22)}
+.ix-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.ix-tags span{font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:#eef4fa;color:#174a73;border:1px solid #d7e6f3}
+.ix-body .ix-live-chip{margin-bottom:2px}
+/* status chip must hug its text, not stretch across flex-column cards */
+.ix-live-chip{align-self:flex-start}
+/* cards inside the dark .ix-band strip (about ecosystem) keep readable ink on white glass */
+.ix-band .ix-card{color:#101b2d}
+.ix-band .ix-card p{color:#33475f}
+.ix-band .ix-card h3{color:#0b1e33}
+
+/* ================= Spring press (buttons/cards) ================= */
+@media (hover:hover) and (pointer:fine){
+  .ix-btn,.btn,.button,.nvcc-btn{transition:transform .18s var(--dm-spring),box-shadow .18s ease,background .18s ease,border-color .18s ease,color .18s ease}
+  .ix-card,.ix-photo-card,.ix-rail-card,.rc-card,.fx-tile,.ix-quote-card,.product-card,.card,.px-plan,.px-card{transition:transform .22s var(--dm-out),box-shadow .22s ease,border-color .22s ease;will-change:transform}
+}
+.ix-btn:active,.btn:active,.button:active,.nvcc-btn:active{transform:scale(.97)}
+.ix-card:active,.ix-photo-card:active,.ix-rail-card:active,.rc-card:active,.fx-tile:active{transform:scale(.985)}
+
+/* ================= Coloured glass cards =================
+   Accent = the card's own --c (set on .ix-ico). Text stays on white glass,
+   so contrast is unchanged; colour appears in border, top sheen and glow. */
+.ix-card{position:relative;border:1px solid color-mix(in srgb,var(--dm-accent,transparent) 0%,transparent)}
+.ix-card::before{content:"";position:absolute;inset-inline:0;top:0;height:4px;border-radius:inherit;border-end-start-radius:0;border-end-end-radius:0;
+  background:linear-gradient(90deg,var(--dm-accent,var(--dm-accent-2)),transparent);opacity:.9;pointer-events:none}
+.ix-card:has(.ix-ico){--dm-accent:var(--c,#1975bb)}
+.ix-card:has(.ix-ico)::before{background:linear-gradient(90deg,var(--c,#1975bb),color-mix(in srgb,var(--c,#1975bb) 25%,transparent))}
+.ix-card .ix-ico{transition:transform .4s var(--dm-spring)}
+@media (hover:hover) and (pointer:fine){
+  .ix-card:hover .ix-ico{transform:scale(1.12) rotate(-4deg)}
+}
+@media (hover:hover) and (pointer:fine){
+  .ix-card:hover,.ix-photo-card:hover,.ix-rail-card:hover,.rc-card:hover,.fx-tile:hover,.ix-quote-card:hover,.product-card:hover{
+    transform:translateY(-4px);
+    box-shadow:0 22px 48px rgba(11,42,84,.18),0 6px 16px rgba(11,42,84,.10),inset 0 1px 0 rgba(255,255,255,.85),
+      0 0 0 1px color-mix(in srgb,var(--dm-accent,#1975bb) 28%,transparent);
+  }
+  .ix-photo-card,.fx-tile{backdrop-filter:blur(6px) saturate(130%);-webkit-backdrop-filter:blur(6px) saturate(130%)}
+  .ix-btn:hover,.nvcc-btn:hover{transform:translateY(-1px)}
+  /* moving specular highlight that follows the tilt pointer (JS sets --dm-mx/--dm-my) */
+  [data-dm-tilt]::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s ease;
+    background:radial-gradient(340px circle at var(--dm-mx,50%) var(--dm-my,50%),rgba(255,255,255,.28),transparent 65%)}
+  [data-dm-tilt]:hover::after{opacity:1}
+}
+
+/* ================= 3D tilt targets (JS sets vars; touch gated off in JS) ================= */
+[data-dm-tilt]{transform:perspective(950px) rotateX(var(--dm-tx,0deg)) rotateY(var(--dm-ty,0deg));transform-style:preserve-3d}
+[data-dm-tilt] .ix-body,[data-dm-tilt] figcaption{transform:translateZ(14px)}
+
+/* ================= Scroll-depth parallax layers (JS sets --dm-depth per layer) ================= */
+@media (prefers-reduced-motion:no-preference){
+  [data-dm-depth]{transform:translate3d(0,calc(var(--dm-scroll,0px) * var(--dm-depth,0)),0);will-change:transform}
+}
+
+/* ================= Stagger reveal + image zoom ================= */
+@media (prefers-reduced-motion:no-preference){
+  .dm-ready [data-dm-item]{opacity:0;transform:translateY(14px) scale(.985)}
+  .dm-ready [data-dm-item].dm-in{opacity:1;transform:none;transition:opacity .3s var(--dm-out),transform .3s var(--dm-out);transition-delay:calc(var(--dm-i,0)*50ms)}
+  .dm-ready [data-dm-item].dm-in svg :is(path,rect,circle,line,polyline){animation:dmDraw .5s var(--dm-out) both;animation-delay:calc(var(--dm-i,0)*50ms + 70ms)}
+  @keyframes dmDraw{from{stroke-dashoffset:26}to{stroke-dashoffset:0}}
+  .ix-photo-card img,.fx-tile img,.ix-ph img{transition:transform .6s var(--dm-out),filter .6s ease}
+  .ix-photo-card:hover img,.fx-tile:hover img{transform:scale(1.04)}
+  .rc-card:hover img,.ix-rail-card:hover img{transform:scale(1.05)}
+  .rc-card img,.ix-rail-card img{transition:transform .6s var(--dm-out)}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .dm-ready [data-dm-item]{opacity:1!important;transform:none!important}
+  [data-dm-tilt],[data-dm-depth]{transform:none!important}
+  [data-dm-tilt] .ix-body,[data-dm-tilt] figcaption{transform:none!important}
+  #ix-blue-hero .nv-hero-copy::after{animation:none!important}
+  .ix-btn:active,.btn:active,.ix-card:active,.ix-photo-card:active{transform:none}
+  .ix-photo-card:hover img,.fx-tile:hover img,.rc-card:hover img,.ix-rail-card:hover img{transform:none}
+  .ix-brand:hover img,.ix-brand:focus-visible img{transform:none}
+  .ix-card:hover .ix-ico{transform:none}
+}
+html[data-motion="off"] [data-dm-item]{opacity:1!important;transform:none!important}
+html[data-motion="off"] [data-dm-tilt],html[data-motion="off"] [data-dm-depth]{transform:none!important}
+html[data-motion="off"] #ix-blue-hero .nv-hero-copy::after{animation:none!important}
+html[data-motion="off"] *,html[data-motion="off"] *::before,html[data-motion="off"] *::after{transition-duration:.01ms!important;animation-duration:.01ms!important}

@@ -1,0 +1,11 @@
+data/leads.json
+.env
+.DS_Store
+images/*-source.png
+images/staging-*
+images/category-*.webp
+
+# promo video build artifacts (source kept, renders excluded)
+videos/taleghani-hse-kit-promo/node_modules/
+videos/taleghani-hse-kit-promo/renders/
+videos/taleghani-hse-kit-promo/.hyperframes/
