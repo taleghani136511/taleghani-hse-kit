@@ -32,31 +32,49 @@
       setTimeout(function () { items.forEach(function (el) { el.classList.add('dm-in'); }); }, 2600);
     }
 
-    /* --- 3D tilt: product/photo/rail cards, fine pointers only --- */
+    /* --- 3D tilt v2: product/photo/rail/service cards, fine pointers only.
+       Tilt + moving specular highlight (--dm-mx/--dm-my). transform-style is
+       set in CSS so the JS never fights the stagger reveal transition. --- */
     if (!reducedMQ.matches && finePointer) {
-      document.querySelectorAll('.ix-photo-card,.fx-tile,.ix-rail-card,.rc-card,.product-card').forEach(function (card) {
+      var enableTilt = function (card) {
+        if (card.hasAttribute('data-dm-tilt')) return;
         card.setAttribute('data-dm-tilt', '');
         var raf = 0;
         card.addEventListener('pointermove', function (ev) {
           if (ev.pointerType !== 'mouse') return;
           var r = card.getBoundingClientRect();
+          if (!r.width || !r.height) return;
           var px = (ev.clientX - r.left) / r.width - 0.5;
           var py = (ev.clientY - r.top) / r.height - 0.5;
           cancelAnimationFrame(raf);
           raf = requestAnimationFrame(function () {
             card.style.setProperty('--dm-ty', (px * 8).toFixed(2) + 'deg');
             card.style.setProperty('--dm-tx', (-py * 8).toFixed(2) + 'deg');
+            card.style.setProperty('--dm-mx', ((px + 0.5) * 100).toFixed(1) + '%');
+            card.style.setProperty('--dm-my', ((py + 0.5) * 100).toFixed(1) + '%');
           });
         });
         card.addEventListener('pointerleave', function () {
           cancelAnimationFrame(raf);
           card.style.setProperty('--dm-tx', '0deg'); card.style.setProperty('--dm-ty', '0deg');
         });
+      };
+      var tiltSel = '.ix-photo-card,.fx-tile,.ix-rail-card,.rc-card,.product-card,.ix-card';
+      document.querySelectorAll(tiltSel).forEach(function (card) {
+        /* cards inside a stagger grid get tilt only after their reveal ends,
+           so the reveal transition and the tilt transform never fight */
+        var host = card.hasAttribute('data-dm-item') ? card : card.closest('[data-dm-item]');
+        if (!host) { enableTilt(card); return; }
+        if (host.classList.contains('dm-in')) { enableTilt(card); return; }
+        var onEnd = function () { host.removeEventListener('transitionend', onEnd); enableTilt(card); };
+        host.addEventListener('transitionend', onEnd);
+        setTimeout(onEnd, 3200); /* safety: never leave a card without tilt */
       });
     }
 
-    /* --- Scroll depth: hero/photo layers drift at different rates (rAF-throttled) --- */
-    var layers = document.querySelectorAll('.ix-ph,.ix-photo-card,.fx-tile,.ppe-promo-art,.nv-method-layer,#ix-blue-hero');
+    /* --- Scroll depth: hero/photo layers drift at different rates (rAF-throttled).
+       Cards themselves are excluded in v2 (tilt owns their transform). --- */
+    var layers = document.querySelectorAll('.ix-ph,.ppe-promo-art,.nv-method-layer,#ix-blue-hero');
     layers.forEach(function (el, i) { el.setAttribute('data-dm-depth', ''); el.style.setProperty('--dm-depth', String((i % 3) * 0.12 - 0.08)); });
     if (layers.length && !reducedMQ.matches) {
       var ticking = false;
