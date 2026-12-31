@@ -25,3 +25,9 @@ Remove the design-motion.css link and design-motion.js script tags from the 22 p
 
 ## Before/after (real screenshots, local preview 4175)
 stage2-v2-shots/: before-home-desktop/mobile, before-products-*, before-services-* vs after-home-desktop/mobile, after-products-desktop/hover, after-services-desktop/cards/cards-hover.
+
+## v3 addendum (pricing/about/projects)
+- pricing.html uses a separate stylesheet set (styles.css/pricing.css, .site-header, px-* classes), so the ix-* v2 layer never reached it. design-motion.css now re-skins .px-hero/.px-plan/.px-card with the same brand gradient, orange best-plan ring and hover lift; plan content/prices/JS untouched.
+- projects.html: 4 new cards (TBM Matrix, HSE Mind, HSE PRO, Hanif Iranian) with live-status chips. External links only where verified live: HSE PRO https://tandis-hse.vercel.app/hsepro.html (200), Hanif https://taleghani136511.github.io/hanif-iranian-construction-site/ (200), NUVEX HSE App https://nuvex-hse-app.taleghani136511.workers.dev (302 -> /login, live Worker). tbm-matrix and hse-mind are PRIVATE repos with no live deployment found (vercel/pages probes 404), so their cards link to contact/projects instead of a fake URL. No repo named *skeleton* exists under taleghani136511 (checked via GitHub API search).
+- about.html: new "project ecosystem" strip (NUVEX HSE App, TBM Matrix, HSE Mind, HSE PRO, Hanif Iranian) before the closing CTA; dark-band card text contrast fixed (p rgb(51,71,95)).
+- Tests: npm test all 5 PASS exit=0. Screenshots: stage2-v2-shots/after-pricing-v3.png, after-projects-v3.png, after-about-v3b.png.

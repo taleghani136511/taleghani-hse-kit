@@ -55,10 +55,46 @@
 .fx-hero h1,.ix-phero h1{text-wrap:balance}
 .fx-hero .fx-kick,.ix-phero .ix-crumb{position:relative;z-index:1}
 
+/* ================= Pricing page (px-*) — same brand family as ix-* pages =================
+   pricing.html uses its own stylesheet set (styles.css/pricing.css, .site-header),
+   so the v2 layer above never reached it. This block only re-skins its surfaces
+   with the existing brand blues/orange; plan content, prices and JS untouched. */
+.px-hero{background:linear-gradient(150deg,#071526 0%,#0c2942 52%,#113a58 100%)!important;color:#fff;position:relative;overflow:hidden}
+.px-hero::before,.px-hero::after{content:"";position:absolute;pointer-events:none;border-radius:50%}
+.px-hero::before{width:min(44vw,480px);height:min(44vw,480px);inset-inline-start:-8%;top:-22%;
+  background:radial-gradient(circle,rgba(255,106,26,.30),rgba(255,106,26,0) 65%)}
+.px-hero::after{width:min(48vw,540px);height:min(48vw,540px);inset-inline-end:-10%;bottom:-28%;
+  background:radial-gradient(circle,rgba(74,168,255,.28),rgba(74,168,255,0) 65%)}
+.px-hero .px-wrap{position:relative;z-index:1}
+.px-plan{transition:transform .25s var(--dm-out),box-shadow .25s ease,border-color .25s ease}
+.px-plan.is-best{border-color:#ff6a1a!important;box-shadow:0 24px 54px rgba(7,21,38,.45),0 0 0 1px rgba(255,106,26,.45)}
+@media (hover:hover) and (pointer:fine){
+  .px-plan:hover{transform:translateY(-4px);box-shadow:0 22px 48px rgba(11,42,84,.20),0 0 0 1px rgba(25,117,187,.35)}
+  .px-card:hover{transform:translateY(-3px)}
+}
+.px-card{transition:transform .25s var(--dm-out),box-shadow .25s ease}
+
+/* ================= Projects / About enrichment =================
+   New project cards reuse .ix-photo-card (tilt/stagger/glass already apply).
+   Live-project cards get a visible status chip; external links are real
+   only where a live URL was verified (workers.dev / vercel / github.io). */
+.ix-live-chip{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:800;line-height:1;
+  padding:6px 10px;border-radius:999px;color:#0b3d66;background:rgba(25,117,187,.12);border:1px solid rgba(25,117,187,.30)}
+.ix-live-chip::before{content:"";width:8px;height:8px;border-radius:50%;background:#ff6a1a;box-shadow:0 0 0 3px rgba(255,106,26,.22)}
+.ix-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.ix-tags span{font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:#eef4fa;color:#174a73;border:1px solid #d7e6f3}
+.ix-body .ix-live-chip{margin-bottom:2px}
+/* status chip must hug its text, not stretch across flex-column cards */
+.ix-live-chip{align-self:flex-start}
+/* cards inside the dark .ix-band strip (about ecosystem) keep readable ink on white glass */
+.ix-band .ix-card{color:#101b2d}
+.ix-band .ix-card p{color:#33475f}
+.ix-band .ix-card h3{color:#0b1e33}
+
 /* ================= Spring press (buttons/cards) ================= */
 @media (hover:hover) and (pointer:fine){
   .ix-btn,.btn,.button,.nvcc-btn{transition:transform .18s var(--dm-spring),box-shadow .18s ease,background .18s ease,border-color .18s ease,color .18s ease}
-  .ix-card,.ix-photo-card,.ix-rail-card,.rc-card,.fx-tile,.ix-quote-card,.product-card,.card{transition:transform .22s var(--dm-out),box-shadow .22s ease,border-color .22s ease;will-change:transform}
+  .ix-card,.ix-photo-card,.ix-rail-card,.rc-card,.fx-tile,.ix-quote-card,.product-card,.card,.px-plan,.px-card{transition:transform .22s var(--dm-out),box-shadow .22s ease,border-color .22s ease;will-change:transform}
 }
 .ix-btn:active,.btn:active,.button:active,.nvcc-btn:active{transform:scale(.97)}
 .ix-card:active,.ix-photo-card:active,.ix-rail-card:active,.rc-card:active,.fx-tile:active{transform:scale(.985)}
