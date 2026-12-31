@@ -24,6 +24,70 @@
 .ix-brand b{transition:color .3s ease}
 .ix-brand:hover b{color:var(--dm-accent)}
 
+/* ================= Shared header (v5): one header on every page =================
+   Single glass header + one util bar, one-line logo «NUVEX Site», main menu
+   max 6 items + «بیشتر» dropdown (راهکار دیجیتال، پروژه‌ها، درباره ما،
+   تجهیزات را بپوشان، کپسول‌ها، مطالب روز، فرم‌ها). No word breaks at
+   1366/1440/1920; hamburger below 900px. CTA «شروع رایگان» fixed everywhere. */
+.dm-header .ix-wrap{gap:18px;flex-wrap:nowrap}
+.dm-header .ix-brand{flex:0 0 auto;white-space:nowrap}
+.dm-header .ix-brand b{white-space:nowrap;font-size:20px}
+.dm-header .ix-nav{flex-wrap:nowrap;white-space:nowrap;gap:2px}
+.dm-header .ix-nav>a,.dm-header .dm-nav-more-btn{white-space:nowrap;font-size:14.5px;padding:8px 9px}
+.dm-nav-more{position:relative;display:inline-flex}
+.dm-nav-more-btn{background:none;border:0;font:inherit;font-weight:600;color:#16324f;cursor:pointer;display:inline-flex;align-items:center;gap:4px;border-radius:8px}
+.dm-nav-more-btn .dm-nav-caret{font-size:11px;line-height:1}
+.dm-nav-more-btn[aria-current="page"]{color:var(--dm-accent)}
+.dm-nav-drop{display:none;position:absolute;top:calc(100% + 8px);inset-inline-start:0;min-width:210px;background:rgba(255,255,255,.97);
+  border:1px solid rgba(25,117,187,.18);border-radius:12px;box-shadow:0 18px 44px rgba(11,42,84,.18);padding:8px;z-index:120}
+.dm-nav-drop a{display:block;white-space:nowrap;text-decoration:none;color:#16324f;font-size:14.5px;font-weight:600;padding:9px 12px;border-radius:8px}
+.dm-nav-drop a:hover,.dm-nav-drop a:focus-visible{background:rgba(25,117,187,.10);color:var(--dm-accent)}
+.dm-nav-more:hover .dm-nav-drop,.dm-nav-more:focus-within .dm-nav-drop{display:block}
+.dm-cta{flex:0 0 auto;white-space:nowrap;background:var(--dm-accent-2);color:#fff!important;border-radius:999px;padding:9px 16px;font-size:13.5px}
+.dm-cta:hover{filter:brightness(1.06)}
+/* pricing page: shared header must win over its dark site-header system */
+.page-pricing .dm-header{background:color-mix(in srgb,#fff 90%,transparent);border-bottom:1px solid #dfe7ee}
+.page-pricing .dm-header .ix-brand b{color:var(--dm-accent)}
+.page-pricing .ix-util{background:#0b4f86;color:#dbe9f5}
+/* base header layout (pricing does not load intelex-theme.css, so define it here;
+   identical values to intelex-theme so every page renders the same) */
+.dm-header{position:sticky;top:0;z-index:100;border-bottom:1px solid #dfe7ee;transition:box-shadow .25s}
+.dm-header.is-scrolled{box-shadow:0 6px 24px rgba(10,46,79,.08)}
+.dm-header .ix-wrap{display:flex;align-items:center;min-height:72px;width:min(1180px,calc(100% - 40px));margin:0 auto}
+.dm-header .ix-brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.dm-header .ix-brand img{width:38px;height:38px}
+.dm-header .ix-brand b{font-weight:900;color:#1975bb;direction:ltr}
+.dm-header .ix-nav{display:flex;align-items:center;margin-inline-start:auto}
+.dm-header .ix-nav>a{text-decoration:none;font-weight:600;color:#16324f;position:relative;border-radius:8px}
+.dm-header .ix-nav>a::after{content:"";position:absolute;inset-inline:10px;bottom:2px;height:2px;background:#1975bb;transform:scaleX(0);transition:transform .25s var(--dm-out)}
+.dm-header .ix-nav>a:hover::after,.dm-header .ix-nav>a[aria-current="page"]::after{transform:scaleX(1)}
+.dm-header .ix-nav>a[aria-current="page"]{color:#1975bb}
+.dm-header .ix-nav>a:focus-visible,.dm-header .dm-nav-more-btn:focus-visible{outline:3px solid #ffd60a;outline-offset:3px}
+.dm-header .ix-burger{display:none;margin-inline-start:auto;width:44px;height:44px;border:1px solid #dfe7ee;border-radius:10px;background:#fff;cursor:pointer;flex:0 0 auto}
+.dm-header .ix-burger span{display:block;width:20px;height:2px;background:#16324f;margin:5px auto}
+.dm-cta{text-decoration:none;font-weight:800}
+.ix-util{background:#0b4f86;color:#dbe9f5;font-size:13px}
+.ix-util .ix-wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:38px;width:min(1180px,calc(100% - 40px));margin:0 auto}
+.ix-util a{color:#dbe9f5;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.ix-util-group{display:flex;gap:20px;flex-wrap:wrap;align-items:center}
+.ix-util button{font:inherit;color:#dbe9f5;background:none;border:0;cursor:pointer}
+@media (max-width:1100px){
+  .dm-header .ix-nav>a,.dm-header .dm-nav-more-btn{font-size:13.5px;padding:8px 7px}
+  .dm-header .ix-brand b{font-size:18px}
+}
+@media (max-width:900px){
+  .dm-header .ix-nav{display:none;position:absolute;top:100%;inset-inline:0;flex-direction:column;align-items:stretch;white-space:normal;
+    background:#fff;padding:12px 20px 20px;border-bottom:1px solid #dfe7ee;box-shadow:0 20px 30px rgba(10,46,79,.12)}
+  .dm-header .ix-nav.open{display:flex}
+  .dm-header .ix-nav>a,.dm-header .dm-nav-more-btn{white-space:normal;padding:12px 6px;font-size:15px;text-align:start}
+  .dm-nav-more{display:block}
+  .dm-nav-drop{position:static;display:block;box-shadow:none;border:0;background:transparent;padding:0 0 0 14px;min-width:0}
+  .dm-nav-drop a{padding:10px 6px}
+  .dm-nav-more-btn .dm-nav-caret{display:none}
+  .dm-header .ix-cta-sm{display:none}
+  .dm-header .ix-burger{display:block}
+}
+
 /* ================= Cinematic hero (home #ix-blue-hero) =================
    Existing dark gradient stays; v2 adds depth orbs, an animated light sweep
    and a stronger title. Pseudo-elements only — no HTML changes. */
