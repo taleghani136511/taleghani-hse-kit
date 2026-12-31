@@ -32,9 +32,8 @@ stage2-v2-shots/: before-home-desktop/mobile, before-products-*, before-services
 - about.html: new "project ecosystem" strip (NUVEX HSE App, TBM Matrix, HSE Mind, HSE PRO, Hanif Iranian) before the closing CTA; dark-band card text contrast fixed (p rgb(51,71,95)).
 - Tests: npm test all 5 PASS exit=0. Screenshots: stage2-v2-shots/after-pricing-v3.png, after-projects-v3.png, after-about-v3b.png.
 
-## v4 addendum (NUVEX TANK card)
-- projects.html: new card 09 "NUVEX TANK" (management of tank inventory & quality) with a real tank photograph (`images/gen/nuvex-tank.webp`, 1800x1202, 86 KB) — white steel storage tanks with exterior stairways, Kris Christiaens via Pexels (https://www.pexels.com/photo/white-oil-tanks-under-the-blue-sky-4793456/, free license; source page checked before use and recorded in IMAGE_SOURCES.md). Earlier candidates with Unsplash+ watermarks and dark/rusty tanks were rejected.
-- Live link verified: https://nuvex-tank.taleghani136511.workers.dev returns 200 with title "NUVEX TANK" (Persian RTL app, manifest + icons). Chip: "نسخهٔ آنلاین روی Cloudflare". Private repo taleghani136511/nuvex-tank ("سامانه مدیریت موجودی و کیفیت مخازن").
-- about.html: matching ecosystem card (icon ◉, --c:#1975bb) with the same live link.
-- Tests: npm test all 5 PASS exit=0. Screenshots: stage2-v2-shots/after-tank-projects-v4.png, after-projects-tank-v4.png, after-tank-about-v4.png (real, local preview 4175).
-- Permanent site (gh-pages) republished with this card; this delivery doc stays out of the publish tree.
+## v4 addendum — REVERTED (NUVEX TANK was out of scope)
+- A NUVEX TANK card (09) with a real tank photo was added to projects.html + about.html in commit ffd3c32, following an earlier user message («nuvex tank نبود و تصویرش هم باشه»). The owner then clarified NUVEX TANK is out of scope for this design work and instructed: no further pushes to gh-pages, Preview comes from design/taleghani-hse-kit, main untouched.
+- Revert commit removes the card from projects.html and about.html, the `images/gen/nuvex-tank.webp` file, and its IMAGE_SOURCES.md line. The design branch therefore matches the v3 state (4b4b83d content) again, plus this note.
+- Note: gh-pages already contains the ffd3c32 publish (78a72fb) from before this instruction; per the owner's "do not push to gh-pages again" rule it was NOT touched by the revert. The permanent GitHub Pages site will keep showing the TANK card until the owner decides otherwise.
+- Tests after revert: npm test all 5 PASS exit=0. Preview verified locally: /projects.html and /about.html return 200 with zero "NUVEX TANK" markers.

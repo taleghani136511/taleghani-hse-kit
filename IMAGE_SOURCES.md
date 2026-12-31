@@ -8,7 +8,6 @@ All runtime imagery is stored in `images/` as local WebP. No image URL is reques
 - `images/article-height.webp` — distant rope-access workers, Vitaly Gorbachev, [Pexels photo](https://www.pexels.com/photo/construction-workers-painting-a-building-10959828/). No recognizable faces.
 - `images/article-helmet.webp` — yellow safety helmet and gloves, Tito Zzzz, [Pexels photo](https://www.pexels.com/photo/yellow-construction-helmet-on-industrial-site-34965713/). No people.
 - `images/article-smoke.webp` — ceiling-mounted smoke/fire detector, Caleb Oquendo, [Pexels photo](https://www.pexels.com/photo/ceiling-mounted-fire-alarm-system-in-building-39183052/). No people.
-- `images/gen/nuvex-tank.webp` — large white steel oil storage tanks with exterior stairways under a blue sky (Antwerp, Belgium), Kris Christiaens, [Pexels photo](https://www.pexels.com/photo/white-oil-tanks-under-the-blue-sky-4793456/). No people. Used for the NUVEX TANK project card in `projects.html`.
 
 The Pexels source pages label their photographs free under the [Pexels License](https://www.pexels.com/license/). These provenance links are documentation only; they are not embedded runtime requests.
 
